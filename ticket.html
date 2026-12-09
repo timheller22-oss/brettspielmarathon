@@ -258,7 +258,7 @@ const row=g=>{const on=mineSp.has(g.name);return `<div style="display:flex;align
 return `<div style="position:relative;background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111;padding:6px;display:flex;margin-top:6px"><div style="flex:1;border:2.5px dashed #111;padding:30px 10px 10px;display:flex;flex-direction:column;gap:8px">
 <span style="position:absolute;left:-3px;top:-3px;z-index:1;background:#fff3b0;border:3px solid #111;font-weight:700;font-size:12px;font-style:italic;padding:4px 9px">Wichtig fürs Essen …</span>
 <span class="bang" style="font-size:28px;line-height:1;color:#ff3d3d;-webkit-text-stroke:1.3px #111;paint-order:stroke fill">Auch mal nur dabei?</span>
-<span style="font-size:14px;line-height:1.4">Wenn du vor Ort bist, ohne selbst zu spielen, zum Beispiel vor oder nach deinen Runden, dann trag dich für diese Zeit als Zuschauer ein. <b>So wissen wir, für wie viele wir Essen planen müssen.</b> Ein Spiel pro Zeitraum reicht.</span>
+<span style="font-size:14px;line-height:1.4">Wenn du vor Ort bist, ohne selbst zu spielen, zum Beispiel vor oder nach deinen Runden, dann trag dich für diese Zeit als Zuschauer ein. <b>So wissen wir, für wie viele wir Essen planen müssen.</b> Ein Spiel pro Zeitraum reicht.<br><br>Wenn du spontan länger bleiben willst oder früher kommst, ist das auch kein Problem. Es geht nur um unsere Planung.</span>
 ${n?`<span style="font-size:12px;font-weight:700">Du schaust bei ${n===1?"1 Spiel":n+" Spielen"} zu. Danke!</span>`:""}
 ${opts.length?opts.map(row).join(""):`<div style="border-top:2px solid #111;padding-top:8px;font-size:14px">Gerade gibt es keine Spiele außerhalb deiner Runden.</div>`}
 </div></div>`;})()}
