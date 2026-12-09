@@ -411,7 +411,7 @@ tr.first td{background:#fff3bf}
   <div class="ticker off" id="tickerBox"><b>LIVE</b><div class="tview"><div class="ttrack" id="ticker"></div></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="geek3d.js?v=7"></script>
+<script src="geek3d.js?v=8"></script>
 <script src="stats.js?v=1795734810"></script>
 <script>
 const {esc,fmtClock,fmtDur,fmtDurShort,norm}=BSM;
@@ -601,11 +601,11 @@ function showNews(force){
   el.hidden=false;requestAnimationFrame(()=>el.classList.add("on"));
   talkT.forEach(clearTimeout);talkT=[];
   if(use3d){Geek3D.mount(document.getElementById("a3d"));window.Cube3D&&Cube3D.mount(document.getElementById("ncube"));
-    talkT=items.map((n,i)=>setTimeout(()=>Geek3D.say(2200),at(i)*1000));}
+    talkT=items.map((n,i)=>setTimeout(()=>Geek3D.say(2200,n),at(i)*1000));}
   SND.jingle();setTimeout(()=>{if(!el.hidden)SND.startBed();},2600);
   clearTimeout(newsTimer);
   talkT.push(setTimeout(()=>{const nb=el.querySelector(".nbubbles");if(!nb||el.hidden)return;nb.classList.add("out");
-    setTimeout(()=>{nb.querySelectorAll(".nb").forEach(x=>x.remove());nb.insertAdjacentHTML("beforeend",`<div class="nb bye">Das war’s! Zurück an die Tische!<small>Wir hören uns in einer Stunde wieder.</small></div>`);window.Geek3D&&Geek3D.say(2200);},350);},dur-7000));
+    setTimeout(()=>{nb.querySelectorAll(".nb").forEach(x=>x.remove());nb.insertAdjacentHTML("beforeend",`<div class="nb bye">Das war’s! Zurück an die Tische!<small>Wir hören uns in einer Stunde wieder.</small></div>`);window.Geek3D&&Geek3D.say(2200,{k:'BYE'});},350);},dur-7000));
   if(use3d)talkT.push(setTimeout(()=>Geek3D.leave(),dur-1700));
   newsTimer=setTimeout(hideNews,dur);
 }
