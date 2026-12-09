@@ -170,7 +170,7 @@ function front(c,pal,tag,when,extra,cta){
     :`<div class="bang" style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;font-size:26px;line-height:1;color:#111">${esc(c.name)}</div>`;
   const badge=c.badge?`<div style="position:absolute;right:13px;top:12px;width:42px;height:42px;border-radius:50%;background:#ffcc00;border:2.5px solid #111;box-shadow:2px 2px 0 #111;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.9;z-index:2"><span class="bang" style="font-size:${c.badge.length>3?12:15}px">${c.badge}</span>${/\d/.test(c.badge)?'<span style="font-size:6.5px;font-weight:700">BGG</span>':''}</div>`:"";
   return `<div class="face" style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;background:#111;border-radius:14px;padding:5px;box-shadow:6px 6px 0 rgba(0,0,0,.35)${extra.rot?";transform:rotateY(180deg)":""}">
-<div style="flex:1;min-height:0;background:repeating-linear-gradient(135deg,${pal[0]} 0 10px,${pal[1]} 10px 13px);border:2.5px solid #ffcc00;border-radius:10px;padding:7px;display:flex;flex-direction:column;gap:5px">
+<div style="flex:1;min-height:0;min-width:0;background:repeating-linear-gradient(135deg,${pal[0]} 0 10px,${pal[1]} 10px 13px);border:2.5px solid #ffcc00;border-radius:10px;padding:7px;display:flex;flex-direction:column;gap:5px">
 <div class="bang" style="background:#111;border-radius:6px;padding:0 8px;padding-right:46px;height:30px;display:flex;align-items:center;font-size:${c.name.length>24?13:c.name.length>20?15:c.name.length>16?17:20}px;line-height:1.1;color:#ffcc00;white-space:nowrap;overflow:hidden"><span style="overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</span></div>
 <div style="position:relative;height:138px;flex:none;border:2.5px solid #111;border-radius:8px;overflow:hidden;background:repeating-conic-gradient(from 0deg at 50% 44%,${pal[2]} 0deg 7deg,#fffaf0 7deg 14deg)">${art}
 </div>
@@ -183,7 +183,7 @@ function front(c,pal,tag,when,extra,cta){
 }
 function vidBtn(c){return `<a href="${esc(c.video)}" target="_blank" rel="noopener" class="bang" style="flex:none;display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;border:2.5px solid #111;border-radius:6px;padding:5px;font-size:16px;text-decoration:none;color:#111">${F.PLAY}Regelvideo</a>`;}
 function wrap3d(inner,i,anim){
-  return `<div data-card3d="1" style="flex:0 0 256px;height:357px;scroll-snap-align:center;perspective:1000px;touch-action:pan-x pan-y">
+  return `<div data-card3d="1" style="flex:0 0 256px;height:357px;scroll-snap-align:center;perspective:1400px;touch-action:pan-x pan-y;zoom:var(--cz,1)">
 <div style="position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform var(--tt,.7s) cubic-bezier(.2,.8,.2,1)">
 <div style="position:absolute;inset:0;transform-style:preserve-3d;animation:${anim}">${inner}</div></div></div>`;
 }
@@ -213,7 +213,7 @@ function packArea(books,sugg){
   const arrow=(id,lab,d)=>`<button type="button" id="${id}" aria-label="${lab}" class="bang" style="width:34px;height:34px;display:grid;place-items:center;padding:0;border:2.5px solid #111;background:#ffcc00;box-shadow:2px 2px 0 #111;cursor:pointer;font-size:20px;color:#111">${d}</button>`;
   const dots=cs.map((_,i)=>`<button type="button" data-dot="${i}" aria-label="Karte ${i+1}" style="height:12px;width:${i===idx?28:12}px;padding:0;border-radius:999px;border:2px solid #111;background:${i===idx?"#ffcc00":"#fff"};cursor:pointer;transition:width .25s"></button>`).join("");
   return `${F.FLASH}
-<div id="car" style="display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;cursor:grab;user-select:none;-webkit-user-select:none;margin:0 3px;padding:16px max(47px,calc(50% - 128px)) 18px;scrollbar-width:none">${cs.join("")}</div>
+<div id="car" style="display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;cursor:grab;user-select:none;-webkit-user-select:none;margin:0 3px;padding:16px 0 18px 40px;scrollbar-width:none">${cs.join("")}<div aria-hidden="true" data-endsp="1" style="flex:0 0 26px"></div></div>
 <div style="display:flex;justify-content:center;align-items:center;gap:8px">${n>1?arrow("prev","Vorherige Karte","‹"):""}${n>1?dots:""}${n>1?arrow("next","Nächste Karte","›"):""}</div>
 <div style="display:flex;justify-content:center;gap:12px;align-items:center;font-size:13px;font-weight:700;color:#fff;margin-top:8px"><span>${n>1?"Wischen, neigen, entdecken":"Neigen und entdecken"}</span><button type="button" id="closepack" style="font:700 12px 'Comic Neue',sans-serif;padding:6px 10px;border:2px solid #111;background:#fff;color:#111;cursor:pointer">Pack schließen</button></div>`;
 }
@@ -267,8 +267,8 @@ ${vids.length?vids.map(row).join(""):`<div style="background:#fff;border:2.5px s
 }
 
 /* ---------- Interaktion ---------- */
-function setTilt(el,x,y,tt){const p=(k,v)=>el.style.setProperty(k,v);
-  p("--rx",((.5-y)*22).toFixed(2)+"deg");p("--ry",((x-.5)*26).toFixed(2)+"deg");p("--mx",(x*100).toFixed(1)+"%");p("--my",(y*100).toFixed(1)+"%");
+function setTilt(el,x,y,tt){const p=(k,v)=>el.style.setProperty(k,v),k=el.hasAttribute("data-card3d")?.4:1;
+  p("--rx",((.5-y)*22*k).toFixed(2)+"deg");p("--ry",((x-.5)*26*k).toFixed(2)+"deg");p("--mx",(x*100).toFixed(1)+"%");p("--my",(y*100).toFixed(1)+"%");
   p("--px",((x-.5)*12).toFixed(2)+"px");p("--py",((y-.5)*12).toFixed(2)+"px");p("--hi",Math.min(1,Math.hypot(x-.5,y-.5)*2.6).toFixed(3));p("--tt",tt||".12s");}
 function resetTilt(el){["--rx","--ry"].forEach(k=>el.style.setProperty(k,"0deg"));["--px","--py"].forEach(k=>el.style.setProperty(k,"0px"));
   el.style.setProperty("--hi","0");el.style.setProperty("--mx","50%");el.style.setProperty("--my","30%");el.style.setProperty("--tt",".8s");}
@@ -287,7 +287,11 @@ function gyro(){
     document.querySelectorAll("[data-card3d],[data-packbtn]").forEach(c=>setTilt(c,x,y,".25s"));});
 }
 let tOpen=null;
-function goTo(i){const c=$("#car");if(!c)return;const n=c.children.length;i=Math.max(0,Math.min(n-1,i));c.style.scrollSnapType="none";c.scrollTo({left:i*270,behavior:"smooth"});clearTimeout(goTo.t);goTo.t=setTimeout(()=>{c.style.scrollSnapType="x mandatory";},600);setIdx(i);}
+function step(){const c=document.querySelector("[data-card3d]");return c?c.getBoundingClientRect().width/ (parseFloat(getComputedStyle(c).zoom)||1)*(parseFloat(getComputedStyle(c).zoom)||1)+14*1:270;}
+function fitCards(){const w=Math.min(window.innerWidth,420);const cz=Math.max(.78,Math.min(1,(w-110)/256));document.documentElement.style.setProperty("--cz",cz.toFixed(3));}
+function padCar(){const c=$("#car"),k=c&&c.querySelector("[data-card3d]");if(!k)return;const pad=Math.max(8,(c.clientWidth-k.getBoundingClientRect().width)/2);c.style.paddingLeft=pad+"px";c.querySelector("[data-endsp]").style.flexBasis=Math.max(0,pad-14)+"px";}
+fitCards();window.addEventListener("resize",()=>{fitCards();padCar();});
+function goTo(i){const c=$("#car");if(!c)return;const n=c.querySelectorAll("[data-card3d]").length;i=Math.max(0,Math.min(n-1,i));c.style.scrollSnapType="none";c.scrollTo({left:i*step(),behavior:"smooth"});clearTimeout(goTo.t);goTo.t=setTimeout(()=>{c.style.scrollSnapType="x mandatory";},600);setIdx(i);}
 function setIdx(i){if(i===idx)return;idx=i;document.querySelectorAll("[data-dot]").forEach(d=>{const on=+d.dataset.dot===i;d.style.width=on?"28px":"12px";d.style.background=on?"#ffcc00":"#fff";});}
 function bind(books,sugg){
   document.querySelectorAll("[data-book]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();book(b.dataset.book,b);}));
@@ -306,13 +310,14 @@ function bind(books,sugg){
   if(mf)mf.addEventListener("click",()=>{if(wasDrag){wasDrag=false;return;}if(navigator.vibrate){try{navigator.vibrate(20);}catch(e){}}mys=!mys;$("#mflip").style.transform=`rotateY(${mys?180:0}deg)`;});
   const car=$("#car");
   if(car){
-    car.addEventListener("scroll",()=>setIdx(Math.round(car.scrollLeft/270)));
+    padCar();
+    car.addEventListener("scroll",()=>setIdx(Math.round(car.scrollLeft/step())));
     let d=null;
     car.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;d={x:e.clientX,l:car.scrollLeft,moved:false};car.style.scrollSnapType="none";car.style.cursor="grabbing";});
     car.addEventListener("pointermove",e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>4)d.moved=true;car.scrollLeft=d.l-dx;});
-    const end=e=>{if(!d)return;const dd=d;d=null;wasDrag=dd.moved;car.style.cursor="grab";const dx=e.clientX-dd.x;let i=Math.round(dd.l/270);if(dx<-40)i++;if(dx>40)i--;goTo(i);};
+    const end=e=>{if(!d)return;const dd=d;d=null;wasDrag=dd.moved;car.style.cursor="grab";const dx=e.clientX-dd.x;let i=Math.round(dd.l/step());if(dx<-40)i++;if(dx>40)i--;goTo(i);};
     car.addEventListener("pointerup",end);car.addEventListener("pointercancel",end);car.addEventListener("pointerleave",end);
-    if(idx)car.scrollLeft=idx*270;
+    if(idx)car.scrollLeft=idx*step();
     $("#prev")&&($("#prev").onclick=()=>goTo(idx-1));$("#next")&&($("#next").onclick=()=>goTo(idx+1));
     document.querySelectorAll("[data-dot]").forEach(b=>b.onclick=()=>goTo(+b.dataset.dot));
   }
