@@ -5,7 +5,7 @@
 const INK=0x16324f, SKY=0x3ec1f3, RED=0xff5a5a, YEL=0xffd23f, WHITE=0xffffff, MOUTH=0x7a1530, TONGUE=0xff7a90;
 const LINE=.034;                                   // einheitliche Konturstaerke
 // Rumpf von 2A ohne Arme (Arme kommen extra), lokale SVG-Koordinaten (+30/+74 = 2A-Raum)
-const TORSO="M100 8C124 8 134 26 134 42C134 56 126 64 122 68C138 74 146 100 148 128L168 200C172 210 164 212 156 212L118 212C112 212 108 208 106 200L100 184L94 200C92 208 88 212 82 212L44 212C36 212 28 210 32 200L52 128C54 100 62 74 78 68C74 64 66 56 66 42C66 26 76 8 100 8Z";
+const TORSO="M100 8C124 8 134 26 134 42C134 56 126 64 122 68C140 72 158 92 158 108C158 118 150 122 148 128L168 200C172 210 164 212 156 212L118 212C112 212 108 208 106 200L100 184L94 200C92 208 88 212 82 212L44 212C36 212 28 210 32 200L52 128C46 116 42 100 50 88C58 76 68 70 78 68C74 64 66 56 66 42C66 26 76 8 100 8Z";
 const MEEPLE="M100 18C122 18 132 34 132 50C132 64 124 72 120 76C144 80 184 90 184 110C184 122 168 122 152 118C144 116 140 122 144 134L164 206C168 216 160 218 152 218L116 218C110 218 106 214 104 206C103 200 97 200 96 206C94 214 90 218 84 218L48 218C40 218 32 216 36 206L56 134C60 122 56 116 48 118C32 122 16 122 16 110C16 90 56 80 80 76C76 72 68 64 68 50C68 34 78 18 100 18";
 const X=x=>(x-130)/100, Y=y=>(286-y)/100;           // 2A-SVG -> Welt (Fuesse auf y=0)
 
@@ -215,6 +215,7 @@ function frame(now){
   armL.rotation.z=m*(Math.sin(t*1.5)*.08+talkMix*Math.sin(t*4.1)*.12)+wv*Math.sin(ph)*.28-wv*.08;
   armR.rotation.z=m*(Math.sin(t*1.6+1)*.07+talkMix*(.12+Math.sin(t*4.6+.5)*.16));
   armR.rotation.y=m*talkMix*Math.sin(t*2.3)*.12;
+  if(F&&F.armR!=null){armR.rotation.z=F.armR;armL.rotation.z=F.armL;}
   // Atmen
   body0.scale.y=1+(m?Math.sin(t*2.2)*.012:0);
   // Blinzeln + Blick
@@ -238,7 +239,7 @@ function frame(now){
     const at=t-act.t,D=ACT_DUR[act.type]||1.5,p=Math.min(1,at/D),s1=Math.sin(p*Math.PI);
     if(act.type==="jump"){const sq2=p<.18?1-Math.sin(p/.18*Math.PI)*.14:p>.85?1-Math.sin((p-.85)/.15*Math.PI)*.12:1;const air=p<.18||p>.85?0:Math.sin((p-.18)/.67*Math.PI);geek.position.y+=air*.5;geek.scale.y*=sq2;geek.scale.x*=2-sq2;geek.scale.z*=2-sq2;geek.rotation.z+=Math.sin(p*Math.PI*2)*.08;armL.rotation.z-=air*.25;armR.rotation.z+=air*.4;}
     else if(act.type==="hover"){const e=Math.sin(Math.min(1,p*1.25)*Math.PI);geek.position.y+=e*.32;geek.rotation.z+=Math.sin(at*7)*.05*e;armR.rotation.z+=e*.3;armL.rotation.z-=e*.15;}
-    else if(act.type==="point"){const e=Math.pow(s1,.6);armR.rotation.z+=e*.42;head.rotation.y+=e*.4;geek.rotation.y+=e*.22;}
+    else if(act.type==="point"){const e=Math.pow(s1,.6);armR.rotation.z+=e*.32;head.rotation.y+=e*.4;geek.rotation.y+=e*.22;}
     else if(act.type==="glasses"){head.rotation.x-=s1*.16;head.rotation.z+=s1*.08;spark.visible=at<D;const k=Math.sin(Math.min(1,at/.9)*Math.PI);spark.scale.setScalar(.001+k*1.8);spark.rotation.z=at*3;}
     else if(act.type==="dice"){const w=Math.min(1,at/.35),r=at<.35?0:Math.min(1,(at-.35)/.3);armR.rotation.z+=w*.7-r*1.1+(r>=1?Math.max(0,1-(at-.65)/.4)*.4:0);if(at>=.35&&!dice.thrown)throwDice();}
     if(at>D){if(act.type==="glasses")spark.visible=false;act=null;}
