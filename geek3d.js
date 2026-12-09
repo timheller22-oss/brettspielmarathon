@@ -79,8 +79,8 @@ function buildGeek(){
     const sh=pathShape(d,x=>X(x+30)-X(px+30),y=>Y(y+74)-Y(py+74));
     const ab=.045,at=.17;g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh,ex(at,ab)).translate(0,0,-D/2),toon(SKY)));
     g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh,ex(at+LINE,ab+LINE)).translate(0,0,-D/2),INKM()));return g;};
-  armR=armPiece("M118 72C148 72 190 82 190 104C190 116 172 116 156 112C148 110 144 116 148 128C132 134 110 116 109 96C108 84 112 76 118 72Z",138,94);
-  armL=armPiece("M82 72C64 76 52 72 48 60C46 53 46 46 41 42C34 36 24 40 21 49C18 58 21 68 25 80C32 100 44 118 52 128C70 136 95 118 94 98C93 84 88 74 82 72Z",64,100);
+  armR=armPiece("M118 72C148 72 190 82 190 104C190 116 172 116 156 112C150 110 146 112 144 118C140 128 124 124 120 106C117 92 116 80 118 72Z",146,116);
+  armL=armPiece("M82 72C64 76 52 72 48 60C46 53 46 46 41 42C34 36 24 40 21 49C18 58 21 68 25 80C32 100 44 114 56 118C68 122 84 114 88 100C92 88 88 76 82 72Z",58,114);
   elbowL=new THREE.Group();
   // Fliege
   const bow=new THREE.Group();bow.position.set(0,Y(166),FZ+.005);lift.add(bow);
