@@ -15,7 +15,20 @@ function api(fn,args){
   return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args})})
     .then(r=>r.json()).then(r=>{if(r&&r.error)throw new Error(r.error);return r;});
 }
-function loadState(code){return fetch(API+"?api=state&code="+encodeURIComponent(code||"")).then(r=>r.json());}
+/* Laden: nie zwei Abfragen gleichzeitig, letzte Daten lokal merken */
+const _inflight={};
+const _ck=code=>"bsm-state:"+(code||"");
+function loadState(code){
+  const k=_ck(code);if(_inflight[k])return _inflight[k];
+  const p=fetch(API+"?api=state&code="+encodeURIComponent(code||"")).then(r=>r.json())
+    .then(st=>{if(st&&!st.error){try{localStorage.setItem(k,JSON.stringify({t:Date.now(),st}));}catch(e){}}return st;})
+    .finally(()=>{delete _inflight[k];});
+  return _inflight[k]=p;
+}
+function cachedState(code,maxAge){
+  try{const c=JSON.parse(localStorage.getItem(_ck(code))||"null");if(c&&c.st&&Date.now()-c.t<(maxAge||6*3600e3))return c.st;}catch(e){}
+  return null;
+}
 
 /* Hauptberechnung */
 /* BGG-Gesamtrangliste (Stand Nov. 2026): Platz, BGG-Durchschnitt */
@@ -253,5 +266,5 @@ function compute(S){
 
 function coverOf(S,name){if(!S||!name)return "";const base=String(name).replace(/\s*\(Tisch \d+\)$/,"");const g=(S.games||[]).find(x=>x.name===name)||(S.games||[]).find(x=>x.name===base);if(g&&g.cover)return g.cover;const p=(S.plays||[]).slice().reverse().find(x=>(x.game===name||x.game===base)&&x.cover);return p?p.cover:"";}
 
-window.BSM={BGG_TOP,bggOf,dez,coverOf,API,toMin,nowMin,fmtClock,fmtDur,fmtDurShort,norm,esc,api,loadState,compute};
+window.BSM={BGG_TOP,bggOf,dez,coverOf,API,toMin,nowMin,fmtClock,fmtDur,fmtDurShort,norm,esc,api,loadState,cachedState,compute};
 })();

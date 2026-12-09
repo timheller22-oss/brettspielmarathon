@@ -421,7 +421,7 @@ tr.first td{background:#fff3bf}
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="geek3d.js?v=12"></script>
-<script src="stats.js?v=1795734810"></script>
+<script src="stats.js?v=20261209"></script>
 <script>
 const {esc,fmtClock,fmtDur,fmtDurShort,norm}=BSM;
 const COLS=["#ffd9d9","#fff3bf","#cdeeff","#e5f6c8","#ffe2c7","#f6d8ff"];
@@ -707,8 +707,10 @@ function tick(){
   document.querySelectorAll(".panel.on .timer[data-start]").forEach(t=>{t.textContent=fmtDurShort(now-Number(t.dataset.start));});
   if(C){document.getElementById("progbar").style.width=C.tim.progress+"%";document.getElementById("progtxt").textContent="Marathon "+C.tim.progress+" %";}
 }
-function load(){BSM.loadState("").then(st=>{S=st;C=BSM.compute(S);renderTicker();if(!started){started=true;show();}tick();}).catch(()=>{});}
-load();setInterval(load,15000);setInterval(tick,1000);
+function onState(st){S=st;C=BSM.compute(S);renderTicker();if(!started){started=true;show();}tick();}
+function load(){if(document.hidden)return;BSM.loadState("").then(onState).catch(()=>{});}
+{const c=BSM.cachedState("");if(c)onState(c);}
+load();setInterval(load,30000);setInterval(tick,1000);
 setInterval(()=>{if(!C)return;C=BSM.compute(S);idx=(idx+1)%Math.max(1,build().length);show();},20000);
 document.addEventListener("keydown",e=>{if(!C)return;if(e.key==="ArrowRight"){idx=(idx+1)%panels.length;show();}if(e.key==="ArrowLeft"){idx=(idx-1+panels.length)%panels.length;show();}
   if(e.key==="n")showNews(true);if(e.key==="m"){SND.muted=!SND.muted;if(SND.muted)SND.stopBed();updateSoundBtn();}if(e.key==="Escape"){hideNews();hideAds();}if(e.key==="w")showAds();if(e.key==="f")goFull();});
