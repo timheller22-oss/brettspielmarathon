@@ -172,7 +172,7 @@ function front(c,pal,tag,when,extra,cta){
   return `<div class="face" style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;background:#111;border-radius:14px;padding:5px;box-shadow:6px 6px 0 rgba(0,0,0,.35)${extra.rot?";transform:rotateY(180deg)":""}">
 <div style="flex:1;min-height:0;background:repeating-linear-gradient(135deg,${pal[0]} 0 10px,${pal[1]} 10px 13px);border:2.5px solid #ffcc00;border-radius:10px;padding:7px;display:flex;flex-direction:column;gap:5px">
 <div class="bang" style="background:#111;border-radius:6px;padding:5px 8px;padding-right:46px;font-size:20px;line-height:1;color:#ffcc00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</div>
-<div style="position:relative;height:150px;flex:none;border:2.5px solid #111;border-radius:8px;overflow:hidden;background:repeating-conic-gradient(from 0deg at 50% 44%,${pal[2]} 0deg 7deg,#fffaf0 7deg 14deg)">${art}
+<div style="position:relative;height:138px;flex:none;border:2.5px solid #111;border-radius:8px;overflow:hidden;background:repeating-conic-gradient(from 0deg at 50% 44%,${pal[2]} 0deg 7deg,#fffaf0 7deg 14deg)">${art}
 </div>
 <div style="display:flex;align-items:stretch;gap:4px;min-width:0"><span class="bang" style="flex:none;background:#ffcc00;border:2px solid #111;border-radius:5px;padding:1px 7px;font-size:15px;line-height:1.15">${esc(when)}</span><span style="flex:1;min-width:0;display:flex;align-items:center;background:#fff;border:1.5px solid #111;border-radius:5px;padding:0 6px;font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(tag)}</span></div>
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px">${statH}</div>
