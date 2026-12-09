@@ -116,6 +116,8 @@ function mine(){
   return {books,waits};
 }
 function suggestions(books){
+  // Prio 1: Luecke zwischen zwei eigenen Runden fuellen. Prio 2: direkt davor oder danach (max. 60 Min. Wartezeit).
+  // Prio 3: alles andere. Innerhalb: kuerzeste Wartezeit, dann aehnliche Komplexitaet, dann mehr freie Plaetze.
   const now=new Date(), taken=new Set(books.map(g=>g.name));
   const W=S.waits.filter(isMe).map(w=>w.key);
   const wts=books.map(g=>g.weight).filter(v=>v!=null);
@@ -129,22 +131,16 @@ function suggestions(books){
     if(books.some(o=>o.s<g.e&&g.s<o.e))continue;
     const prev=books.filter(o=>o.e<=g.s).sort((a,b)=>b.e-a.e)[0];
     const next=books.filter(o=>o.s>=g.e).sort((a,b)=>a.s-b.s)[0];
-    let score=0, why="";
-    if(books.length){
-      if(prev&&next){score+=3;why="Passt genau in deine Lücke ab "+fmt(prev.e);}
-      else if(prev){score+=2-Math.min(1.5,(g.s-prev.e)/240);why="Passt nach "+base(prev.name)+" ab "+fmt(prev.e);}
-      else if(next){score+=2-Math.min(1.5,(next.s-g.e)/240);why="Passt vor "+base(next.name)+" um "+fmt(next.s);}
-    }
-    if(g.weight!=null){const d=Math.abs(g.weight-avgW);score+=1.5-Math.min(1.5,d);
-      if(!why||d<.4){const sim=books.slice().sort((a,b)=>Math.abs((a.weight||0)-g.weight)-Math.abs((b.weight||0)-g.weight))[0];
-        if(sim&&d<.4&&!why)why="Für Fans von "+base(sim.name);}}
-    score+=Math.min(free,4)*.15;
-    if(!why)why=free===1?"Nur noch 1 Platz frei":"Noch "+free+" Plätze frei";
-    out.push({g,free,why,score});
+    let tier=3,wait=0,why="";
+    if(prev&&next){tier=1;wait=(g.s-prev.e)+(next.s-g.e);why="Füllt deine Lücke "+fmt(prev.e)+"–"+fmt(next.s);}
+    else if(prev&&g.s-prev.e<=60){tier=2;wait=g.s-prev.e;why=(wait<=30?"Direkt nach ":"Im Anschluss an ")+base(prev.name);}
+    else if(next&&next.s-g.e<=60){tier=2;wait=next.s-g.e;why=(wait<=30?"Direkt vor ":"Kurz vor ")+base(next.name);}
+    else{wait=prev?g.s-prev.e:next?next.s-g.e:0;why=free===1?"Nur noch 1 Platz frei":"Noch "+free+" Plätze frei";}
+    const sim=g.weight!=null?Math.abs(g.weight-avgW):1;
+    out.push({g,free,why,tier,wait,sim});
   }
-  return out.sort((a,b)=>b.score-a.score||a.g.s-b.g.s);
+  return out.sort((a,b)=>a.tier-b.tier||a.wait-b.wait||a.sim-b.sim||b.free-a.free||a.g.s-b.g.s);
 }
-
 function avatars(names,bg){return '<div style="display:flex">'+names.slice(0,5).map(n=>`<span class="av" title="${esc(n)}" style="background:${bg||"#fff"}">${esc(n.charAt(0).toUpperCase())}</span>`).join("")+'</div>';}
 function burst(txt,size,bg,col,fs){return `<div style="flex:none;width:${size}px;height:${size}px;background:#111;clip-path:${BURST};display:grid;place-items:center"><div style="width:${size-7}px;height:${size-7}px;background:${bg};clip-path:${BURST};display:grid;place-items:center;text-align:center;font-family:Bangers,Impact,sans-serif;font-size:${fs}px;line-height:.95;color:${col}">${txt}</div></div>`;}
 
