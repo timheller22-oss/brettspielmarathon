@@ -79,8 +79,8 @@ function buildGeek(){
     const sh=pathShape(d,x=>X(x+30)-X(px+30),y=>Y(y+74)-Y(py+74));
     const ab=.045,at=.17;g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh,ex(at,ab)).translate(0,0,-D/2),toon(SKY)));
     g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh,ex(at+LINE,ab+LINE)).translate(0,0,-D/2),INKM()));return g;};
-  armR=armPiece("M118 72C148 72 190 82 190 104C190 116 172 116 156 112C148 110 144 116 148 128L130 120L116 78Z",138,94);
-  armL=armPiece("M82 72C64 76 52 72 48 60C46 53 46 46 41 42C34 36 24 40 21 49C18 58 21 68 25 80C32 100 44 118 52 128L70 120L84 78Z",64,100);
+  armR=armPiece("M118 72C148 72 190 82 190 104C190 116 172 116 156 112C148 110 144 116 148 128C132 134 110 116 109 96C108 84 112 76 118 72Z",138,94);
+  armL=armPiece("M82 72C64 76 52 72 48 60C46 53 46 46 41 42C34 36 24 40 21 49C18 58 21 68 25 80C32 100 44 118 52 128C70 136 95 118 94 98C93 84 88 74 82 72Z",64,100);
   elbowL=new THREE.Group();
   // Fliege
   const bow=new THREE.Group();bow.position.set(0,Y(166),FZ+.005);lift.add(bow);
@@ -236,9 +236,9 @@ function frame(now){
   // ---------- Aktionen fuer Abwechslung ----------
   if(act&&!F&&!reduce){
     const at=t-act.t,D=ACT_DUR[act.type]||1.5,p=Math.min(1,at/D),s1=Math.sin(p*Math.PI);
-    if(act.type==="jump"){const sq2=p<.18?1-Math.sin(p/.18*Math.PI)*.14:p>.85?1-Math.sin((p-.85)/.15*Math.PI)*.12:1;const air=p<.18||p>.85?0:Math.sin((p-.18)/.67*Math.PI);geek.position.y+=air*.5;geek.scale.y*=sq2;geek.scale.x*=2-sq2;geek.scale.z*=2-sq2;geek.rotation.z+=Math.sin(p*Math.PI*2)*.08;armL.rotation.z-=air*.3;armR.rotation.z+=air*.6;}
+    if(act.type==="jump"){const sq2=p<.18?1-Math.sin(p/.18*Math.PI)*.14:p>.85?1-Math.sin((p-.85)/.15*Math.PI)*.12:1;const air=p<.18||p>.85?0:Math.sin((p-.18)/.67*Math.PI);geek.position.y+=air*.5;geek.scale.y*=sq2;geek.scale.x*=2-sq2;geek.scale.z*=2-sq2;geek.rotation.z+=Math.sin(p*Math.PI*2)*.08;armL.rotation.z-=air*.25;armR.rotation.z+=air*.4;}
     else if(act.type==="hover"){const e=Math.sin(Math.min(1,p*1.25)*Math.PI);geek.position.y+=e*.32;geek.rotation.z+=Math.sin(at*7)*.05*e;armR.rotation.z+=e*.3;armL.rotation.z-=e*.15;}
-    else if(act.type==="point"){const e=Math.pow(s1,.6);armR.rotation.z+=e*.75;head.rotation.y+=e*.4;geek.rotation.y+=e*.22;}
+    else if(act.type==="point"){const e=Math.pow(s1,.6);armR.rotation.z+=e*.42;head.rotation.y+=e*.4;geek.rotation.y+=e*.22;}
     else if(act.type==="glasses"){head.rotation.x-=s1*.16;head.rotation.z+=s1*.08;spark.visible=at<D;const k=Math.sin(Math.min(1,at/.9)*Math.PI);spark.scale.setScalar(.001+k*1.8);spark.rotation.z=at*3;}
     else if(act.type==="dice"){const w=Math.min(1,at/.35),r=at<.35?0:Math.min(1,(at-.35)/.3);armR.rotation.z+=w*.7-r*1.1+(r>=1?Math.max(0,1-(at-.65)/.4)*.4:0);if(at>=.35&&!dice.thrown)throwDice();}
     if(at>D){if(act.type==="glasses")spark.visible=false;act=null;}
