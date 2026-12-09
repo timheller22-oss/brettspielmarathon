@@ -223,18 +223,18 @@ function render(){
   }
   const {books,waits}=mine(), all=suggestions(books), sugg=all[0]||null, free=all.slice(sugg?1:0,(sugg?1:0)+3);
   const d=daysLeft();
-  const cap=d>1?`Unterdessen, ${d} Tage vor dem Marathon …`:d===1?"Unterdessen, morgen ist Marathon …":d===0?"Heute ist Marathon-Tag!":"Der Marathon ist vorbei. Danke fürs Mitspielen!";
-  const hello=books.length?`Hallo ${esc(first(name))}! Hier ist dein Fahrplan!`:`Hallo ${esc(first(name))}! Hier ist dein Ticket!`;
+  const cap=d>1?`Noch ${d} Tage bis zum Brettspielmarathon!`:d===1?"Morgen ist Brettspielmarathon!":d===0?"Heute ist Marathon-Tag!":"Der Marathon ist vorbei. Danke fürs Mitspielen!";
+  const hello=`Hallo ${esc(first(name))}! Hier findest du deine persönliche Übersicht für den 27.12.`;
   const span=books.length?`${books.length===1?"1 Runde":books.length+" Runden"} · ca. ${fmt(books[0].s)}–${fmt(Math.max(...books.map(g=>g.e)))}`:"";
   const rows=books.map((g,i)=>{const c=TCOL[i%3];return `<div class="row"><div class="t" style="background:${c[0]};color:${c[1]}">${g.start}</div><div class="m"><b>${esc(base(g.name))}</b><span>bis ca. ${fmt(g.e)}</span></div><div class="p">${avatars(playersOf(g))}</div></div>`;}).join("")
     +waits.map(g=>`<div class="row" style="opacity:.85"><div class="t" style="background:#fff">${g.start}</div><div class="m"><b>${esc(base(g.name))}</b><span>Warteliste, du rückst automatisch nach</span></div></div>`).join("");
   const showPack=books.length||sugg;
   const freeSum=free.reduce((a,x)=>a+x.free,0);
   app.innerHTML=`
-<div style="position:relative;height:112px;border:3px solid #111;box-shadow:6px 6px 0 #111;overflow:hidden;background:repeating-conic-gradient(from 0deg at 22% 80%,#ffcc00 0deg 5deg,#ffe680 5deg 10deg)">
+<div style="position:relative;min-height:122px;padding:38px 10px 12px 116px;box-sizing:border-box;border:3px solid #111;box-shadow:6px 6px 0 #111;overflow:hidden;background:repeating-conic-gradient(from 0deg at 22% 80%,#ffcc00 0deg 5deg,#ffe680 5deg 10deg)">
 <span style="position:absolute;left:-3px;top:-3px;background:#fff3b0;border:3px solid #111;font-weight:700;font-size:12px;font-style:italic;padding:4px 9px">${cap}</span>
 ${F.HERO_SVG}
-<div class="bang" style="position:absolute;left:116px;right:12px;top:34px;background:#fff;border:3px solid #111;border-radius:22px;padding:8px 12px;font-size:18px;line-height:1.05">${hello}
+<div class="bang" style="position:relative;background:#fff;border:3px solid #111;border-radius:20px;padding:7px 11px;font-size:16px;line-height:1.08">${hello}
 <svg viewBox="0 0 30 22" width="30" height="22" aria-hidden="true" style="position:absolute;left:-26px;top:20px"><path d="M30 2 L2 14 L30 18" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"></path><path d="M31 4 L31 16" stroke="#fff" stroke-width="5"></path></svg></div></div>
 <div class="status" id="status"></div>
 <div class="sechead"><span class="h2">Deine Spiele</span><small>${span}</small></div>
