@@ -106,6 +106,14 @@ tr.first td{background:#fff3bf}
 .kn{font:400 calc(1.9*var(--u)) var(--fd);letter-spacing:.03em}.km{font-size:calc(1.1*var(--u));color:#555}
 .ring.big{width:calc(15*var(--u));height:calc(15*var(--u))}.ring.big span{font-size:calc(4*var(--u))}
 /* Awards als Sammelkarten */
+.aico{flex:none;width:calc(11*var(--u));height:calc(11*var(--u));display:grid;place-items:center;transform:rotate(-6deg);filter:drop-shadow(calc(.45*var(--u)) calc(.45*var(--u)) 0 rgba(0,0,0,.85));animation:aicoPop .7s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--d,0)*120ms + 250ms)}
+.aico svg{width:100%;height:100%;overflow:visible}.aico span{font-size:calc(7*var(--u))}
+@keyframes aicoPop{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1) rotate(-6deg)}}
+.acard{flex-direction:row!important;text-align:left!important;gap:calc(1.6*var(--u))!important;padding:calc(1*var(--u)) calc(1.8*var(--u))!important}
+.atext{display:flex;flex-direction:column;align-items:flex-start;gap:calc(.5*var(--u));min-width:0;flex:1}
+.awards.one .acard{flex-direction:column!important;text-align:center!important}.awards.one .atext{align-items:center;flex:none;max-width:100%}
+.awards.one .aico{width:calc(13*var(--u));height:calc(13*var(--u))}
+@media (prefers-reduced-motion:reduce){.aico{animation:none}}
 .awards.one{flex:0 1 calc(28*var(--u));margin:auto 0}
 .awards{display:grid;grid-template-columns:repeat(var(--ac-n,3),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:calc(1.2*var(--u)) calc(1.4*var(--u));flex:1;min-height:0;align-self:stretch;padding:0 calc(.6*var(--u)) calc(.6*var(--u)) 0}
 .acard{background:var(--ac);border:calc(.4*var(--u)) solid #111;box-shadow:calc(.5*var(--u)) calc(.5*var(--u)) 0 #111;padding:calc(.8*var(--u)) calc(1*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(.5*var(--u));text-align:center;min-width:0;min-height:0;overflow:hidden;transform:rotate(var(--rot))}
@@ -412,7 +420,7 @@ tr.first td{background:#fff3bf}
   <div class="ticker off" id="tickerBox"><b>LIVE</b><div class="tview"><div class="ttrack" id="ticker"></div></div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="geek3d.js?v=11"></script>
+<script src="geek3d.js?v=12"></script>
 <script src="stats.js?v=1795734810"></script>
 <script>
 const {esc,fmtClock,fmtDur,fmtDurShort,norm}=BSM;
@@ -445,11 +453,20 @@ function kingPanel(){
   return `<h2>🎯 Spielkönig <small>Anteil geschlagener Gegner, ab 2 Partien</small></h2><div class="kings">${list.map((x,i)=>{const q=Math.round(x.quote*100);
     return `<div class="king ${i===0?"top":""}"><div class="ring" style="--q:${q}"><span>${q}<small>%</small></span></div>${i===0?`<div class="crown">👑</div>`:""}<div class="kn">${i+1}. ${esc(x.name)}</div><div class="km">${x.plays} Partien</div></div>`;}).join("")}</div>`;
 }
+const AW_SVG=(()=>{const W='stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';const svg=b=>`<svg viewBox="0 0 100 100" ${W}>${b}</svg>`;return{
+"Catering-Award":svg(`<path d="M34 20c-5-5 5-8 0-15M66 20c-5-5 5-8 0-15" fill="none" stroke-width="4"/><path d="M12 56h12M76 56h12" stroke-width="8"/><path d="M22 48h56v24c0 9-7 16-16 16H38c-9 0-16-7-16-16z" fill="#e63b2e"/><path d="M31 58v14" stroke="#fff" stroke-width="5"/><path d="M20 46c0-12 14-16 30-16s30 4 30 16z" fill="#ffcc00"/><circle cx="50" cy="27" r="6" fill="#e63b2e"/>`),
+"Marathon-Champion":svg(`<path d="M30 26H16c0 16 8 22 16 22M70 26h14c0 16-8 22-16 22" fill="none" stroke-width="6"/><path d="M28 14h44v22c0 17-10 28-22 28S28 53 28 36z" fill="#ffcc00"/><path d="M36 22v14c0 7 3 12 7 15" fill="none" stroke="#fff" stroke-width="4"/><path d="M50 26l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff" stroke-width="3"/><path d="M44 64h12v10H44z" fill="#ffcc00"/><path d="M30 74h40v14H30z" fill="#e63b2e"/>`),
+"Spielkönig":svg(`<path d="M50 34a11 11 0 0 1 11 11c0 3-1 5-3 7l19 7c4 2 6 6 4 10-2 3-6 4-10 3l-6-2 9 17c1 4-1 7-5 7H60l-10-13-10 13H31c-4 0-6-3-5-7l9-17-6 2c-4 1-8 0-10-3-2-4 0-8 4-10l19-7c-2-2-3-4-3-7a11 11 0 0 1 11-11z" fill="#3aa0ff"/><path d="M34 32l3-22 9 10 4-12 4 12 9-10 3 22z" fill="#ffcc00"/><circle cx="50" cy="8" r="3" fill="#e63b2e" stroke-width="3"/>`),
+"Sitzfleisch":svg(`<path d="M24 66v22M62 66v22" stroke-width="7"/><path d="M26 20h32v36H26z" fill="#d98b3a"/><path d="M18 54h52v12H18z" fill="#e63b2e"/><circle cx="70" cy="34" r="20" fill="#fff"/><path d="M70 34V22M70 34l9 6" stroke-width="5"/><circle cx="70" cy="34" r="2.5" fill="#111" stroke="none"/><path d="M58 10l-6-4M82 10l6-4" stroke-width="5"/>`),
+"Seriensieger":svg(`<path d="M50 6c4 16 26 24 26 50 0 19-12 32-26 32S24 75 24 58c0-13 8-20 12-28 2 8 6 13 10 13-2-13 0-27 4-37z" fill="#e63b2e"/><path d="M50 46c4 8 13 12 13 23 0 9-6 15-13 15s-13-6-13-15c0-6 4-9 7-13 1 4 3 6 5 6-1-6 0-12 1-16z" fill="#ffcc00" stroke-width="4"/><path d="M78 16l4-8 4 8 8 4-8 4-4 8-4-8-8-4z" fill="#ffcc00" stroke-width="3"/>`),
+"Ewiger Zweiter":svg(`<path d="M30 4h14l12 34H42z" fill="#3aa0ff"/><path d="M70 4H56L44 38h14z" fill="#e63b2e"/><circle cx="50" cy="64" r="26" fill="#d7dde4"/><circle cx="50" cy="64" r="17" fill="#eef2f6" stroke-width="3"/><text x="50" y="76" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="32" fill="#111" stroke="none">2</text><path d="M34 52a20 20 0 0 1 10-8" fill="none" stroke="#fff" stroke-width="4"/>`),
+"Tims Erzfeind":svg(`<path d="M28 36L16 8l22 18zM72 36l12-28-22 18z" fill="#e63b2e"/><rect x="20" y="28" width="60" height="60" rx="12" fill="#fff"/><path d="M32 46l14 6M68 46l-14 6" stroke-width="5"/><circle cx="40" cy="58" r="4.5" fill="#111" stroke="none"/><circle cx="60" cy="58" r="4.5" fill="#111" stroke="none"/><path d="M34 70q16 12 32 0" fill="none"/><path d="M42 74l3 5 3-4M52 75l3 4 3-5" fill="#fff" stroke-width="3"/>`)
+};})();
 function awardPanel(list,off,pg,pgs){
   list=list||C.awards;off=off||0;const n=list.length;
   return `<h2>⭐ Awards${pgs>1?` <small>${pg}/${pgs}</small>`:""}</h2><div class="awards${n<=3?" one":""}" style="--ac-n:${n<=3?Math.max(1,n):2}">${list.map((a,j)=>{const i=off+j;return `
-    <div class="acard" style="--ac:${COLS[i%6]};--rot:${i%2?1.5:-1.5}deg"><div class="aburst">${a.icon}</div><div class="aband">${esc(a.title)}</div>
-    <div class="awho" style="font-size:calc(${Math.min(3,32/Math.max(8,String(a.who).length)).toFixed(2)}*var(--u))">${esc(a.who)}</div><div class="aval">${esc(a.val)}</div></div>`;}).join("")}</div>`;
+    <div class="acard" style="--d:${j};--ac:${COLS[i%6]};--rot:${i%2?1.5:-1.5}deg"><div class="aico">${AW_SVG[a.title]||`<span>${a.icon}</span>`}</div><div class="atext"><div class="aband">${esc(a.title)}</div>
+    <div class="awho" style="font-size:calc(${Math.min(3,32/Math.max(8,String(a.who).length)).toFixed(2)}*var(--u))">${esc(a.who)}</div><div class="aval">${esc(a.val)}</div></div></div>`;}).join("")}</div>`;
 }
 function timPanel(){
   const t=C.tim,q=t.quote==null?null:Math.round(t.quote*100);
