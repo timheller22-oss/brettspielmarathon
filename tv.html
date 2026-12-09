@@ -106,13 +106,14 @@ tr.first td{background:#fff3bf}
 .kn{font:400 calc(1.9*var(--u)) var(--fd);letter-spacing:.03em}.km{font-size:calc(1.1*var(--u));color:#555}
 .ring.big{width:calc(15*var(--u));height:calc(15*var(--u))}.ring.big span{font-size:calc(4*var(--u))}
 /* Awards als Sammelkarten */
-.awards{display:grid;grid-template-columns:repeat(var(--ac-n,3),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:calc(1.2*var(--u)) calc(1.4*var(--u));flex:1;min-height:0;max-height:calc(32*var(--u));align-self:stretch;padding:0 calc(.6*var(--u)) calc(.6*var(--u)) 0}
+.awards.one{flex:0 1 calc(28*var(--u));margin:auto 0}
+.awards{display:grid;grid-template-columns:repeat(var(--ac-n,3),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:calc(1.2*var(--u)) calc(1.4*var(--u));flex:1;min-height:0;align-self:stretch;padding:0 calc(.6*var(--u)) calc(.6*var(--u)) 0}
 .acard{background:var(--ac);border:calc(.4*var(--u)) solid #111;box-shadow:calc(.5*var(--u)) calc(.5*var(--u)) 0 #111;padding:calc(.8*var(--u)) calc(1*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(.5*var(--u));text-align:center;min-width:0;min-height:0;overflow:hidden;transform:rotate(var(--rot))}
-.aburst{flex:none;width:calc(4.6*var(--u));height:calc(4.6*var(--u));display:grid;place-items:center;font-size:calc(2.4*var(--u));background:#fff;
+.aburst{flex:none;width:calc(5.6*var(--u));height:calc(5.6*var(--u));display:grid;place-items:center;font-size:calc(2.9*var(--u));background:#fff;
  clip-path:polygon(50% 0,61% 22%,88% 8%,80% 34%,100% 44%,80% 58%,94% 86%,66% 76%,52% 100%,40% 78%,12% 92%,20% 62%,0 50%,20% 36%,8% 10%,36% 22%)}
-.aband{background:#111;color:#ffcc00;font:400 calc(1.3*var(--u)) var(--fd);letter-spacing:.06em;padding:calc(.2*var(--u)) calc(.8*var(--u));max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
-.awho{font:400 calc(2.4*var(--u))/1.05 var(--fd);letter-spacing:.03em;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.aval{font-size:calc(1.15*var(--u));line-height:1.25;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.aband{background:#111;color:#ffcc00;font:400 calc(1.6*var(--u)) var(--fd);letter-spacing:.06em;padding:calc(.2*var(--u)) calc(.8*var(--u));max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.awho{font:400 calc(3*var(--u))/1.05 var(--fd);letter-spacing:.03em;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aval{font-size:calc(1.4*var(--u));line-height:1.25;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 /* Tims Marathon */
 .tims{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(2*var(--u));flex:1;align-items:center}
 .tcard{display:flex;flex-direction:column;align-items:center;gap:calc(.6*var(--u));text-align:center}
@@ -444,10 +445,11 @@ function kingPanel(){
   return `<h2>🎯 Spielkönig <small>Anteil geschlagener Gegner, ab 2 Partien</small></h2><div class="kings">${list.map((x,i)=>{const q=Math.round(x.quote*100);
     return `<div class="king ${i===0?"top":""}"><div class="ring" style="--q:${q}"><span>${q}<small>%</small></span></div>${i===0?`<div class="crown">👑</div>`:""}<div class="kn">${i+1}. ${esc(x.name)}</div><div class="km">${x.plays} Partien</div></div>`;}).join("")}</div>`;
 }
-function awardPanel(){
-  return `<h2>⭐ Awards</h2><div class="awards" style="--ac-n:${C.awards.length<=3?Math.max(1,C.awards.length):C.awards.length===4?2:C.awards.length<=6?3:4}">${C.awards.map((a,i)=>`
+function awardPanel(list,off,pg,pgs){
+  list=list||C.awards;off=off||0;const n=list.length;
+  return `<h2>⭐ Awards${pgs>1?` <small>${pg}/${pgs}</small>`:""}</h2><div class="awards${n<=3?" one":""}" style="--ac-n:${n<=3?Math.max(1,n):2}">${list.map((a,j)=>{const i=off+j;return `
     <div class="acard" style="--ac:${COLS[i%6]};--rot:${i%2?1.5:-1.5}deg"><div class="aburst">${a.icon}</div><div class="aband">${esc(a.title)}</div>
-    <div class="awho" style="font-size:calc(${Math.min(2.4,26/Math.max(8,String(a.who).length)).toFixed(2)}*var(--u))">${esc(a.who)}</div><div class="aval">${esc(a.val)}</div></div>`).join("")}</div>`;
+    <div class="awho" style="font-size:calc(${Math.min(3,32/Math.max(8,String(a.who).length)).toFixed(2)}*var(--u))">${esc(a.who)}</div><div class="aval">${esc(a.val)}</div></div>`;}).join("")}</div>`;
 }
 function timPanel(){
   const t=C.tim,q=t.quote==null?null:Math.round(t.quote*100);
@@ -634,7 +636,8 @@ function build(){
   out.push(()=>!C.medals.length?`<h2>🥇 Medaillenspiegel</h2>${emptyP("Noch keine Medaillen vergeben")}`:medalPanel());
   out.push(()=>!C.byPoints.length?`<h2>🏆 Marathon-Champion</h2>${emptyP("Noch keine Partie beendet")}`:champPanel());
   out.push(()=>!C.byQuote.length?`<h2>🎯 Spielkönig</h2>${emptyP("Wertung ab 2 beendeten Partien")}`:kingPanel());
-  out.push(()=>awardPanel());
+  {const aw=C.awards,ap=Math.max(1,Math.ceil(aw.length/4)),per=Math.ceil(aw.length/ap)||1;
+   for(let k=0;k<ap;k++){const part=aw.slice(k*per,(k+1)*per);out.push(()=>awardPanel(part,k*per,k+1,ap));}}
   out.push(()=>timPanel());
   if(C.spot&&C.spot.length){const f=()=>spotPanel();f.spot=true;out.push(f);}
   out.push(()=>top100Panel());
