@@ -187,12 +187,9 @@ function guestList(){
 function ticketMsg(n){
   const gs=S.bookings.filter(b=>norm(b.name)===norm(n)).map(b=>S.games.find(g=>g.name===b.key)).filter(Boolean).sort((a,b)=>a.s-b.s);
   const first=n.split(/\s+/)[0],link=TBASE+encodeURIComponent(n);
-  let t=`Hallo ${first}! Hier ist dein persönliches Ticket für Tims Brettspielmarathon am 27.12.:\n${link}\n\n`;
-  if(gs.length){
-    const list=gs.map(g=>`${g.start} ${g.name.replace(/\s*\(Tisch \d+\)$/,"")}`);
-    const txt=list.length>1?list.slice(0,-1).join(", ")+" und "+list[list.length-1]:list[0];
-    t+=`Du spielst ${txt}, bist also ungefähr von ${fmtT(gs[0].s)} bis ${fmtT(Math.max(...gs.map(g=>g.e)))} dabei. Im Ticket wartet ein Booster mit allen Infos zu deinen Spielen und ein paar freie Plätze, die gut in deinen Plan passen.`;
-  }else t+=`Noch hast du keine Runde gebucht. Im Ticket findest du freie Plätze, die noch zu haben sind, und kannst dich direkt eintragen.`;
+  const t=`Hallo ${first}! Dein persönliches Ticket für Tims Brettspielmarathon am 27.12. ist da 🎲\n${link}\n\n`
+    +(gs.length?`Darin findest du deine Runden, deinen Booster und freie Plätze, die zu deinem Plan passen.`:`Noch hast du keine Runde gebucht. Im Ticket findest du freie Plätze, die zu dir passen.`)
+    +` Und: Auf der Buchungsseite gibt es neue Spiele, schau mal rein!`;
   return {t,gs,link};
 }
 function renderTickets(){
