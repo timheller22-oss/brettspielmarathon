@@ -155,29 +155,29 @@ function cardData(g){
   const players=i.players||("bis "+g.seats);
   return {
     name:base(g.name), cover:g.cover||i.cover||"",
-    stats:[["Komplexität",g.weight!=null?dez(g.weight,1)+" / 5":(i.level||"–")],["Minuten",time],["Spieler",players],
-           ["BGG-Rang",r?"#"+r.rank:"–"],["Erschienen",i.year||"–"],["Start",g.start]],
+    stats:[["Komplexität",g.weight!=null?dez(g.weight,1):"–"],["Minuten",time],["Spieler",players],["BGG-Rang",r?"#"+r.rank:"–"],
+           ["Erschienen",i.year||"–"],["Bewertung",avg!=null?dez(avg,1):"–"],["Anspruch",i.level||(g.weight==null?"–":g.weight<2?"Leicht":g.weight<3?"Mittel":"Schwer")],["Plätze",String(g.seats)]],
+    num:"#"+String(Math.max(1,S.games.findIndex(x=>x.name===g.name)+1)).padStart(3,"0"),
     desc:g.desc||i.desc||(i.steps&&i.steps[0])||"",
     video:g.video||("https://www.youtube.com/results?search_query="+encodeURIComponent(base(g.name)+" Regeln erklärt")),
     badge:avg!=null?dez(avg,1):""
   };
 }
 function front(c,pal,tag,when,extra,cta){
-  const st=c.stats.filter(x=>["Komplexität","Minuten","Spieler","BGG-Rang"].indexOf(x[0])>=0);
-  const statH=st.map(([k,v])=>`<div style="background:#fff;border:1.5px solid #111;border-radius:5px;padding:2px 1px;display:flex;flex-direction:column;align-items:center;min-width:0"><span style="font-size:7.5px;font-weight:700;line-height:1.1;white-space:nowrap">${esc(k)}</span><span class="bang" style="font-size:13.5px;line-height:1.05;white-space:nowrap">${esc(String(v).replace(" / 5",""))}</span></div>`).join("");
-  const art=c.cover?`<img src="${esc(c.cover)}" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('nocov');this.remove()" style="position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;filter:blur(7px) saturate(1.3) brightness(.85)">
+  const statH=c.stats.map(([k,v])=>`<div style="background:#fff;border:1.5px solid #111;border-radius:5px;padding:2px 1px;display:flex;flex-direction:column;align-items:center;min-width:0"><span style="font-size:7px;font-weight:700;line-height:1.1;white-space:nowrap">${esc(k)}</span><span class="bang" style="font-size:13px;line-height:1.05;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis">${esc(v)}</span></div>`).join("");
+  const art=c.cover?`<img src="${esc(c.cover)}" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('nocov');this.remove()" style="position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(16px) saturate(1.35) brightness(.85)">
 <img src="${esc(c.cover)}" alt="Cover ${esc(c.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" style="position:absolute;left:50%;top:50%;height:86%;max-width:86%;transform:translate(-50%,-50%) rotate(-2deg);object-fit:contain;border:2.5px solid #111;box-shadow:4px 4px 0 rgba(0,0,0,.45);background:#fff">`
     :`<div class="bang" style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10px;font-size:26px;line-height:1;color:#111">${esc(c.name)}</div>`;
-  const badge=c.badge?`<div style="position:absolute;right:-8px;top:-10px;width:58px;height:58px;background:#111;clip-path:${BURST2};display:grid;place-items:center;z-index:2"><div style="width:49px;height:49px;background:#ffcc00;clip-path:${BURST2};display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.9;padding-top:3px"><span class="bang" style="font-size:16px">${c.badge}</span><span style="font-size:7px;font-weight:700">BGG</span></div></div>`:"";
+  const badge=c.badge?`<div style="position:absolute;right:13px;top:12px;width:42px;height:42px;border-radius:50%;background:#ffcc00;border:2.5px solid #111;box-shadow:2px 2px 0 #111;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.9;z-index:2"><span class="bang" style="font-size:${c.badge.length>3?12:15}px">${c.badge}</span>${/\d/.test(c.badge)?'<span style="font-size:6.5px;font-weight:700">BGG</span>':''}</div>`:"";
   return `<div class="face" style="position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;background:#111;border-radius:14px;padding:5px;box-shadow:6px 6px 0 rgba(0,0,0,.35)${extra.rot?";transform:rotateY(180deg)":""}">
 <div style="flex:1;min-height:0;background:repeating-linear-gradient(135deg,${pal[0]} 0 10px,${pal[1]} 10px 13px);border:2.5px solid #ffcc00;border-radius:10px;padding:7px;display:flex;flex-direction:column;gap:5px">
-<div class="bang" style="background:#111;border-radius:6px;padding:5px 8px;padding-right:44px;font-size:20px;line-height:1;color:#ffcc00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</div>
-<div style="position:relative;height:160px;flex:none;border:2.5px solid #111;border-radius:8px;overflow:hidden;background:repeating-conic-gradient(from 0deg at 50% 44%,${pal[2]} 0deg 7deg,#fffaf0 7deg 14deg)">${art}
+<div class="bang" style="background:#111;border-radius:6px;padding:5px 8px;padding-right:46px;font-size:20px;line-height:1;color:#ffcc00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</div>
+<div style="position:relative;height:150px;flex:none;border:2.5px solid #111;border-radius:8px;overflow:hidden;background:repeating-conic-gradient(from 0deg at 50% 44%,${pal[2]} 0deg 7deg,#fffaf0 7deg 14deg)">${art}
 </div>
 <div style="display:flex;align-items:stretch;gap:4px;min-width:0"><span class="bang" style="flex:none;background:#ffcc00;border:2px solid #111;border-radius:5px;padding:1px 7px;font-size:15px;line-height:1.15">${esc(when)}</span><span style="flex:1;min-width:0;display:flex;align-items:center;background:#fff;border:1.5px solid #111;border-radius:5px;padding:0 6px;font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(tag)}</span></div>
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px">${statH}</div>
-<div style="flex:1;min-height:0;overflow:hidden;background:#fffaf0;border:1.5px solid #111;border-radius:6px;padding:3px 7px;font-size:10px;line-height:1.25">${esc(c.desc)}</div>
-${cta}
+<div style="flex:1;min-height:0;overflow:hidden;background:#fffaf0;border:1.5px solid #111;border-radius:6px;padding:4px 7px"><div style="font-size:10px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(c.desc)}</div></div>
+<div style="flex:none;text-align:center;font-size:6.5px;font-weight:700;letter-spacing:.22em;line-height:1;color:#111;opacity:.8;margin-top:-1px">TIMS BRETTSPIELMARATHON ${c.num}</div>
 </div>${badge}${extra.over||""}
 <div style="position:absolute;inset:0;border-radius:14px;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.65) 0%,rgba(255,255,255,.15) 25%,rgba(255,255,255,0) 50%);mix-blend-mode:soft-light;opacity:calc(.1 + var(--hi,0) * .9);transition:opacity .3s"></div></div>`;
 }
@@ -191,7 +191,7 @@ function wrap3d(inner,i,anim){
 function cardsHTML(books,sugg){
   const out=books.map((g,i)=>{
     const c=cardData(g), p=playersOf(g);
-    const inner=front(c,PAL[i%PAL.length],p.length?"mit "+p.join(", "):"Noch keine Mitspieler",`${g.start} Uhr`,{},vidBtn(c))+F.BACK;
+    const inner=front(c,PAL[i%PAL.length],p.length?"mit "+p.join(", "):"Noch keine Mitspieler",`${g.start} Uhr`,{},"")+F.BACK;
     return wrap3d(inner,i,`cardFlip 1.2s cubic-bezier(.25,1.2,.35,1) ${(.5+i*.25).toFixed(2)}s both,cardSway 7s ease-in-out ${(2.2+i*.4).toFixed(1)}s infinite`);
   });
   if(sugg){
@@ -199,7 +199,7 @@ function cardsHTML(books,sugg){
     const over=`<div style="position:absolute;inset:0;border-radius:14px;pointer-events:none;background:rgba(17,17,17,.22);display:flex;flex-direction:column;align-items:center;justify-content:center">
 <span aria-hidden="true" class="bang" style="font-size:210px;line-height:.8;color:#ffcc00;-webkit-text-stroke:5px #111;paint-order:stroke fill;text-shadow:8px 8px 0 #111;transform:rotate(-8deg);animation:qPulse 1.8s ease-in-out infinite">?</span>
 <button type="button" class="bang" data-book="${esc(g.name)}" style="position:absolute;left:12px;right:12px;bottom:12px;pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:8px;background:#ffcc00;border:3px solid #111;border-radius:8px;padding:9px;box-shadow:4px 4px 0 #111,0 0 0 4px rgba(255,204,0,.45);font-size:22px;color:#111;cursor:pointer;animation:ctaPulse 1.4s ease-in-out infinite">▶ Jetzt buchen</button></div>`;
-    const back=front(c,SUGG,`${sugg.free===1?"1 Platz":sugg.free+" Plätze"} frei · ${sugg.why}`,g.start,{rot:true,over},vidBtn(c));
+    const back=front(c,SUGG,`${sugg.free===1?"1 Platz":sugg.free+" Plätze"} frei · ${sugg.why}`,g.start,{rot:true,over},"");
     const inner=`<div id="mflip" style="position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(${mys?180:0}deg);transition:transform 1s cubic-bezier(.3,1.35,.4,1)">${F.MYST_FRONT.replace("Dein Vorschlag …","Dein Vorschlag …")}${back}</div>`;
     out.push(wrap3d(inner,books.length,`dealIn .6s cubic-bezier(.2,1.4,.4,1) ${(.6+books.length*.25).toFixed(2)}s both`));
   }
