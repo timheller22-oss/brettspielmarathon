@@ -173,16 +173,16 @@ let S=null,busy=false;
 function setStatus(msg,err){const s=$("#status");s.textContent=msg||"";s.className="status"+(err?" err":"");}
 
 const API="https://script.google.com/macros/s/AKfycbzHu9OrC208V3B74OLSMjs4xAChZDG37u3_v7FbdHJULaMXV7_i9RhBlG3q_L-_d2weXw/exec";
-function load(){
-  return BSM.loadState(code).then(st=>{S=st;if(!busy)setStatus("");render();})
+function load(fresh){
+  return BSM.loadState(code,fresh).then(st=>{S=st;if(!busy)setStatus("");render();})
     .catch(()=>setStatus("Daten gerade nicht erreichbar. Neuer Versuch läuft …",true));
 }
 function call(fn,args){
   if(busy)return; busy=true; setStatus("Speichere …"); render();
   fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args})})
     .then(r=>r.json())
-    .then(r=>{busy=false;if(r&&r.error)setStatus(r.error,true);else{setStatus(r&&r.msg?r.msg:"Gespeichert.",r&&r.ok===false);if(!(r&&r.ok===false))pow(fn);}load();})
-    .catch(()=>{busy=false;setStatus("Das hat nicht geklappt. Bitte nochmal versuchen.",true);load();});
+    .then(r=>{busy=false;if(r&&r.error)setStatus(r.error,true);else{setStatus(r&&r.msg?r.msg:"Gespeichert.",r&&r.ok===false);if(!(r&&r.ok===false))pow(fn);}load(true);})
+    .catch(()=>{busy=false;setStatus("Das hat nicht geklappt. Bitte nochmal versuchen.",true);load(true);});
 }
 
 function mineIn(list,key){return list.find(x=>x.key===key&&x.mine);}

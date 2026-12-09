@@ -18,8 +18,9 @@ function api(fn,args){
 /* Laden: nie zwei Abfragen gleichzeitig, letzte Daten lokal merken */
 const _inflight={};
 const _ck=code=>"bsm-state:"+(code||"");
-function loadState(code){
-  const k=_ck(code);if(_inflight[k])return _inflight[k];
+function loadState(code,fresh){
+  const k=_ck(code);
+  if(_inflight[k]){if(!fresh)return _inflight[k];return _inflight[k].catch(()=>{}).then(()=>loadState(code,true));}
   const p=fetch(API+"?api=state&code="+encodeURIComponent(code||"")).then(r=>r.json())
     .then(st=>{if(st&&!st.error){try{localStorage.setItem(k,JSON.stringify({t:Date.now(),st}));}catch(e){}}return st;})
     .finally(()=>{delete _inflight[k];});

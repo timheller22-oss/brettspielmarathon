@@ -251,6 +251,17 @@ ${free.length?free.map(x=>`<div style="display:flex;justify-content:space-betwee
 :`<div style="border-top:2px solid #111;padding-top:8px;font-size:14px">${sugg?"Mehr passt gerade nicht in deinen Plan.":"Gerade ist alles ausgebucht oder passt nicht in deinen Plan."} Im <a href="index.html" style="color:#111">Spielplan</a> siehst du alles.</div>`}
 <a href="index.html" class="bang" style="margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;background:#ffcc00;border:2.5px solid #111;box-shadow:3px 3px 0 #111;padding:10px;font-size:20px;text-decoration:none;color:#111">Zur Buchungsseite <span style="font-size:24px;line-height:.8">›</span></a>
 </div></div>
+${(()=>{const now=new Date(),mineSp=new Set(S.spectators.filter(isMe).map(x=>x.key));
+const opts=S.games.filter(g=>!books.some(o=>o.name===g.name)&&!books.some(o=>o.s<g.e&&g.s<o.e)&&(abs(g.e)>now||mineSp.has(g.name))).sort((a,b)=>a.s-b.s);
+const n=mineSp.size;
+const row=g=>{const on=mineSp.has(g.name);return `<div style="display:flex;align-items:center;gap:9px;border-top:2px solid #111;padding-top:7px"><span style="flex:none;font-weight:700;font-size:13px;width:42px">${g.start}</span><span style="flex:1;min-width:0;font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(base(g.name))}</span><button type="button" data-spec="${esc(g.name)}" data-on="${on?1:""}" class="bang" style="flex:none;font-size:15px;letter-spacing:.03em;padding:5px 9px;border:2.5px solid #111;box-shadow:2px 2px 0 #111;cursor:pointer;color:#111;background:${on?"#7be08a":"#fff"}">${on?"✓ Dabei":"👀 Zuschauen"}</button></div>`;};
+return `<div style="position:relative;background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111;padding:6px;display:flex;margin-top:6px"><div style="flex:1;border:2.5px dashed #111;padding:30px 10px 10px;display:flex;flex-direction:column;gap:8px">
+<span style="position:absolute;left:-3px;top:-3px;z-index:1;background:#fff3b0;border:3px solid #111;font-weight:700;font-size:12px;font-style:italic;padding:4px 9px">Wichtig fürs Essen …</span>
+<span class="bang" style="font-size:28px;line-height:1;color:#ff3d3d;-webkit-text-stroke:1.3px #111;paint-order:stroke fill">Auch mal nur dabei?</span>
+<span style="font-size:14px;line-height:1.4">Wenn du vor Ort bist, ohne selbst zu spielen, zum Beispiel vor oder nach deinen Runden, dann trag dich für diese Zeit als Zuschauer ein. <b>So wissen wir, für wie viele wir Essen planen müssen.</b> Ein Spiel pro Zeitraum reicht.</span>
+${n?`<span style="font-size:12px;font-weight:700">Du schaust bei ${n===1?"1 Spiel":n+" Spielen"} zu. Danke!</span>`:""}
+${opts.length?opts.map(row).join(""):`<div style="border-top:2px solid #111;padding-top:8px;font-size:14px">Gerade gibt es keine Spiele außerhalb deiner Runden.</div>`}
+</div></div>`;})()}
 ${(()=>{const vids=books.concat(waits).filter((g,i,a)=>a.findIndex(x=>base(x.name)===base(g.name))===i);
 const row=g=>{const c=cardData(g);return `<a href="${esc(c.video)}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid #111;box-shadow:3px 3px 0 #111;padding:8px 10px;text-decoration:none;color:#111"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:#ff3d3d;border:2.5px solid #111;display:grid;place-items:center;color:#fff">${F.PLAY}</span><span style="display:flex;flex-direction:column;min-width:0;flex:1"><b style="font-size:15px">${esc(c.name)}</b><span style="font-size:12px">${g.start} Uhr · Regelvideo ansehen</span></span><span class="bang" style="font-size:20px">›</span></a>`;};
 return `<div style="position:relative;background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111;padding:6px;display:flex;margin-top:6px"><div style="flex:1;border:2.5px dashed #111;padding:30px 10px 10px;display:flex;flex-direction:column;gap:9px">
@@ -292,6 +303,7 @@ function goTo(i){const c=$("#car");if(!c)return;const n=c.querySelectorAll("[dat
 function setIdx(i){if(i===idx)return;idx=i;document.querySelectorAll("[data-dot]").forEach(d=>{const on=+d.dataset.dot===i;d.style.width=on?"28px":"12px";d.style.background=on?"#ffcc00":"#fff";});}
 function bind(books,sugg){
   document.querySelectorAll("[data-book]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();book(b.dataset.book,b);}));
+  document.querySelectorAll("[data-spec]").forEach(b=>b.addEventListener("click",()=>spec(b.dataset.spec,!!b.dataset.on,b)));
   const pb=$("[data-packbtn]");
   if(pb)tiltable(pb,()=>{
     if(taps<2){taps++;const sh=pb.querySelector("[data-shake]");sh.style.animation="none";void sh.offsetWidth;sh.style.animation=taps===1?"packShakeA .5s ease-in-out":"packShakeB .65s ease-in-out";
@@ -327,11 +339,18 @@ function book(game,btn){
   if(busy)return;busy=true;btn.disabled=true;status("Speichere …");
   B.api("book",[game,name,code]).then(r=>{busy=false;
     if(r&&r.ok===false){status(r.msg||"Das hat nicht geklappt.",true);btn.disabled=false;return;}
-    toast("POW!","Platz gesichert: "+base(game));status("");if(phase==="open"){mys=false;}load();
+    toast("POW!","Platz gesichert: "+base(game));status("");if(phase==="open"){mys=false;}load(true);
   }).catch(e=>{busy=false;btn.disabled=false;status(e.message||"Das hat nicht geklappt. Bitte nochmal versuchen.",true);});
 }
-function load(){
-  B.loadState(code).then(st=>{S=st;if(phase!=="opening")render();})
+function spec(game,on,btn){
+  if(busy)return;busy=true;btn.disabled=true;btn.textContent="…";status("Speichere …");
+  (on?B.api("cancel",["Zuschauer",game,code]):B.api("spectate",[game,name,code])).then(r=>{busy=false;
+    if(r&&r.ok===false){status(r.msg||"Das hat nicht geklappt.",true);btn.disabled=false;render();return;}
+    if(!on)toast("WOW!","Du schaust zu: "+base(game));status("");load(true);
+  }).catch(e=>{busy=false;status(e.message||"Das hat nicht geklappt. Bitte nochmal versuchen.",true);render();});
+}
+function load(fresh){
+  B.loadState(code,fresh).then(st=>{S=st;if(phase!=="opening")render();})
    .catch(()=>{const a=$("#app");if(!S)a.innerHTML='<div class="status err">Daten gerade nicht erreichbar. Neuer Versuch läuft …</div>';setTimeout(load,4000);});
 }
 if(!name)render();else{const c=B.cachedState(code);if(c){S=c;render();}load();}

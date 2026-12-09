@@ -84,7 +84,7 @@ let S=null,C=null,busy=false,sel=new Set(),extra=[],openFinish=null,finishState=
 
 function setStatus(m,err){const s=$("#status");s.textContent=m||"";s.className="status"+(err?" err":"");}
 function run(fn,args,after){if(busy)return;busy=true;setStatus("Speichere …");
-  api(fn,[PIN,...args]).then(r=>{busy=false;setStatus(r.msg||"Gespeichert.");if(after)after();load();})
+  api(fn,[PIN,...args]).then(r=>{busy=false;setStatus(r.msg||"Gespeichert.");if(after)after();load(true);})
   .catch(e=>{busy=false;setStatus(e.message,true);if(/PIN/.test(e.message))logout();});}
 function logout(){try{localStorage.removeItem("bsm-pin");}catch(e){}$("#app").hidden=true;$("#login").hidden=false;}
 
@@ -209,7 +209,7 @@ function renderTickets(){
   document.querySelectorAll("[data-tdel]").forEach(b=>b.onclick=()=>{lsSet("bsm-guests",lsGet("bsm-guests",[]).filter(x=>norm(x)!==norm(b.dataset.tdel)));renderTickets();});
 }
 $("#tAddBtn").onclick=()=>{const n=$("#tAdd").value.trim();if(!n)return;const g=lsGet("bsm-guests",[]);if(!g.some(x=>norm(x)===norm(n)))g.push(n);lsSet("bsm-guests",g);$("#tAdd").value="";renderTickets();};
-function load(){BSM.loadState("").then(st=>{S=st;renderGameSelect();if(!$("#players").children.length)preselect();else renderPick();if(!busy)render();}).catch(()=>setStatus("Daten gerade nicht erreichbar.",true));}
+function load(fresh){BSM.loadState("",fresh).then(st=>{S=st;renderGameSelect();if(!$("#players").children.length)preselect();else renderPick();if(!busy)render();}).catch(()=>setStatus("Daten gerade nicht erreichbar.",true));}
 setInterval(()=>{if(!busy&&!openFinish&&!$("#app").hidden&&document.activeElement.tagName!=="INPUT")load();},20000);
 if(PIN)api("adminCheck",[PIN]).then(enter).catch(logout);
 </script>
