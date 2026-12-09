@@ -251,6 +251,14 @@ ${free.length?free.map(x=>`<div style="display:flex;justify-content:space-betwee
 :`<div style="border-top:2px solid #111;padding-top:8px;font-size:14px">${sugg?"Mehr passt gerade nicht in deinen Plan.":"Gerade ist alles ausgebucht oder passt nicht in deinen Plan."} Im <a href="index.html" style="color:#111">Spielplan</a> siehst du alles.</div>`}
 <a href="index.html" class="bang" style="margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;background:#ffcc00;border:2.5px solid #111;box-shadow:3px 3px 0 #111;padding:10px;font-size:20px;text-decoration:none;color:#111">Zur Buchungsseite <span style="font-size:24px;line-height:.8">›</span></a>
 </div></div>
+${(()=>{const vids=books.concat(waits).filter((g,i,a)=>a.findIndex(x=>base(x.name)===base(g.name))===i);
+const row=g=>{const c=cardData(g);return `<a href="${esc(c.video)}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid #111;box-shadow:3px 3px 0 #111;padding:8px 10px;text-decoration:none;color:#111"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:#ff3d3d;border:2.5px solid #111;display:grid;place-items:center;color:#fff">${F.PLAY}</span><span style="display:flex;flex-direction:column;min-width:0;flex:1"><b style="font-size:15px">${esc(c.name)}</b><span style="font-size:12px">${g.start} Uhr · Regelvideo ansehen</span></span><span class="bang" style="font-size:20px">›</span></a>`;};
+return `<div style="position:relative;background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111;padding:6px;display:flex;margin-top:6px"><div style="flex:1;border:2.5px dashed #111;padding:30px 10px 10px;display:flex;flex-direction:column;gap:9px">
+<span style="position:absolute;left:-3px;top:-3px;z-index:1;background:#fff3b0;border:3px solid #111;font-weight:700;font-size:12px;font-style:italic;padding:4px 9px">Deine Hausaufgabe bis zum 27.12. …</span>
+<span class="bang" style="font-size:28px;line-height:1;color:#ff3d3d;-webkit-text-stroke:1.3px #111;paint-order:stroke fill">Regelvideos schauen!</span>
+<span style="font-size:14px;line-height:1.4">Wir haben einen eher engen Zeitplan: Wenn alle die Regeln schon kennen, bleibt viel Erklären erspart.<br><br><b>Bitte schaut die Videos einmal kurz vorher durch. Sonst klappt das am Tag selbst nicht. DANKE!</b></span>
+${vids.length?vids.map(row).join(""):`<div style="background:#fff;border:2.5px solid #111;padding:9px 10px;font-size:14px">Sobald du eine Runde gebucht hast, findest du hier die passenden Regelvideos.</div>`}
+</div></div>`;})()}
 ${(()=>{const now=new Date(),mineSp=new Set(S.spectators.filter(isMe).map(x=>x.key));
 const opts=S.games.filter(g=>!books.some(o=>o.name===g.name)&&!books.some(o=>o.s<g.e&&g.s<o.e)&&(abs(g.e)>now||mineSp.has(g.name))).sort((a,b)=>a.s-b.s);
 const n=mineSp.size;
@@ -261,14 +269,6 @@ return `<div style="position:relative;background:#fff;border:3px solid #111;box-
 <span style="font-size:14px;line-height:1.4">Wenn du vor Ort bist, ohne selbst zu spielen, zum Beispiel vor oder nach deinen Runden, dann trag dich für diese Zeit als Zuschauer ein. <b>So wissen wir, für wie viele wir Essen planen müssen.</b> Ein Spiel pro Zeitraum reicht.<br><br>Wenn du spontan länger bleiben willst oder früher kommst, ist das auch kein Problem. Es geht nur um unsere Planung.</span>
 ${n?`<span style="font-size:12px;font-weight:700">Du schaust bei ${n===1?"1 Spiel":n+" Spielen"} zu. Danke!</span>`:""}
 ${opts.length?opts.map(row).join(""):`<div style="border-top:2px solid #111;padding-top:8px;font-size:14px">Gerade gibt es keine Spiele außerhalb deiner Runden.</div>`}
-</div></div>`;})()}
-${(()=>{const vids=books.concat(waits).filter((g,i,a)=>a.findIndex(x=>base(x.name)===base(g.name))===i);
-const row=g=>{const c=cardData(g);return `<a href="${esc(c.video)}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid #111;box-shadow:3px 3px 0 #111;padding:8px 10px;text-decoration:none;color:#111"><span style="flex:none;width:34px;height:34px;border-radius:50%;background:#ff3d3d;border:2.5px solid #111;display:grid;place-items:center;color:#fff">${F.PLAY}</span><span style="display:flex;flex-direction:column;min-width:0;flex:1"><b style="font-size:15px">${esc(c.name)}</b><span style="font-size:12px">${g.start} Uhr · Regelvideo ansehen</span></span><span class="bang" style="font-size:20px">›</span></a>`;};
-return `<div style="position:relative;background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111;padding:6px;display:flex;margin-top:6px"><div style="flex:1;border:2.5px dashed #111;padding:30px 10px 10px;display:flex;flex-direction:column;gap:9px">
-<span style="position:absolute;left:-3px;top:-3px;z-index:1;background:#fff3b0;border:3px solid #111;font-weight:700;font-size:12px;font-style:italic;padding:4px 9px">Deine Hausaufgabe bis zum 27.12. …</span>
-<span class="bang" style="font-size:28px;line-height:1;color:#ff3d3d;-webkit-text-stroke:1.3px #111;paint-order:stroke fill">Regelvideos schauen!</span>
-<span style="font-size:14px;line-height:1.4">Wir haben einen eher engen Zeitplan: Wenn alle die Regeln schon kennen, bleibt viel Erklären erspart.<br><br><b>Bitte schaut die Videos einmal kurz vorher durch. Sonst klappt das am Tag selbst nicht. DANKE!</b></span>
-${vids.length?vids.map(row).join(""):`<div style="background:#fff;border:2.5px solid #111;padding:9px 10px;font-size:14px">Sobald du eine Runde gebucht hast, findest du hier die passenden Regelvideos.</div>`}
 </div></div>`;})()}
 <div class="foot">Tims Brettspielmarathon · 27.12. ab 8:00 · <a href="index.html">Ganzer Spielplan</a></div>`;
   bind(books,sugg);
