@@ -109,12 +109,16 @@ function renderPick(){
 }
 $("#game").onchange=preselect;
 $("#addBtn").onclick=()=>{const n=$("#addName").value.trim();if(!n)return;extra.push(n);sel.add(norm(n));$("#addName").value="";renderPick();};
-$("#startNow").onclick=()=>{$("#startT").value=nowHHMM();};
+let startDirty=false;
+$("#startT").addEventListener("input",()=>{startDirty=true;});
+$("#startNow").onclick=()=>{startDirty=false;$("#startT").value=nowHHMM();};
+setInterval(()=>{if(!startDirty)$("#startT").value=nowHHMM();document.querySelectorAll("[data-end]").forEach(i=>{const st=finishState[i.dataset.end];if(st&&!st.endDirty){st.end=nowHHMM();i.value=st.end;}});},15000);
 $("#startBtn").onclick=()=>{
   const g=selectedGame(),name=g?g.name:$("#freeName").value.trim();
   if(!name)return setStatus("Bitte einen Spielnamen eingeben.",true);
   const players=knownNames().filter(n=>sel.has(norm(n)));
-  run("adminStart",[name,players,$("#startT").value,g?!!g.team:$("#freeTeam").checked,!g],()=>{$("#freeName").value="";});
+  if(!startDirty)$("#startT").value=nowHHMM();
+  run("adminStart",[name,players,$("#startT").value,g?!!g.team:$("#freeTeam").checked,!g],()=>{$("#freeName").value="";startDirty=false;$("#startT").value=nowHHMM();});
 };
 
 function renderGameSelect(){
@@ -159,10 +163,10 @@ function bind(){
   q("data-cancel",()=>{openFinish=null;render();});
   document.querySelectorAll("[data-fin] button").forEach(b=>b.onclick=()=>{const id=b.parentNode.dataset.fin,p=C.plays.find(x=>x.id===id),st=finishState[id],n=b.dataset.n;
     if(p.team){st.winners.has(n)?st.winners.delete(n):st.winners.add(n);}else{const i=st.order.indexOf(n);i>=0?st.order.splice(i,1):st.order.push(n);}render();});
-  document.querySelectorAll("[data-end]").forEach(i=>i.onchange=()=>{finishState[i.dataset.end].end=i.value;});
-  q("data-now",id=>{finishState[id].end=nowHHMM();render();});
+  document.querySelectorAll("[data-end]").forEach(i=>i.onchange=()=>{const st=finishState[i.dataset.end];st.end=i.value;st.endDirty=true;});
+  q("data-now",id=>{finishState[id].end=nowHHMM();finishState[id].endDirty=false;render();});
   q("data-reset",id=>{finishState[id].order=[];render();});
-  q("data-save",id=>{const p=C.plays.find(x=>x.id===id),st=finishState[id];
+  q("data-save",id=>{const p=C.plays.find(x=>x.id===id),st=finishState[id];if(!st.endDirty)st.end=nowHHMM();
     let result;if(p.team)result={players:p.players.map(x=>x.name),winners:[...st.winners]};
     else{if(st.order.length<p.players.length)return setStatus("Bitte alle Spieler in Reihenfolge antippen.",true);result={order:st.order};}
     run("adminFinish",[id,st.end,result],()=>{openFinish=null;});});
