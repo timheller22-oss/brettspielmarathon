@@ -72,6 +72,25 @@ a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:2px}
 @keyframes dealIn{0%{opacity:0;transform:translateY(60px) rotate(-12deg) scale(.6)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){button,div,span,svg{animation:none!important}}
 
+
+/* Zuschauen-Animation */
+.sfx{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden;animation:sfxDim 2.3s ease forwards}
+@keyframes sfxDim{0%{background:rgba(17,17,17,0)}12%,70%{background:rgba(17,17,17,.42)}100%{background:rgba(17,17,17,0)}}
+.sfx-rays{position:absolute;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,rgba(255,204,0,.95) 0 6deg,rgba(255,230,128,.0) 6deg 14deg);
+ -webkit-mask:radial-gradient(circle,#000 0 18%,rgba(0,0,0,.85) 35%,transparent 62%);mask:radial-gradient(circle,#000 0 18%,rgba(0,0,0,.85) 35%,transparent 62%);
+ animation:sfxRays 1.9s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes sfxRays{0%{transform:scale(.1) rotate(0);opacity:0}15%{opacity:1}70%{opacity:.9}100%{transform:scale(1.1) rotate(40deg);opacity:0}}
+.sfx-ring{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:5px solid #111;animation:sfxRing .6s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes sfxRing{from{transform:scale(.2);opacity:1}to{transform:scale(5);opacity:0;border-width:1px}}
+.sfx-bucket{position:absolute;z-index:2;width:132px;height:154px;margin:-77px 0 0 -66px;filter:drop-shadow(6px 6px 0 #111);transform-origin:50% 90%}
+.sfx-burst{position:absolute;z-index:3;margin:0;transform-origin:50% 100%;filter:drop-shadow(4px 4px 0 #111)}
+.sfx-burst b{display:block;font:400 34px/1 Bangers,Impact,sans-serif;letter-spacing:.04em;color:#ff3d3d;-webkit-text-stroke:1.6px #111;paint-order:stroke fill;
+ background:#ffcc00;border:3px solid #111;padding:8px 14px 6px;transform:rotate(-4deg);white-space:nowrap}
+.sfx-burst small{display:block;margin-top:6px;background:#fff;border:2.5px solid #111;font:700 13px/1.2 "Comic Neue",sans-serif;padding:4px 9px;transform:rotate(2deg);text-align:center;white-space:nowrap;max-width:80vw;overflow:hidden;text-overflow:ellipsis}
+.sfx-pc{position:absolute;z-index:1;width:26px;height:24px;margin:-12px 0 0 -13px;will-change:transform}
+.spec-pop{animation:specPop .55s cubic-bezier(.2,1.7,.4,1)}
+@keyframes specPop{0%{transform:scale(.6) rotate(-8deg)}60%{transform:scale(1.18) rotate(3deg)}100%{transform:none}}
 </style>
 </head>
 <body>
@@ -342,12 +361,56 @@ function book(game,btn){
     toast("POW!","Platz gesichert: "+base(game));status("");if(phase==="open"){mys=false;}load(true);
   }).catch(e=>{busy=false;btn.disabled=false;status(e.message||"Das hat nicht geklappt. Bitte nochmal versuchen.",true);});
 }
+/* ---------- Zuschauen: Popcorn-Animation ---------- */
+const PC_SVG='<svg viewBox="0 0 26 24"><path d="M7 20c-4 0-6-3-5-6-2-2-1-6 2-7 0-4 4-6 7-4 2-3 7-3 8 1 4 0 6 4 4 7 2 3 0 7-4 7-2 2-5 2-7 1-2 2-4 1-5 1z" fill="#fffbe6" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 9c2-1 4 0 4 2M15 15c1 1 3 1 4 0" fill="none" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"/></svg>';
+const BUCKET_SVG='<svg viewBox="0 0 132 154" width="132" height="154"><g stroke="#111" stroke-width="4" stroke-linejoin="round">'
+ +'<circle cx="34" cy="44" r="17" fill="#fffbe6"/><circle cx="58" cy="30" r="19" fill="#fffbe6"/><circle cx="84" cy="34" r="18" fill="#fffbe6"/><circle cx="102" cy="50" r="15" fill="#fffbe6"/><circle cx="66" cy="50" r="16" fill="#fffbe6"/>'
+ +'<path d="M50 24c4-3 9-2 11 2M80 28c3-2 7-1 8 2" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/>'
+ +'<path d="M14 54h104l-14 92H28z" fill="#fff"/><path d="M33 54l5 92h13l-3-92zM62 54v92h12V54zM90 54l-4 92h13l5-92z" fill="#ff3d3d" stroke="none"/><path d="M14 54h104l-14 92H28z" fill="none"/>'
+ +'<rect x="8" y="50" width="116" height="14" rx="3" fill="#ffcc00"/><text x="66" y="112" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="30" fill="#111" stroke="#fff" stroke-width="5" paint-order="stroke">👀</text></g></svg>';
+function specFx(btn,game){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const r=btn.getBoundingClientRect(),W=innerWidth,H=innerHeight;
+  const bx=r.left+r.width/2,by=r.top+r.height/2;
+  const cx=W/2,cy=Math.max(190,Math.min(H-120,by-40));
+  const o=document.createElement("div");o.className="sfx";document.body.appendChild(o);
+  const add=(cls,html,x,y)=>{const e=document.createElement("div");e.className=cls;if(html)e.innerHTML=html;e.style.left=x+"px";e.style.top=y+"px";o.appendChild(e);return e;};
+  add("sfx-rays","",cx,cy);add("sfx-ring","",bx,by);
+  setTimeout(()=>add("sfx-ring","",cx,cy),160);
+  const bucket=add("sfx-bucket",BUCKET_SVG,cx,cy);
+  bucket.animate([{transform:`translate(${bx-cx}px,${by-cy}px) scale(.15) rotate(-30deg)`},{transform:"translate(0,-18px) scale(1.18) rotate(6deg)",offset:.55},{transform:"translate(0,0) scale(.94,1.06) rotate(-3deg)",offset:.75},{transform:"none"}],{duration:520,easing:"cubic-bezier(.2,.9,.3,1)",fill:"both"});
+  bucket.animate([{transform:"none"},{transform:"scale(1.08,.9)"},{transform:"scale(.96,1.08) rotate(-2deg)"},{transform:"none"}],{duration:300,delay:560,easing:"ease-out",composite:"add"});
+  const burst=add("sfx-burst",`<b>POPCORN-TIME!</b><small>Du schaust zu: ${esc(base(game))}</small>`,cx,cy-96);
+  burst.style.transform="translate(-50%,-100%)";
+  burst.animate([{transform:"translate(-50%,-100%) scale(0) rotate(-20deg)",opacity:0},{transform:"translate(-50%,-100%) scale(1.15) rotate(4deg)",opacity:1,offset:.6},{transform:"translate(-50%,-100%) scale(1) rotate(0)",opacity:1}],{duration:480,delay:380,easing:"cubic-bezier(.2,1.5,.4,1)",fill:"both"});
+  // Popcorn fliegt mit Schwerkraft
+  const pcs=[],N=22;
+  for(let k=0;k<N;k++){const e=add("sfx-pc",PC_SVG,cx,cy-50);e.style.opacity="0";
+    const a=(-90+(Math.random()*2-1)*70)*Math.PI/180,v=520+Math.random()*520;
+    pcs.push({e,x:(Math.random()-.5)*60,y:0,vx:Math.cos(a)*v,vy:Math.sin(a)*v,rot:Math.random()*360,vr:(Math.random()-.5)*900,s:.7+Math.random()*.7,t0:560+Math.random()*260});}
+  const T0=performance.now();
+  (function tick(now){const t=now-T0;let live=false;
+    for(const p of pcs){if(t<p.t0){live=true;continue;}const dt=(t-p.t0)/1000;
+      const x=p.x+p.vx*dt,y=p.y+p.vy*dt+1400*dt*dt,fade=Math.max(0,1-Math.max(0,dt-.75)/.45);
+      p.e.style.opacity=fade.toFixed(2);p.e.style.transform=`translate(${x}px,${y}px) rotate(${p.rot+p.vr*dt}deg) scale(${p.s})`;if(fade>0)live=true;}
+    if(live&&o.isConnected)requestAnimationFrame(tick);})(T0);
+  // Abschluss: alles schnurrt in den Knopf
+  setTimeout(()=>{const b2=document.querySelector(`[data-spec="${CSS.escape(game)}"]`)||btn,r2=b2.getBoundingClientRect(),tx=r2.left+r2.width/2-cx,ty=r2.top+r2.height/2-cy;
+    bucket.animate([{transform:"none",opacity:1},{transform:`translate(${tx}px,${ty}px) scale(.12) rotate(25deg)`,opacity:.2}],{duration:420,easing:"cubic-bezier(.6,0,.8,.4)",fill:"forwards"});
+    burst.animate([{opacity:1},{opacity:0,transform:"translate(-50%,-130%) scale(.8)"}],{duration:300,fill:"forwards"});
+    setTimeout(()=>{b2.classList.remove("spec-pop");void b2.offsetWidth;b2.classList.add("spec-pop");add("sfx-ring","",r2.left+r2.width/2,r2.top+r2.height/2);},400);
+  },1550);
+  setTimeout(()=>o.remove(),2400);
+}
+function markSpec(btn,on){btn.dataset.on=on?"1":"";btn.style.background=on?"#7be08a":"#fff";btn.textContent=on?"✓ Dabei":"👀 Zuschauen";}
 function spec(game,on,btn){
-  if(busy)return;busy=true;btn.disabled=true;btn.textContent="…";status("Speichere …");
-  (on?B.api("cancel",["Zuschauer",game,code]):B.api("spectate",[game,name,code])).then(r=>{busy=false;
-    if(r&&r.ok===false){status(r.msg||"Das hat nicht geklappt.",true);btn.disabled=false;render();return;}
-    if(!on)toast("WOW!","Du schaust zu: "+base(game));status("");load(true);
-  }).catch(e=>{busy=false;status(e.message||"Das hat nicht geklappt. Bitte nochmal versuchen.",true);render();});
+  if(busy)return;busy=true;btn.disabled=true;const t0=Date.now();
+  // sofort zeigen, Speichern laeuft im Hintergrund
+  markSpec(btn,!on);if(!on){specFx(btn,game);if(navigator.vibrate){try{navigator.vibrate([15,50,25,40,35]);}catch(e){}}}else status("Speichere …");
+  (on?B.api("cancel",["Zuschauer",game,code]):B.api("spectate",[game,name,code])).then(r=>{busy=false;btn.disabled=false;
+    if(r&&r.ok===false){status(r.msg||"Das hat nicht geklappt.",true);markSpec(btn,on);return;}
+    status("");setTimeout(()=>load(true),on?0:Math.max(0,2500-(Date.now()-t0)));
+  }).catch(e=>{busy=false;btn.disabled=false;markSpec(btn,on);status(e.message||"Das hat nicht geklappt. Bitte nochmal versuchen.",true);});
 }
 function load(fresh){
   B.loadState(code,fresh).then(st=>{S=st;if(phase!=="opening")render();})
