@@ -38,6 +38,9 @@ button:disabled{opacity:.45}
 .done{border:3px solid #111;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
 .res{display:flex;flex-wrap:wrap;gap:6px}
 .res span{border:2px solid #111;padding:0 8px}
+.wa,.ghost-a{font:400 1.1rem var(--fd);letter-spacing:.05em;border:3px solid #111;padding:6px 14px;text-decoration:none}
+.wa{background:#25d366;color:#111}
+.ghost-a{background:#fff;color:#111}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -64,6 +67,11 @@ button:disabled{opacity:.45}
       <div class="row">Start <input type="time" id="startT"><button class="ghost" id="startNow">Jetzt</button><button class="ok" id="startBtn">Partie starten</button></div>
     </section>
     <section class="box"><h2>✓ Beendete Partien</h2><div class="list" id="finished"></div></section>
+    <section class="box" id="tickets"><h2>✉ Tickets per WhatsApp</h2>
+      <div class="meta">Pro Gast ein persönlicher Link. „WhatsApp“ öffnet die fertige Nachricht, du wählst nur noch den Kontakt. Gäste ohne Buchung kannst du unten ergänzen.</div>
+      <div class="list" id="tlist"></div>
+      <div class="row"><input id="tAdd" placeholder="Gast ohne Buchung, z. B. Lena"><button class="ghost" id="tAddBtn">Hinzufügen</button></div>
+    </section>
   </div>
 </div>
 <script src="stats.js?v=1795731384"></script>
@@ -143,6 +151,7 @@ function render(){
   $("#running").innerHTML=C.running.length?C.running.map(p=>playBox(p,true)).join(""):`<div class="meta">Gerade läuft nichts.</div>`;
   $("#finished").innerHTML=C.done.length?C.done.slice().reverse().map(p=>playBox(p,false)).join(""):`<div class="meta">Noch keine Partie beendet.</div>`;
   bind();
+  renderTickets();
 }
 function bind(){
   const q=(a,f)=>document.querySelectorAll(`[${a}]`).forEach(b=>b.onclick=()=>f(b.getAttribute(a),b));
@@ -162,6 +171,43 @@ function bind(){
   q("data-delno",()=>{confirmDel=null;render();});
   q("data-delyes",id=>{confirmDel=null;run("adminDelete",[id]);});
 }
+
+/* ---------- Tickets per WhatsApp ---------- */
+function lsGet(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+const TBASE=location.href.replace(/[^\/]*([?#].*)?$/,"")+"ticket.html?g=";
+const fmtT=v=>BSM.fmtClock(v).replace(/^0/,"");
+function guestList(){
+  const host=norm(S.host||"Tim"),seen={},out=[];
+  const add=n=>{n=String(n||"").trim();const k=norm(n);if(!n||k===host||seen[k])return;seen[k]=1;out.push(n);};
+  [...S.bookings,...(S.waits||[]),...(S.spectators||[])].forEach(b=>add(b.name));
+  lsGet("bsm-guests",[]).forEach(add);
+  return out.sort((a,b)=>a.localeCompare(b,"de"));
+}
+function ticketMsg(n){
+  const gs=S.bookings.filter(b=>norm(b.name)===norm(n)).map(b=>S.games.find(g=>g.name===b.key)).filter(Boolean).sort((a,b)=>a.s-b.s);
+  const first=n.split(/\s+/)[0],link=TBASE+encodeURIComponent(n);
+  let t=`Hallo ${first}! Hier ist dein persönliches Ticket für Tims Brettspielmarathon am 27.12.:\n${link}\n\n`;
+  if(gs.length){
+    const list=gs.map(g=>`${g.start} ${g.name.replace(/\s*\(Tisch \d+\)$/,"")}`);
+    const txt=list.length>1?list.slice(0,-1).join(", ")+" und "+list[list.length-1]:list[0];
+    t+=`Du spielst ${txt}, bist also ungefähr von ${fmtT(gs[0].s)} bis ${fmtT(Math.max(...gs.map(g=>g.e)))} dabei. Im Ticket wartet ein Booster mit allen Infos zu deinen Spielen und ein paar freie Plätze, die gut in deinen Plan passen.`;
+  }else t+=`Noch hast du keine Runde gebucht. Im Ticket findest du freie Plätze, die noch zu haben sind, und kannst dich direkt eintragen.`;
+  return {t,gs,link};
+}
+function renderTickets(){
+  const sent=lsGet("bsm-sent",{}),own=lsGet("bsm-guests",[]).map(norm);
+  const names=guestList();
+  $("#tlist").innerHTML=names.length?names.map(n=>{const m=ticketMsg(n),k=norm(n);
+    const sum=m.gs.length?`${m.gs.length===1?"1 Runde":m.gs.length+" Runden"} · ${fmtT(m.gs[0].s)}–${fmtT(Math.max(...m.gs.map(g=>g.e)))}`:"noch nichts gebucht";
+    return `<div class="done"><div class="row" style="justify-content:space-between"><span>${esc(n)} <span class="meta">· ${sum}${sent[k]?" · ✓ verschickt":""}</span></span>${own.indexOf(k)>=0?`<button class="ghost" data-tdel="${esc(n)}" aria-label="${esc(n)} entfernen">×</button>`:""}</div>
+      <div class="row"><a class="wa" data-tsent="${esc(n)}" href="https://wa.me/?text=${encodeURIComponent(m.t)}" target="_blank" rel="noopener">WhatsApp</a><button class="ghost" data-tcopy="${esc(n)}">Nachricht kopieren</button><a class="ghost-a" href="${esc(m.link)}" target="_blank" rel="noopener">Ticket ansehen ↗</a></div></div>`;}).join("")
+    :`<div class="meta">Noch keine Gäste.</div>`;
+  document.querySelectorAll("[data-tsent]").forEach(a=>a.onclick=()=>{const s=lsGet("bsm-sent",{});s[norm(a.dataset.tsent)]=1;lsSet("bsm-sent",s);setTimeout(renderTickets,300);});
+  document.querySelectorAll("[data-tcopy]").forEach(b=>b.onclick=()=>{const t=ticketMsg(b.dataset.tcopy).t;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>setStatus("Nachricht kopiert.")).catch(()=>setStatus("Kopieren ging nicht, bitte WhatsApp nutzen.",true));});
+  document.querySelectorAll("[data-tdel]").forEach(b=>b.onclick=()=>{lsSet("bsm-guests",lsGet("bsm-guests",[]).filter(x=>norm(x)!==norm(b.dataset.tdel)));renderTickets();});
+}
+$("#tAddBtn").onclick=()=>{const n=$("#tAdd").value.trim();if(!n)return;const g=lsGet("bsm-guests",[]);if(!g.some(x=>norm(x)===norm(n)))g.push(n);lsSet("bsm-guests",g);$("#tAdd").value="";renderTickets();};
 function load(){BSM.loadState("").then(st=>{S=st;renderGameSelect();if(!$("#players").children.length)preselect();else renderPick();if(!busy)render();}).catch(()=>setStatus("Daten gerade nicht erreichbar.",true));}
 setInterval(()=>{if(!busy&&!openFinish&&!$("#app").hidden&&document.activeElement.tagName!=="INPUT")load();},20000);
 if(PIN)api("adminCheck",[PIN]).then(enter).catch(logout);
