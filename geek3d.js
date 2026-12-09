@@ -60,7 +60,7 @@ const EYES=[{x:-.18,y:-.02,px:-.17,py:-.03},{x:.18,y:-.02,px:.19,py:-.03}];
 
 function buildGeek(){
   scene=new THREE.Scene();
-  cam=new THREE.PerspectiveCamera(26,.8,.1,60);cam.position.set(0,1.65,7.9);cam.lookAt(0,1.42,0);
+  cam=new THREE.PerspectiveCamera(26,.8,.1,60);cam.position.set(0,1.55,7.6);cam.lookAt(0,1.32,0);
   scene.add(new THREE.HemisphereLight(0xffffff,0x9fd7f0,.38));
   const sun=new THREE.DirectionalLight(0xffffff,.62);sun.position.set(-3,5,6);scene.add(sun);
   const rim=new THREE.DirectionalLight(0xffffff,.22);rim.position.set(4,3,-4);scene.add(rim);
@@ -68,21 +68,20 @@ function buildGeek(){
   geek=new THREE.Group();scene.add(geek);
   const lift=new THREE.Group();lift.position.y=.1;geek.add(lift);body0=lift;
   // Rumpf: weich gepolstert extrudiert
-  const D=.36,bt=.2,bs=.13;
+  const D=.36,bt=.2,bs=.07;
   const shp=pathShape(TORSO,x=>X(x+30),y=>Y(y+74));
   const ex=(t,s)=>({depth:D,bevelEnabled:true,bevelThickness:t,bevelSize:s,bevelSegments:8,curveSegments:28});
   lift.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shp,ex(bt,bs)).translate(0,0,-D/2),toon(SKY)));
   lift.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shp,ex(bt+LINE,bs+LINE)).translate(0,0,-D/2),INKM()));
   const FZ=D/2+bt;
-  // rechter Arm (vom Betrachter): seitlich leicht nach unten, wie in 2A
-  armR=new THREE.Group();armR.position.set(X(158),Y(160),0);lift.add(armR);
-  armR.add(capsule(new THREE.Vector3(0,0,0),new THREE.Vector3(X(210)-X(158),Y(182)-Y(160),.06),.17,SKY));
-  // linker Arm: Ober- und Unterarm, winkt
-  armL=new THREE.Group();armL.position.set(X(104),Y(166),0);lift.add(armL);
-  const elbow=new THREE.Vector3(X(76)-X(104),Y(146)-Y(166),.05);
-  armL.add(capsule(new THREE.Vector3(0,0,0),elbow,.165,SKY));
-  elbowL=new THREE.Group();elbowL.position.copy(elbow);armL.add(elbowL);
-  elbowL.add(capsule(new THREE.Vector3(0,0,0),new THREE.Vector3(X(60)-X(76),Y(116)-Y(146),.03),.16,SKY));
+  // Arme als eigene Teile mit exakt der 2A-Silhouette, gleiche Polsterung wie der Rumpf (keine Naht sichtbar)
+  const armPiece=(d,px,py)=>{const g=new THREE.Group();g.position.set(X(px+30),Y(py+74),0);lift.add(g);
+    const sh=pathShape(d,x=>X(x+30)-X(px+30),y=>Y(y+74)-Y(py+74));
+    const ab=.045,at=.17;g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh,ex(at,ab)).translate(0,0,-D/2),toon(SKY)));
+    g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh,ex(at+LINE,ab+LINE)).translate(0,0,-D/2),INKM()));return g;};
+  armR=armPiece("M118 72C148 72 190 82 190 104C190 116 172 116 156 112C148 110 144 116 148 128L130 120L116 78Z",138,94);
+  armL=armPiece("M82 72C64 76 52 72 48 60C46 53 46 46 41 42C34 36 24 40 21 49C18 58 21 68 25 80C32 100 44 118 52 128L70 120L84 78Z",64,100);
+  elbowL=new THREE.Group();
   // Fliege
   const bow=new THREE.Group();bow.position.set(0,Y(166),FZ+.005);lift.add(bow);
   const wing=new THREE.Shape();wing.moveTo(0,0);wing.lineTo(-.17,.09);wing.quadraticCurveTo(-.215,0,-.17,-.09);wing.lineTo(0,0);
@@ -92,7 +91,7 @@ function buildGeek(){
     const g=new THREE.Group();g.add(w,o);g.scale.x=s;bow.add(g);});
   const knot=ball(.045,RED,20);knot.position.z=.06;bow.add(knot);
   // Kopf
-  head=new THREE.Group();head.position.set(0,Y(106)+.2,.02);lift.add(head);
+  head=new THREE.Group();head.position.set(0,Y(106),.02);lift.add(head);
   head.add(ball(RH,SKY,56));
   // Gesicht als Aufkleber
   const extra=[];
@@ -157,7 +156,7 @@ function frame(now){
     if(leaving>=0){const k=(now-leaving)/1000;y+=k*k*5;}
   }
   geek.position.y=y;geek.scale.set(1+(1-sq)*.5,sq,1+(1-sq)*.5);
-  geek.rotation.y=F?F.ry:reduce?0:Math.sin(t*.6)*.25+(t<1.6?(1-t/1.6)*Math.PI*1.5:0);
+  geek.rotation.y=F?F.ry:reduce?0:Math.sin(t*.6)*.13+(t<1.6?(1-t/1.6)*Math.PI*1.5:0);
   geek.rotation.z=F||reduce?0:Math.sin(t*1.2)*.025;
   const sc=Math.max(.25,1-y*.18);shadow.scale.set(sc*1.05,.3*sc,1);shadow.material.opacity=Math.max(.05,.2-y*.035);
   const fly=!F&&(t<1.8||leaving>=0);prop.rotation.y+=dt*(reduce||F?0:fly?38:6);
@@ -168,12 +167,9 @@ function frame(now){
   const talkAmt=F?(F.talk||0):(now<talkUntil?1:0);
   talkMix+=(talkAmt-talkMix)*Math.min(1,dt*4||1);
   const m=F||reduce?0:1, ph=t*13;
-  armL.rotation.z=m*(-.18+Math.sin(t*1.3)*.14+talkMix*Math.sin(t*4.1)*.2)-wv*.35;
-  armL.rotation.x=m*Math.sin(t*1.05)*.18;
-  elbowL.rotation.z=m*(Math.sin(t*1.9+1)*.25+talkMix*Math.sin(t*5.3)*.25)+wv*(-.1+Math.sin(ph)*.5);
-  armR.rotation.z=m*(Math.sin(t*1.6+1)*.16+talkMix*(.25+Math.sin(t*4.6+.5)*.3));
-  armR.rotation.x=m*Math.sin(t*1.2+2)*.2;
-  armR.rotation.y=m*talkMix*Math.sin(t*2.3)*.25;
+  armL.rotation.z=m*(Math.sin(t*1.5)*.08+talkMix*Math.sin(t*4.1)*.12)+wv*Math.sin(ph)*.28-wv*.08;
+  armR.rotation.z=m*(Math.sin(t*1.6+1)*.07+talkMix*(.12+Math.sin(t*4.6+.5)*.16));
+  armR.rotation.y=m*talkMix*Math.sin(t*2.3)*.12;
   // Atmen
   body0.scale.y=1+(m?Math.sin(t*2.2)*.012:0);
   // Blinzeln + Blick
