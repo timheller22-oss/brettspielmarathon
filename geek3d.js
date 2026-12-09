@@ -2,11 +2,12 @@
    Auftritt per Propeller-Landung, Meeple-Regen, Reden, Winken, Abflug.
    Dazu ein 3D-Nachrichtenwuerfel fuer den Kopf der Stunden-News. */
 (function(){
-const INK=0x16324f, SKY=0x3ec1f3, SKYD=0x2297d8, RED=0xff5a5a, YEL=0xffd23f, WHITE=0xffffff, MOUTH=0x7a1530, TONGUE=0xff7a90;
-// Koerper von 2A ohne Winkarm (Arm wird extra gebaut), Koordinaten wie im SVG (translate 30 74)
-const BODY="M100 8C124 8 134 26 134 42C134 56 126 64 122 68C148 72 190 82 190 104C190 116 172 116 156 112C148 110 144 116 148 128L168 200C172 210 164 212 156 212L118 212C112 212 108 208 106 200L100 184L94 200C92 208 88 212 82 212L44 212C36 212 28 210 32 200L52 128C57 112 64 84 78 68C74 64 66 56 66 42C66 26 76 8 100 8Z";
+const INK=0x16324f, SKY=0x3ec1f3, RED=0xff5a5a, YEL=0xffd23f, WHITE=0xffffff, MOUTH=0x7a1530, TONGUE=0xff7a90;
+const LINE=.034;                                   // einheitliche Konturstaerke
+// Rumpf von 2A ohne Arme (Arme kommen extra), lokale SVG-Koordinaten (+30/+74 = 2A-Raum)
+const TORSO="M100 8C124 8 134 26 134 42C134 56 126 64 122 68C138 74 146 100 148 128L168 200C172 210 164 212 156 212L118 212C112 212 108 208 106 200L100 184L94 200C92 208 88 212 82 212L44 212C36 212 28 210 32 200L52 128C54 100 62 74 78 68C74 64 66 56 66 42C66 26 76 8 100 8Z";
 const MEEPLE="M100 18C122 18 132 34 132 50C132 64 124 72 120 76C144 80 184 90 184 110C184 122 168 122 152 118C144 116 140 122 144 134L164 206C168 216 160 218 152 218L116 218C110 218 106 214 104 206C103 200 97 200 96 206C94 214 90 218 84 218L48 218C40 218 32 216 36 206L56 134C60 122 56 116 48 118C32 122 16 122 16 110C16 90 56 80 80 76C76 72 68 64 68 50C68 34 78 18 100 18";
-const X=x=>(x-130)/100, Y=y=>(286-y)/100;           // SVG -> Welt (Fuesse auf y=0)
+const X=x=>(x-130)/100, Y=y=>(286-y)/100;           // 2A-SVG -> Welt (Fuesse auf y=0)
 
 function pathShape(d,fx,fy){
   const s=new THREE.Shape(),tk=d.match(/[MCLZ]|-?[\d.]+/g);let i=0,c;
@@ -17,120 +18,171 @@ function pathShape(d,fx,fy){
   return s;
 }
 let GRAD=null;
-function toon(color,emissive){
-  if(!GRAD){GRAD=new THREE.DataTexture(new Uint8Array([110,110,110,255,190,190,190,255,255,255,255,255]),3,1,THREE.RGBAFormat);GRAD.minFilter=GRAD.magFilter=THREE.NearestFilter;GRAD.needsUpdate=true;}
-  return new THREE.MeshToonMaterial({color,gradientMap:GRAD,emissive:emissive||0x000000});
+function toon(color){
+  if(!GRAD){GRAD=new THREE.DataTexture(new Uint8Array([120,120,120,255,178,178,178,255,228,228,228,255,255,255,255,255]),4,1,THREE.RGBAFormat);GRAD.minFilter=GRAD.magFilter=THREE.NearestFilter;GRAD.needsUpdate=true;}
+  return new THREE.MeshToonMaterial({color,gradientMap:GRAD});
 }
-const ink=()=>new THREE.MeshBasicMaterial({color:INK,side:THREE.BackSide});
-function part(geo,color,line){const m=new THREE.Mesh(geo,toon(color));if(line){const o=new THREE.Mesh(geo,ink());o.scale.setScalar(1+line);m.add(o);}return m;}
+const INKM=()=>new THREE.MeshBasicMaterial({color:INK,side:THREE.BackSide});
+const flat=(c,lvl)=>new THREE.MeshBasicMaterial({color:c,polygonOffset:true,polygonOffsetFactor:-1-lvl,polygonOffsetUnits:-4-4*lvl});
+// Kugel mit Kontur (Kontur = etwas groessere Rueckseiten-Kugel)
+function ball(r,color,seg){const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.SphereGeometry(r,seg||32,Math.round((seg||32)*.75)),toon(color)));
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(r+LINE,seg||32,Math.round((seg||32)*.75)),INKM()));return g;}
+// Kapsel von a nach b (lokal), Radius r, mit Kontur
+function capsule(a,b,r,color){
+  const g=new THREE.Group(),d=new THREE.Vector3().subVectors(b,a),L=d.length();
+  const body=new THREE.Group();body.position.copy(a);body.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());g.add(body);
+  const cyl=(rr,m)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(rr,rr,L,28,1,true),m);c.position.y=L/2;return c;};
+  body.add(cyl(r,toon(color)),cyl(r+LINE,INKM()));
+  [0,L].forEach(y=>{const s=ball(r,color,28);s.position.y=y;body.add(s);});
+  return g;
+}
+
+/* Gesichts-Aufkleber: flache 2D-Form wird auf die Kopfkugel projiziert (sauber anliegend) */
+const RH=.54;
+function decal(geo,off,color,lvl){
+  const base=Float32Array.from(geo.attributes.position.array);
+  const m=new THREE.Mesh(geo,flat(color,lvl||0));
+  const d={mesh:m,set(sx,sy,dx,dy,cx,cy){
+    const a=geo.attributes.position.array,R=RH+off;
+    for(let i=0;i<a.length;i+=3){
+      const x=cx+(base[i]-cx)*sx+dx,y=cy+(base[i+1]-cy)*sy+dy,z=Math.sqrt(Math.max(.0001,R*R-x*x-y*y)),k=R/Math.sqrt(x*x+y*y+z*z);
+      a[i]=x*k;a[i+1]=y*k;a[i+2]=z*k;}
+    geo.attributes.position.needsUpdate=true;geo.computeBoundingSphere();}};
+  d.set(1,1,0,0,0,0);return d;
+}
+function circ(r,cx,cy,sx,sy,seg){const g=new THREE.RingGeometry(0,r,seg||48,8);g.scale(sx||1,sy||1,1);g.translate(cx,cy,0);return g;}
+function ring(r1,r2,cx,cy){const g=new THREE.RingGeometry(r1,r2,64,3);g.translate(cx,cy,0);return g;}
 
 /* ================= Geek ================= */
-let R=null,scene,cam,geek,body,arm,head,mouth,mouthBase,prop,eyes=[],pupils=[],glint=[],shadow,meeples=[],raf=0,t0=0,last=0,
-    talkUntil=0,hopAt=-9,waveAt=-9,nextBlink=2,nextWave=7,reduce=false,leaving=-1;
+let R=null,scene,cam,geek,head,armL,elbowL,armR,prop,eyeW=[],eyeP=[],eyeG=[],mouthD,tongueD,shadow,meeples=[],raf=0,t0=0,last=0,
+    talkUntil=0,hopAt=-9,waveAt=-9,nextBlink=2,nextWave=7,reduce=false,leaving=-1,mouthOpen=0;
+const EYES=[{x:-.18,y:-.02,px:-.17,py:-.03},{x:.18,y:-.02,px:.19,py:-.03}];
 
 function buildGeek(){
   scene=new THREE.Scene();
-  cam=new THREE.PerspectiveCamera(28,.8,.1,60);cam.position.set(0,1.5,6.9);cam.lookAt(0,1.22,0);
-  scene.add(new THREE.AmbientLight(0xffffff,.3));
-  const sun=new THREE.DirectionalLight(0xffffff,.66);sun.position.set(-3,5,6);scene.add(sun);
-  const rim=new THREE.DirectionalLight(0xbfe9ff,.35);rim.position.set(4,2,-3);scene.add(rim);
+  cam=new THREE.PerspectiveCamera(26,.8,.1,60);cam.position.set(0,1.55,7.4);cam.lookAt(0,1.3,0);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x9fd7f0,.38));
+  const sun=new THREE.DirectionalLight(0xffffff,.62);sun.position.set(-3,5,6);scene.add(sun);
+  const rim=new THREE.DirectionalLight(0xffffff,.22);rim.position.set(4,3,-4);scene.add(rim);
 
   geek=new THREE.Group();scene.add(geek);
-  // Koerper
-  const D=.46,ex={depth:D,bevelEnabled:true,bevelThickness:.08,bevelSize:.07,bevelSegments:5,curveSegments:20};
-  const shp=pathShape(BODY,x=>X(x+30),y=>Y(y+74));
-  body=new THREE.Mesh(new THREE.ExtrudeGeometry(shp,ex).translate(0,0,-D/2),toon(SKY));
-  const hull=new THREE.Mesh(new THREE.ExtrudeGeometry(shp,{...ex,bevelThickness:.12,bevelSize:.12}).translate(0,0,-D/2),ink());
-  geek.add(body,hull);
-  const F=D/2+.08;
-  // Winkarm mit Drehpunkt an der Schulter
-  arm=new THREE.Group();arm.position.set(X(92),Y(172),0);geek.add(arm);
-  const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0),new THREE.Vector3(X(74)-X(92),Y(160)-Y(172),.02),new THREE.Vector3(X(58)-X(92),Y(136)-Y(172),.05),new THREE.Vector3(X(55)-X(92),Y(122)-Y(172),.06)]);
-  const tube=part(new THREE.TubeGeometry(cv,24,.12,14,false),SKY,.0);arm.add(tube);
-  const tubeO=new THREE.Mesh(new THREE.TubeGeometry(cv,24,.155,14,false),ink());arm.add(tubeO);
-  const hand=part(new THREE.SphereGeometry(.15,20,16),SKY,.22);hand.position.copy(cv.getPoint(1));arm.add(hand);
-  // Kopf
-  head=new THREE.Group();head.position.set(0,Y(106),.02);geek.add(head);
-  head.add(part(new THREE.SphereGeometry(.54,40,30),SKY,.09));
-  // Muetze: rote Kuppel, gelbes Mittelpanel, blaue Krempe
-  const cap=new THREE.Group();cap.position.y=Y(80)-Y(106);head.add(cap);
-  const dome=part(new THREE.SphereGeometry(.5,40,20,0,Math.PI*2,0,Math.PI/2),RED,.06);dome.scale.set(1,1.02,1);cap.add(dome);
-  const panel=new THREE.Mesh(new THREE.SphereGeometry(.506,40,20,Math.PI*.37,Math.PI*.26,0,Math.PI/2),toon(YEL));panel.scale.set(1,1.02,1);cap.add(panel);
-  const brim=part(new THREE.CylinderGeometry(.535,.55,.12,48),SKY,.12);brim.position.y=.02;cap.add(brim);
-  const stick=part(new THREE.CylinderGeometry(.028,.028,.16,10),INK,0);stick.position.y=.58;cap.add(stick);
-  prop=new THREE.Group();prop.position.y=.67;cap.add(prop);
-  [[YEL,1],[RED,-1]].forEach(([c,s])=>{const b=part(new THREE.SphereGeometry(.17,20,10),c,.14);b.scale.set(1,.16,.42);b.position.x=s*.17;b.rotation.x=s*.25;prop.add(b);});
-  prop.add(part(new THREE.SphereGeometry(.05,12,10),WHITE,.3));
-  // Brille + Augen
-  [-.18,.18].forEach((x,i)=>{
-    const g=new THREE.Group();g.position.set(x,-.02,.525);g.lookAt(x*2.4,-.04,2.2);head.add(g);
-    const w=new THREE.Mesh(new THREE.CircleGeometry(.165,32),new THREE.MeshBasicMaterial({color:WHITE}));g.add(w);eyes.push(w);
-    const r=new THREE.Mesh(new THREE.TorusGeometry(.17,.032,12,40),toon(INK));g.add(r);
-    const p=new THREE.Mesh(new THREE.CircleGeometry(.075,24),new THREE.MeshBasicMaterial({color:INK}));p.scale.y=1.22;p.position.set(.01,-.01,.012);g.add(p);pupils.push(p);
-    const gl=new THREE.Mesh(new THREE.CircleGeometry(.028,12),new THREE.MeshBasicMaterial({color:WHITE}));gl.position.set(-.02,.035,.02);g.add(gl);glint.push(gl);
-  });
-  const bridge=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.06,8),toon(INK));bridge.rotation.z=Math.PI/2;bridge.position.set(0,-.02,.56);head.add(bridge);
-  // Mund
-  mouthBase=new THREE.Group();mouthBase.position.set(0,-.27,.475);mouthBase.rotation.x=-.5;head.add(mouthBase);
-  const smile=new THREE.Shape();smile.moveTo(-.13,0);smile.quadraticCurveTo(0,-.2,.13,0);smile.quadraticCurveTo(0,-.05,-.13,0);
-  mouth=new THREE.Mesh(new THREE.ExtrudeGeometry(smile,{depth:.03,bevelEnabled:false,curveSegments:16}),new THREE.MeshBasicMaterial({color:MOUTH}));mouthBase.add(mouth);
-  const tongue=new THREE.Shape();tongue.moveTo(-.06,-.085);tongue.quadraticCurveTo(0,-.14,.06,-.085);tongue.quadraticCurveTo(0,-.07,-.06,-.085);
-  const tg=new THREE.Mesh(new THREE.ShapeGeometry(tongue),new THREE.MeshBasicMaterial({color:TONGUE}));tg.position.z=.032;mouth.add(tg);
-  const mline=new THREE.Mesh(new THREE.ExtrudeGeometry(smile,{depth:.02,bevelEnabled:false,curveSegments:16}),new THREE.MeshBasicMaterial({color:INK}));mline.scale.set(1.12,1.2,1);mline.position.z=-.012;mouth.add(mline);
+  const lift=new THREE.Group();lift.position.y=.1;geek.add(lift);
+  // Rumpf: weich gepolstert extrudiert
+  const D=.36,bt=.2,bs=.13;
+  const shp=pathShape(TORSO,x=>X(x+30),y=>Y(y+74));
+  const ex=(t,s)=>({depth:D,bevelEnabled:true,bevelThickness:t,bevelSize:s,bevelSegments:8,curveSegments:28});
+  lift.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shp,ex(bt,bs)).translate(0,0,-D/2),toon(SKY)));
+  lift.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shp,ex(bt+LINE,bs+LINE)).translate(0,0,-D/2),INKM()));
+  const FZ=D/2+bt;
+  // rechter Arm (vom Betrachter): seitlich leicht nach unten, wie in 2A
+  armR=new THREE.Group();armR.position.set(X(158),Y(160),0);lift.add(armR);
+  armR.add(capsule(new THREE.Vector3(0,0,0),new THREE.Vector3(X(210)-X(158),Y(182)-Y(160),.06),.135,SKY));
+  // linker Arm: Ober- und Unterarm, winkt
+  armL=new THREE.Group();armL.position.set(X(104),Y(166),0);lift.add(armL);
+  const elbow=new THREE.Vector3(X(76)-X(104),Y(146)-Y(166),.05);
+  armL.add(capsule(new THREE.Vector3(0,0,0),elbow,.13,SKY));
+  elbowL=new THREE.Group();elbowL.position.copy(elbow);armL.add(elbowL);
+  elbowL.add(capsule(new THREE.Vector3(0,0,0),new THREE.Vector3(X(60)-X(76),Y(116)-Y(146),.03),.13,SKY));
   // Fliege
-  const bow=new THREE.Group();bow.position.set(0,Y(166),F+.02);geek.add(bow);
-  [-1,1].forEach(s=>{const w=part(new THREE.ConeGeometry(.12,.2,4),RED,.14);w.rotation.z=-s*Math.PI/2;w.rotation.y=Math.PI/4;w.scale.set(1,1,.45);w.position.x=s*.1;bow.add(w);});
-  bow.add(part(new THREE.SphereGeometry(.05,14,12),RED,.25));
+  const bow=new THREE.Group();bow.position.set(0,Y(166),FZ+.005);lift.add(bow);
+  const wing=new THREE.Shape();wing.moveTo(0,0);wing.lineTo(-.17,.09);wing.quadraticCurveTo(-.215,0,-.17,-.09);wing.lineTo(0,0);
+  const wex={depth:.04,bevelEnabled:true,bevelThickness:.02,bevelSize:.015,bevelSegments:3,curveSegments:16};
+  const wexO={...wex,bevelThickness:.02+LINE*.7,bevelSize:.015+LINE*.7};
+  [1,-1].forEach(s=>{const w=new THREE.Mesh(new THREE.ExtrudeGeometry(wing,wex),toon(RED));const o=new THREE.Mesh(new THREE.ExtrudeGeometry(wing,wexO),INKM());
+    const g=new THREE.Group();g.add(w,o);g.scale.x=s;bow.add(g);});
+  const knot=ball(.045,RED,20);knot.position.z=.06;bow.add(knot);
+  // Kopf
+  head=new THREE.Group();head.position.set(0,Y(106),.02);lift.add(head);
+  head.add(ball(RH,SKY,56));
+  // Gesicht als Aufkleber
+  const extra=[];
+  EYES.forEach(e=>{
+    eyeW.push(decal(circ(.165,e.x,e.y),.008,WHITE,0));
+    extra.push(decal(ring(.16,.205,e.x,e.y),.011,INK,1));
+    eyeP.push(decal(circ(.072,e.px,e.py,1,1.22,36),.012,INK,2));
+    eyeG.push(decal(circ(.028,e.px-.025,e.py+.035,1,1,20),.015,WHITE,3));
+  });
+  const br=new THREE.PlaneGeometry(.05,.03);br.translate(0,-.02,0);extra.push(decal(br,.011,INK,1));
+  const ms=new THREE.Shape();ms.moveTo(-.13,-.25);ms.quadraticCurveTo(0,-.43,.13,-.25);ms.quadraticCurveTo(0,-.30,-.13,-.25);
+  const msO=new THREE.Shape();msO.moveTo(-.155,-.235);msO.quadraticCurveTo(0,-.47,.155,-.235);msO.quadraticCurveTo(0,-.275,-.155,-.235);
+  const mo=decal(new THREE.ShapeGeometry(msO,24),.008,INK,0);mouthD=[mo,decal(new THREE.ShapeGeometry(ms,24),.011,MOUTH,1)];
+  const tg=new THREE.Shape();tg.moveTo(-.07,-.33);tg.quadraticCurveTo(0,-.38,.07,-.33);tg.quadraticCurveTo(0,-.31,-.07,-.33);
+  tongueD=decal(new THREE.ShapeGeometry(tg,20),.014,TONGUE,2);
+  [...eyeW,...eyeP,...eyeG,...mouthD,tongueD,...extra].forEach(d=>head.add(d.mesh));
+  // Muetze
+  const cap=new THREE.Group();cap.position.y=.28;head.add(cap);
+  const domeG=new THREE.SphereGeometry(.465,48,24,0,Math.PI*2,0,Math.PI/2);
+  const dome=new THREE.Mesh(domeG,toon(RED));dome.scale.y=1.12;cap.add(dome);
+  const domeO=new THREE.Mesh(new THREE.SphereGeometry(.465+LINE,48,24,0,Math.PI*2,0,Math.PI/2),INKM());domeO.scale.y=1.12;cap.add(domeO);
+  const panel=new THREE.Mesh(new THREE.SphereGeometry(.468,48,24,Math.PI*.385,Math.PI*.23,0,Math.PI/2),toon(YEL));panel.scale.y=1.12;cap.add(panel);
+  [Math.PI*.385,Math.PI*.615].forEach(ph=>{const seam=new THREE.Mesh(new THREE.SphereGeometry(.472,4,24,ph-.008,.016,0,Math.PI/2),flat(INK,0));seam.scale.y=1.12;cap.add(seam);});
+  const brim=new THREE.Group();brim.position.y=.0;cap.add(brim);
+  brim.add(new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.12,64),toon(SKY)));
+  brim.add(new THREE.Mesh(new THREE.CylinderGeometry(.5+LINE,.5+LINE,.12+LINE*2,64),INKM()));
+  const stick=new THREE.Mesh(new THREE.CylinderGeometry(.026,.026,.14,12),toon(INK));stick.position.y=.585;cap.add(stick);
+  prop=new THREE.Group();prop.position.y=.66;cap.add(prop);
+  [[YEL,1],[RED,-1]].forEach(([c,s])=>{const b=ball(.17,c,32);b.scale.set(1,.17,.4);b.position.x=s*.165;b.rotation.x=s*.22;prop.add(b);});
+  prop.add(ball(.048,WHITE,20));
   // Schatten
-  shadow=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshBasicMaterial({color:INK,transparent:true,opacity:.22}));
-  shadow.rotation.x=-Math.PI/2;shadow.scale.set(1,.32,1);shadow.position.y=.005;scene.add(shadow);
+  shadow=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({color:INK,transparent:true,opacity:.2,depthWrite:false}));
+  shadow.rotation.x=-Math.PI/2;shadow.scale.set(1,.3,1);shadow.position.y=.004;scene.add(shadow);
   // Meeple-Regen im Hintergrund
   const mshape=pathShape(MEEPLE,x=>(x-100)/100*.42,y=>(218-y)/100*.42);
-  const mgeo=new THREE.ExtrudeGeometry(mshape,{depth:.14,bevelEnabled:true,bevelThickness:.03,bevelSize:.025,bevelSegments:2,curveSegments:8}).center();
+  const mex={depth:.13,bevelEnabled:true,bevelThickness:.035,bevelSize:.03,bevelSegments:3,curveSegments:12};
+  const mgeo=new THREE.ExtrudeGeometry(mshape,mex).center(),mgeoO=new THREE.ExtrudeGeometry(mshape,{...mex,bevelThickness:.035+LINE*.8,bevelSize:.03+LINE*.8}).center();
   const cols=[0xff5a5a,0xffd23f,0x7cc000,0xa46bff,0xffffff,0xff9f1c,0x3ec1f3];
-  for(let i=0;i<16;i++){const m=part(mgeo,cols[i%cols.length],.1);scene.add(m);meeples.push({m,x:0,y:0,z:0,vy:0,rx:0,ry:0,rz:0,vr:0,delay:0,land:false});}
+  for(let i=0;i<10;i++){const m=new THREE.Group();m.add(new THREE.Mesh(mgeo,toon(cols[i%cols.length])),new THREE.Mesh(mgeoO,INKM()));scene.add(m);meeples.push({m,x:0,y:0,z:0,vy:0,rx:0,ry:0,rz:0,vr:0,delay:0,land:false});}
 }
+const SLOTS=[[1.0,-.35],[1.32,-.75],[1.02,-1.15],[1.5,-1.35],[1.22,-1.75]];
 function resetMeeples(){
-  meeples.forEach((p,i)=>{const side=i%2?1:-1;p.x=side*(.95+Math.random()*1.05);p.z=-.5-Math.random()*1.6;p.y=6+Math.random()*3;p.vy=0;p.delay=.25+i*.09+Math.random()*.2;
-    p.rx=Math.random()*6;p.ry=Math.random()*6;p.rz=Math.random()*6;p.vr=4+Math.random()*6;p.land=false;p.m.position.set(p.x,p.y,p.z);p.m.visible=!reduce;});
+  meeples.forEach((p,i)=>{const side=i%2?1:-1;const sl=SLOTS[(i>>1)%SLOTS.length];p.x=side*sl[0];p.z=sl[1];p.y=6+Math.random()*3;p.vy=0;p.delay=.25+i*.09+Math.random()*.2;
+    p.rx=Math.random()*6;p.ry=(Math.random()-.5)*.7;p.rz=Math.random()*6;p.vr=4+Math.random()*6;p.land=false;p.m.position.set(p.x,p.y,p.z);p.m.visible=!reduce;});
+}
+function face(open,blink,lx,ly){
+  EYES.forEach((e,i)=>{eyeW[i].set(1,blink,0,0,e.x,e.y);eyeP[i].set(1,blink,lx,ly,e.px,e.py);eyeG[i].set(1,blink,lx,ly,e.px,e.py);eyeG[i].mesh.visible=blink>.4;eyeP[i].mesh.visible=blink>.15;});
+  const sy=.55+open*1.1;mouthD.forEach(d=>d.set(1,sy,0,0,0,-.25));tongueD.set(1,sy,0,0,0,-.25);
 }
 const easeOutBack=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
 function frame(now){
   raf=requestAnimationFrame(frame);
-  const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
-  // Auftritt: Propeller-Landung von oben, am Ende kleiner Federsprung
+  const F=window.GEEK_FREEZE;
+  const t=F?F.t:(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
   let y=0,sq=1;
-  if(!reduce){
+  if(!reduce&&!F){
     const L=1.6;
     if(t<L){const k=t/L,e=1-Math.pow(1-k,3);y=(1-e)*4.2+Math.sin(k*Math.PI*3)*.12*(1-k);}
-    else if(t<L+.45){const k=(t-L)/.45;sq=1-Math.sin(k*Math.PI)*.12;}
-    y+=t>L?Math.sin((t-L)*2.4)*.035:0;
-    const h=t-hopAt;if(h>0&&h<.5)y+=Math.sin(h/.5*Math.PI)*.2;
+    else if(t<L+.45){const k=(t-L)/.45;sq=1-Math.sin(k*Math.PI)*.1;}
+    y+=t>L?Math.sin((t-L)*2.4)*.03:0;
+    const h=t-hopAt;if(h>0&&h<.5)y+=Math.sin(h/.5*Math.PI)*.18;
     if(leaving>=0){const k=(now-leaving)/1000;y+=k*k*5;}
   }
-  geek.position.y=y;geek.scale.set(1+(1-sq)*.6,sq,1+(1-sq)*.6);
-  geek.rotation.y=reduce?0:Math.sin(t*.6)*.28+(t<1.6?(1-t/1.6)*Math.PI*1.5:0);
-  geek.rotation.z=reduce?0:Math.sin(t*1.2)*.03;
-  shadow.scale.set(Math.max(.25,1-y*.18),.32*Math.max(.25,1-y*.18),1);shadow.material.opacity=Math.max(.05,.22-y*.04);
-  // Propeller: schnell beim Fliegen, gemuetlich am Boden
-  const fly=t<1.8||leaving>=0;prop.rotation.y+=dt*(reduce?0:fly?38:7);
-  // Winken
-  const w=t-waveAt;let wa=0;
-  if(!reduce&&w>0&&w<1.6)wa=Math.sin(w/1.6*Math.PI)*(.35+Math.sin(w*14)*.25);
-  if(!reduce&&t>nextWave){waveAt=t;nextWave=t+9+Math.random()*6;}
-  arm.rotation.z=wa;
-  // Blinzeln
-  if(t>nextBlink){const b=t-nextBlink;const s=b<.16?1-Math.sin(b/.16*Math.PI)*.92:1;eyes.forEach(m=>m.scale.y=s);pupils.forEach(p=>p.scale.y=1.22*s);if(b>.16)nextBlink=t+2.2+Math.random()*3;}
-  pupils.forEach((p,i)=>{p.position.x=.01+Math.sin(t*.8)*.025;p.position.y=-.01+Math.cos(t*.55)*.015;});
+  geek.position.y=y;geek.scale.set(1+(1-sq)*.5,sq,1+(1-sq)*.5);
+  geek.rotation.y=F?F.ry:reduce?0:Math.sin(t*.6)*.25+(t<1.6?(1-t/1.6)*Math.PI*1.5:0);
+  geek.rotation.z=F||reduce?0:Math.sin(t*1.2)*.025;
+  const sc=Math.max(.25,1-y*.18);shadow.scale.set(sc*1.05,.3*sc,1);shadow.material.opacity=Math.max(.05,.2-y*.035);
+  const fly=!F&&(t<1.8||leaving>=0);prop.rotation.y+=dt*(reduce||F?0:fly?38:6);
+  // Winken: Oberarm hebt leicht, Unterarm schwenkt
+  let wv=0;
+  if(F)wv=F.wave||0;
+  else if(!reduce){const w=t-waveAt;if(w>0&&w<1.8)wv=Math.sin(w/1.8*Math.PI);if(t>nextWave){waveAt=t;nextWave=t+9+Math.random()*6;}}
+  const ph=F?0:t*13;
+  armL.rotation.z=-.06+wv*.22+(F||reduce?0:Math.sin(t*1.7)*.03);
+  elbowL.rotation.z=wv*(.25+Math.sin(ph)*.35);
+  armR.rotation.z=F||reduce?0:Math.sin(t*1.4+1)*.05;
+  // Blinzeln + Blick
+  let blink=1;
+  if(!F&&t>nextBlink){const b=t-nextBlink;blink=b<.16?Math.max(.08,1-Math.sin(b/.16*Math.PI)):1;if(b>.16)nextBlink=t+2.2+Math.random()*3;}
+  const lx=F?0:Math.sin(t*.8)*.018,ly=F?0:Math.cos(t*.55)*.012;
   // Reden
-  const talking=now<talkUntil&&!reduce;
-  const target=talking?.6+.9*Math.abs(Math.sin(t*15)*Math.sin(t*6.3+1)):1;
-  mouthBase.scale.y+=((talking?target:1)-mouthBase.scale.y)*Math.min(1,dt*22);
-  head.rotation.x=talking?Math.sin(t*7)*.04:0;head.rotation.z=talking?Math.sin(t*3.1)*.05:0;
+  const talking=F?F.talk>0:now<talkUntil&&!reduce;
+  const target=F?F.talk:talking?Math.abs(Math.sin(t*15)*Math.sin(t*6.3+1)):0;
+  mouthOpen+=(target-mouthOpen)*Math.min(1,F?1:dt*22);
+  face(mouthOpen,blink,lx,ly);
+  head.rotation.x=!F&&talking?Math.sin(t*7)*.035:0;head.rotation.z=!F&&talking?Math.sin(t*3.1)*.045:0;
   // Meeples
-  meeples.forEach(p=>{if(!p.m.visible)return;if(t<p.delay)return;
+  meeples.forEach(p=>{if(!p.m.visible)return;if(F){p.m.visible=false;return;}if(t<p.delay)return;
     if(!p.land){p.vy-=dt*14;p.y+=p.vy*dt;p.rx+=p.vr*dt;p.rz+=p.vr*.7*dt;
-      if(p.y<.27){p.y=.27;if(Math.abs(p.vy)<1.6){p.land=true;}else{p.vy=-p.vy*.38;p.vr*=.5;}}}
+      if(p.y<.31){p.y=.31;if(Math.abs(p.vy)<1.6){p.land=true;}else{p.vy=-p.vy*.38;p.vr*=.5;}}}
     else{p.rx+=(Math.round(p.rx/(Math.PI*2))*Math.PI*2-p.rx)*Math.min(1,dt*6);p.rz+=(Math.round(p.rz/(Math.PI*2))*Math.PI*2-p.rz)*Math.min(1,dt*6);}
     p.m.position.set(p.x,p.y,p.z);p.m.rotation.set(p.rx,p.ry,p.rz);});
   R.render(scene,cam);
