@@ -239,7 +239,7 @@ ${F.HERO_SVG}
 <div class="status" id="status"></div>
 <div class="sechead"><span class="h2">Deine Spiele</span><small>${span}</small></div>
 <div style="display:flex;flex-direction:column;gap:9px">${rows||`<div class="empty">Noch keine Runde gebucht. Unten findest du freie Plätze, die zu dir passen, oder du schaust in den <a href="index.html">ganzen Spielplan</a>.</div>`}</div>
-${showPack?`<div style="position:relative;border:3px solid #111;box-shadow:6px 6px 0 #111;background:repeating-conic-gradient(from 0deg at 50% 42%,#3ec1f3 0deg 5deg,#7fd6f7 5deg 10deg);padding:34px 0 12px;display:flex;flex-direction:column;margin-top:6px">
+${showPack?`<div style="position:relative;border:3px solid #111;box-shadow:6px 6px 0 #111;background:repeating-conic-gradient(from 0deg at 50% 42%,#3ec1f3 0deg 5deg,#7fd6f7 5deg 10deg);padding:34px 0 2px;display:flex;flex-direction:column;margin-top:6px">
 <span style="position:absolute;left:-3px;top:-3px;z-index:2;background:#fff3b0;border:3px solid #111;font-weight:700;font-size:12px;font-style:italic;padding:4px 9px">Dein Booster mit allen Infos …</span>
 <div id="pack" style="display:flex;flex-direction:column">${packArea(books,sugg)}</div></div>`:""}
 <div style="background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111;padding:6px;display:flex;margin-top:6px">
