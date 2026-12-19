@@ -683,7 +683,7 @@ function photoPanel(){
   const ph=S.photos||[],n=ph.length,qr=qrSvg();
   const head=`<h2>📸 Fotowand <small>${n} ${n===1?"Foto":"Fotos"}</small></h2>`;
   const qrBox=`<div class="phqr">${qr?`<div class="qr">${qr}</div>`:""}<div><span>Dein Foto auf den Fernseher!</span><small>${qr?"QR-Code scannen":esc(PH_URL)} oder im Ticket hochladen</small></div></div>`;
-  if(!n)return head+`<div class="empty" style="flex:1">Noch keine Fotos. Wer macht das erste?</div>`+qrBox;
+  if(!n)return head+`<div class="phwrap" style="grid-template-columns:1fr"><div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(2.4*var(--u));height:100%"><div class="big" style="font-size:calc(6*var(--u))">Noch keine Fotos!</div><div style="font:700 calc(2*var(--u)) var(--fb)">Wer macht das erste? Es erscheint sofort hier auf dem Fernseher.</div><div style="transform:scale(1.35);transform-origin:center top;margin-top:calc(1*var(--u))">${qrBox}</div></div></div>`;
   const pages=Math.max(1,Math.ceil(n/5)),pg=phPage%pages,set=ph.slice(pg*5,pg*5+5);phPage++;
   return head+`<div class="phwrap">${polHtml(set[0],1600,"phhero")}<div class="phright">${set.length>1?`<div class="phside">${set.slice(1).map(p=>polHtml(p,600)).join("")}</div>`:""}${qrBox}</div></div>`;
 }
@@ -713,7 +713,7 @@ function build(){
   out.push(()=>!C.next.length?`<h2>⏭ Gleich geht's los</h2>${emptyP("Alle geplanten Spiele sind gestartet")}`:`<h2>⏭ Gleich geht's los</h2><div class="grid" style="grid-template-columns:repeat(${C.next.length},1fr)">${
     C.next.map((g,i)=>{const pl=[...(g.host!==false?[S.host]:[]),...S.bookings.filter(b=>b.key===g.name).map(b=>b.name)];
       return `<div class="card" style="--c:${COLS[(i+2)%6]}"><div class="cvrow">${cv(g.name)}<div><h3>${esc(g.name)}</h3><div class="timer">${esc(g.start)} Uhr</div></div></div><div>${g.duration} min geplant · ${pl.length} von ${g.seats} Plätzen belegt</div>${chips(pl)}</div>`;}).join("")}</div>`);
-  if((S.photos||[]).length)out.push(()=>photoPanel());
+  out.push(()=>photoPanel());
   out.push(()=>!C.medals.length?`<h2>🥇 Medaillenspiegel</h2>${emptyP("Noch keine Medaillen vergeben")}`:medalPanel());
   out.push(()=>!C.byPoints.length?`<h2>🏆 Marathon-Champion</h2>${emptyP("Noch keine Partie beendet")}`:champPanel());
   out.push(()=>!C.byQuote.length?`<h2>🎯 Spielkönig</h2>${emptyP("Wertung ab 2 beendeten Partien")}`:kingPanel());
