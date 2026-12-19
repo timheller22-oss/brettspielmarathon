@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fotowand · Tims Brettspielmarathon</title>
+<meta name="theme-color" content="#00a6ed">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#00a6ed;background-image:radial-gradient(rgba(255,255,255,.28) 2px,transparent 2.5px);background-size:14px 14px;font-family:'Comic Neue',system-ui,sans-serif;color:#111}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:16px}
+.bang{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.03em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top a{font-family:Bangers,Impact,sans-serif;font-size:18px;color:#ffcc00;-webkit-text-stroke:1px #111;paint-order:stroke fill;text-decoration:none}
+.panel{position:relative;border:3px solid #111;box-shadow:6px 6px 0 #111;background:#ffcc00;background-image:radial-gradient(rgba(255,255,255,.45) 2px,transparent 2.5px);background-size:12px 12px;padding:34px 14px 16px;display:flex;flex-direction:column;gap:11px}
+.tag{position:absolute;left:-3px;top:-3px;background:#fff3b0;border:3px solid #111;font-weight:700;font-size:12px;font-style:italic;padding:4px 9px}
+h1{margin:0;font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.03em;font-size:44px;line-height:1;color:#ff3d3d;-webkit-text-stroke:1.8px #111;paint-order:stroke fill}
+.lead{margin:0;font-size:15px;line-height:1.4;font-weight:700}
+input[type=text]{font:700 15px 'Comic Neue',sans-serif;border:2.5px solid #111;padding:10px;background:#fff;width:100%}
+input[type=text]:focus-visible,.btn:focus-within{outline:3px solid #111;outline-offset:2px}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;background:#ff3d3d;color:#fff;-webkit-text-stroke:1px #111;paint-order:stroke fill;border:3px solid #111;box-shadow:4px 4px 0 #111;padding:13px;font:400 28px Bangers,Impact,sans-serif;letter-spacing:.04em;cursor:pointer}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #111}
+.btn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.status{font-weight:700;font-size:14px;min-height:1em}
+.status.err{color:#b00020}
+.h2{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.03em;font-size:28px;color:#ffcc00;-webkit-text-stroke:1.4px #111;paint-order:stroke fill;margin:6px 0 -4px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
+.pol{position:relative;background:#fff;border:2.5px solid #111;padding:5px 5px 6px;box-shadow:3px 3px 0 #111;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pol:nth-child(odd){transform:rotate(-2deg)}.pol:nth-child(even){transform:rotate(1.8deg)}
+.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ddd}
+.pol span{font-size:11px;font-weight:700;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.del{position:absolute;right:-9px;top:-9px;width:26px;height:26px;border-radius:50%;border:2.5px solid #111;background:#ff3d3d;color:#fff;font:700 15px/1 sans-serif;cursor:pointer;padding:0}
+.empty{background:#fff;border:3px solid #111;padding:14px;font-weight:700;text-align:center}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-160%);transition:transform .35s cubic-bezier(.2,1.4,.4,1);background:#ffcc00;border:3px solid #111;box-shadow:5px 5px 0 #111;padding:10px 18px;display:flex;flex-direction:column;align-items:center;z-index:9}
+.toast.go{transform:translate(-50%,0)}
+.toast b{font:400 30px Bangers,Impact,sans-serif;color:#ff3d3d;-webkit-text-stroke:1.2px #111;paint-order:stroke fill;line-height:1}
+.toast small{font-weight:700}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><span class="bang" style="font-size:22px;color:#ffcc00;-webkit-text-stroke:1.2px #111;paint-order:stroke fill">Tims Brettspielmarathon</span><a href="index.html">Spielplan ›</a></div>
+ <div class="panel">
+  <span class="tag">Live auf dem Fernseher …</span>
+  <h1>📸 Fotowand!</h1>
+  <p class="lead">Siegerposen, volle Tische, verzweifelte Gesichter: Lad deine Fotos hoch, sie erscheinen sofort auf dem Fernseher.</p>
+  <input type="text" id="nm" maxlength="40" placeholder="Dein Name" autocomplete="given-name" aria-label="Dein Name">
+  <input type="text" id="cap" maxlength="80" placeholder="Bildunterschrift (optional)" aria-label="Bildunterschrift">
+  <label class="btn">Foto hochladen<input id="file" type="file" accept="image/*" multiple></label>
+  <div class="status" id="status" role="status"></div>
+ </div>
+ <div id="mine"></div>
+ <div class="h2" id="allh">Alle Fotos</div>
+ <div id="all"></div>
+</div>
+<div class="toast" id="toast"><b>KLICK!</b><small id="toastt"></small></div>
+<script src="stats.js?v=20261219"></script>
+<script>
+(()=>{
+const B=window.BSM,$=s=>document.querySelector(s);
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+let code=store("bsm-code");
+if(!code){code=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,"0")).join("");store("bsm-code",code);}
+const nm=$("#nm");nm.value=store("bsm-name")||"";
+nm.addEventListener("input",()=>store("bsm-name",nm.value.trim()));
+let S=null,busy=false;
+const status=(m,err)=>{const s=$("#status");s.textContent=m||"";s.className="status"+(err?" err":"");};
+function toast(t){$("#toastt").textContent=t;const e=$("#toast");e.classList.add("go");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("go"),2600);}
+const pol=(p,del)=>`<div class="pol"><img src="${B.photoUrl(p.id,400)}" alt="${B.esc(p.caption||"Foto von "+p.name)}" loading="lazy"><span>${B.esc(p.caption||p.name)}</span>${p.caption?`<span style="font-weight:400">${B.esc(p.name)}</span>`:""}${del?`<button class="del" type="button" data-del="${B.esc(p.id)}" aria-label="Foto löschen">×</button>`:""}</div>`;
+function render(){
+  const ph=(S&&S.photos)||[],mine=ph.filter(p=>p.mine);
+  $("#mine").innerHTML=mine.length?`<div class="h2">Deine Fotos (${mine.length})</div><div class="grid" style="margin-top:12px">${mine.map(p=>pol(p,1)).join("")}</div>`:"";
+  $("#allh").textContent=ph.length?`Alle Fotos (${ph.length})`:"Alle Fotos";
+  $("#all").innerHTML=ph.length?`<div class="grid">${ph.map(p=>pol(p,0)).join("")}</div>`:`<div class="empty">Noch keine Fotos. Mach den Anfang!</div>`;
+  document.querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>del(b.dataset.del,b)));
+}
+function load(fresh){return B.loadState(code,fresh).then(st=>{S=st;render();}).catch(()=>status("Fotos gerade nicht erreichbar. Neuer Versuch läuft …",true));}
+async function upload(files){
+  const name=nm.value.trim();if(!name){status("Bitte zuerst deinen Namen eingeben.",true);nm.focus();return;}
+  if(busy)return;busy=true;let ok=0;const cap=$("#cap").value;
+  for(let i=0;i<files.length;i++){
+    status(files.length>1?`Foto ${i+1} von ${files.length} wird hochgeladen …`:"Foto wird hochgeladen …");
+    try{const data=await B.shrinkImage(files[i]);const r=await B.api("uploadPhoto",[name,code,data,cap]);
+      if(r&&r.ok===false)throw new Error(r.error||r.msg||"Das hat nicht geklappt.");ok++;}
+    catch(e){status(e.message||"Das hat nicht geklappt. Bitte nochmal versuchen.",true);busy=false;if(ok)load(true);return;}
+  }
+  busy=false;status("");$("#cap").value="";toast(ok>1?ok+" Fotos sind auf der Fotowand":"Dein Foto ist auf der Fotowand");load(true);
+}
+function del(id,btn){
+  if(busy)return;
+  if(btn.dataset.sure!=="1"){btn.dataset.sure="1";btn.textContent="?";btn.style.background="#111";setTimeout(()=>{if(btn.isConnected){btn.dataset.sure="";btn.textContent="×";btn.style.background="#ff3d3d";}},2500);return;}
+  busy=true;status("Lösche …");
+  B.api("deletePhoto",[id,code]).then(r=>{busy=false;if(r&&r.ok===false){status(r.error||"Das hat nicht geklappt.",true);return;}status("");load(true);})
+   .catch(e=>{busy=false;status(e.message||"Das hat nicht geklappt.",true);});
+}
+$("#file").addEventListener("change",e=>{const fs=[...e.target.files];e.target.value="";if(fs.length)upload(fs);});
+{const c=B.cachedState(code);if(c){S=c;render();}}
+load();setInterval(()=>{if(!busy&&!document.hidden)load();},30000);
+})();
+</script>
+</body>
+</html>

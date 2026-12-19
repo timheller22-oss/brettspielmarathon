@@ -267,5 +267,13 @@ function compute(S){
 
 function coverOf(S,name){if(!S||!name)return "";const base=String(name).replace(/\s*\(Tisch \d+\)$/,"");const g=(S.games||[]).find(x=>x.name===name)||(S.games||[]).find(x=>x.name===base);if(g&&g.cover)return g.cover;const p=(S.plays||[]).slice().reverse().find(x=>(x.game===name||x.game===base)&&x.cover);return p?p.cover:"";}
 
-window.BSM={BGG_TOP,bggOf,dez,coverOf,API,toMin,nowMin,fmtClock,fmtDur,fmtDurShort,norm,esc,api,loadState,cachedState,compute};
+/* Fotowand */
+function photoUrl(id,w){return "https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w"+(w||1200);}
+// Bild im Browser verkleinern, damit der Upload schnell geht (JPEG, lange Seite max. 1600 px)
+function shrinkImage(file,max,q){max=max||1600;q=q||.82;
+  return new Promise((res,rej)=>{const url=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k);
+      const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);URL.revokeObjectURL(url);res(c.toDataURL("image/jpeg",q));};
+    im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error("Dieses Bild kann dein Browser nicht öffnen."));};im.src=url;});}
+window.BSM={BGG_TOP,bggOf,dez,coverOf,API,toMin,nowMin,fmtClock,fmtDur,fmtDurShort,norm,esc,api,loadState,cachedState,compute,photoUrl,shrinkImage};
 })();

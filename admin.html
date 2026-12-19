@@ -67,6 +67,11 @@ button:disabled{opacity:.45}
       <div class="row">Start <input type="time" id="startT"><button class="ghost" id="startNow">Jetzt</button><button class="ok" id="startBtn">Partie starten</button></div>
     </section>
     <section class="box"><h2>✓ Beendete Partien</h2><div class="list" id="finished"></div></section>
+    <section class="box" id="photos"><h2>📸 Fotowand</h2>
+      <div class="meta">Alle hochgeladenen Fotos. „Ausblenden“ nimmt ein Foto vom Fernseher und aus der Galerie, „Einblenden“ holt es zurück. Link für die Gäste: <a href="fotos.html" target="_blank" rel="noopener">fotos.html</a></div>
+      <div id="plist" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px"></div>
+      <div class="row"><button class="ghost" id="pReload">Fotos neu laden</button></div>
+    </section>
     <section class="box" id="tickets"><h2>✉ Tickets per WhatsApp</h2>
       <div class="meta">Pro Gast ein persönlicher Link. „WhatsApp“ öffnet die fertige Nachricht, du wählst nur noch den Kontakt. Gäste ohne Buchung kannst du unten ergänzen.</div>
       <div class="list" id="tlist"></div>
@@ -74,7 +79,7 @@ button:disabled{opacity:.45}
     </section>
   </div>
 </div>
-<script src="stats.js?v=20261209"></script>
+<script src="stats.js?v=20261219"></script>
 <script>
 const {esc,norm,api}=BSM;
 const $=s=>document.querySelector(s);
@@ -90,7 +95,7 @@ function logout(){try{localStorage.removeItem("bsm-pin");}catch(e){}$("#app").hi
 
 $("#pinbtn").onclick=()=>{const p=$("#pin").value.trim();api("adminCheck",[p]).then(()=>{PIN=p;try{localStorage.setItem("bsm-pin",p);}catch(e){}enter();}).catch(e=>alertLogin(e.message));};
 function alertLogin(m){$("#login .meta").textContent=m;}
-function enter(){$("#login").hidden=true;$("#app").hidden=false;$("#startT").value=nowHHMM();load();}
+function enter(){$("#login").hidden=true;$("#app").hidden=false;$("#startT").value=nowHHMM();load();loadPhotos();}
 
 function knownNames(){
   const m=new Map();const add=n=>{n=String(n||"").trim();if(n&&!m.has(norm(n)))m.set(norm(n),n);};
@@ -175,6 +180,18 @@ function bind(){
   q("data-delno",()=>{confirmDel=null;render();});
   q("data-delyes",id=>{confirmDel=null;run("adminDelete",[id]);});
 }
+
+/* ---------- Fotowand ---------- */
+let PH=[];
+function loadPhotos(){api("adminPhotos",[PIN]).then(r=>{PH=r.photos||[];renderPhotos();}).catch(e=>{$("#plist").innerHTML=`<div class="meta">${esc(e.message)}</div>`;});}
+function renderPhotos(){
+  $("#plist").innerHTML=PH.length?PH.map(p=>`<div style="border:2.5px solid #111;background:#fff;padding:5px;display:flex;flex-direction:column;gap:4px;${p.hidden?"opacity:.45":""}">
+    <img src="${BSM.photoUrl(p.id,300)}" alt="" referrerpolicy="no-referrer" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;background:#ddd">
+    <b style="font-size:13px">${esc(p.name)}</b>${p.caption?`<span style="font-size:12px">${esc(p.caption)}</span>`:""}
+    <button class="ghost" data-ph="${esc(p.id)}" data-hide="${p.hidden?"":"1"}">${p.hidden?"Einblenden":"Ausblenden"}</button></div>`).join(""):`<div class="meta">Noch keine Fotos.</div>`;
+  document.querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>run("adminPhoto",[b.dataset.ph,!!b.dataset.hide],loadPhotos));
+}
+$("#pReload").onclick=loadPhotos;
 
 /* ---------- Tickets per WhatsApp ---------- */
 function lsGet(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
