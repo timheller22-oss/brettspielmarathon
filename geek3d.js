@@ -308,10 +308,11 @@ window.Geek3D={
   leave(){leaving=performance.now();},
   stop(){cancelAnimationFrame(raf);raf=0;}
 };
+let cubeHour=-1;
 window.Cube3D={
   mount(el){
     if(!window.THREE||!el)return false;
-    try{if(!CR){CR=makeRenderer();buildCube();}}catch(e){CR=null;return false;}
+    try{if(!CR)CR=makeRenderer();if(cubeHour!==new Date().getHours()){cubeHour=new Date().getHours();buildCube();}}catch(e){CR=null;return false;}
     reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.appendChild(CR.domElement);CR.domElement.style.cssText="width:100%;height:100%;display:block";fit(CR,ccam,el);
     cancelAnimationFrame(craf);ct0=performance.now();cTarget=0;cAngle=-Math.PI*1.5;craf=requestAnimationFrame(cubeFrame);return true;
