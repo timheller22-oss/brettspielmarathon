@@ -33,7 +33,7 @@ function cachedState(code,maxAge){
 
 /* Hauptberechnung */
 /* BGG-Gesamtrangliste (Stand Nov. 2026): Platz, BGG-Durchschnitt */
-const BGG_TOP={"Arche Nova":[2,8.54],"Dune Imperium":[6,8.41],"Terraforming Mars":[9,8.33],"Great Western Trail":[21,8.14],
+const BGG_TOP={"Arche Nova":[2,8.54],"Dune Imperium":[6,8.41],"Terraforming Mars":[9,8.33],"Great Western Trail":[21,8.14],"Die verlorenen Ruinen von Arnak":[30,8.08],
   "7 Wonders Duel":[24,8.07],"Ein Fest für Odin":[26,8.16],"Sky Team":[32,8.11],"Terra Mystica":[36,8.03],
   "Flügelschlag":[38,7.99],"Puerto Rico":[58,7.90],"Caverna":[63,7.92],
   "Azul":[101,7.71],"Mombasa":[148,7.83],"Mischwald":[150,7.73],"Der Kartograph":[186,7.54]};
