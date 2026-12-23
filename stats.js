@@ -13,7 +13,8 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 
 function api(fn,args){
   return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args})})
-    .then(r=>r.json()).then(r=>{if(r&&r.error)throw new Error(r.error);return r;});
+    .then(r=>r.json()).catch(()=>{throw new Error("Verbindung gestört. Bitte gleich nochmal versuchen.");})
+    .then(r=>{if(r&&r.error)throw new Error(r.error);return r;});
 }
 /* Laden: nie zwei Abfragen gleichzeitig, letzte Daten lokal merken */
 const _inflight={};
@@ -22,7 +23,7 @@ function loadState(code,fresh){
   const k=_ck(code);
   if(_inflight[k]){if(!fresh)return _inflight[k];return _inflight[k].catch(()=>{}).then(()=>loadState(code,true));}
   const p=fetch(API+"?api=state&code="+encodeURIComponent(code||"")).then(r=>r.json())
-    .then(st=>{if(st&&!st.error){try{localStorage.setItem(k,JSON.stringify({t:Date.now(),st}));}catch(e){}}return st;})
+    .then(st=>{if(!st||st.error||!Array.isArray(st.games))throw new Error((st&&st.error)||"Daten unvollständig");{try{localStorage.setItem(k,JSON.stringify({t:Date.now(),st}));}catch(e){}}return st;})
     .finally(()=>{delete _inflight[k];});
   return _inflight[k]=p;
 }
@@ -45,7 +46,7 @@ function compute(S){
   const now=nowMin(), host=S.host||"Tim";
   const plays=(S.plays||[]).map(p=>{
     const s=toMin(p.start), e=p.end?toMin(p.end):NaN, done=!!p.end&&!isNaN(e);
-    let end=done?e:now; if(done&&e<s) end=e+1440;
+    let end=done?e:now; if(done&&e<s) end=s; // Tippfehler bei den Zeiten: lieber 0 statt 24 Stunden
     const plan=(S.games||[]).find(g=>g.name===p.game);
     return {...p,s,e:done?end:NaN,done,dur:Math.max(0,(done?end:now)-s),plan};
   }).filter(p=>!isNaN(p.s)).sort((a,b)=>a.s-b.s);
@@ -148,7 +149,10 @@ function compute(S){
 
   // Als Nächstes
   const startedNames=new Set(plays.map(p=>p.game));
-  const upcoming=games.filter(g=>!startedNames.has(g.name)&&g.e>now).sort((a,b)=>a.s-b.s);
+  const bookedN=g=>(S.bookings||[]).filter(b=>b.key===g.name).length;
+  // Nach der Startzeit ausblenden: Spiele ohne Mitspieler und Paralleltische, wenn der andere Tisch seit 20 Minuten laeuft
+  const stale=g=>g.s<=now&&((g.host===false&&!bookedN(g))||(now-g.s>20&&games.some(o=>o!==g&&o.s>=g.s&&startedNames.has(o.name))));
+  const upcoming=games.filter(g=>!startedNames.has(g.name)&&g.e>now&&!stale(g)).sort((a,b)=>a.s-b.s);
   const next=upcoming.length?upcoming.filter(g=>g.s===upcoming[0].s):[];
 
   // Spiele im Rampenlicht (Spielinfos + Daten aus dem Spielplan)

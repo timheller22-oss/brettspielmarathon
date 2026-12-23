@@ -106,7 +106,7 @@ button:not(:disabled):active{transform:skew(-6deg) translateY(1px) scale(.97)}
 
 .stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .rate{font-family:var(--fd);font-size:1.15rem;letter-spacing:.04em;background:#111;color:#ffcc00;border:3px solid #111;padding:0 8px;transform:rotate(-3deg)}
-.cx{display:inline-flex;align-items:center;gap:6px;border:3px solid #111;background:#fff;padding:1px 8px;font-size:.88rem}
+.cx{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;border:3px solid #111;background:#fff;padding:1px 8px;font-size:.88rem}
 .cx i{display:inline-flex;gap:3px;font-style:normal}
 .cx b{width:12px;height:12px;border:2px solid #111;background:#fff;transform:rotate(45deg)}
 .cx b.on{background:#111}
@@ -145,7 +145,7 @@ button:not(:disabled):active{transform:skew(-6deg) translateY(1px) scale(.97)}
   <div class="pow" id="pow" aria-hidden="true"></div>
 </div>
 
-<script src="stats.js?v=20261222"></script>
+<script src="stats.js?v=20261223"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -182,7 +182,7 @@ function call(fn,args){
   fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({fn:fn,args:args})})
     .then(r=>r.json())
     .then(r=>{busy=false;if(r&&r.error)setStatus(r.error,true);else{setStatus(r&&r.msg?r.msg:"Gespeichert.",r&&r.ok===false);if(!(r&&r.ok===false))pow(fn);}load(true);})
-    .catch(()=>{busy=false;setStatus("Das hat nicht geklappt. Bitte nochmal versuchen.",true);load(true);});
+    .catch(()=>{busy=false;render();setStatus("Das hat nicht geklappt. Bitte nochmal versuchen.",true);load(true);});
 }
 
 function mineIn(list,key){return list.find(x=>x.key===key&&x.mine);}

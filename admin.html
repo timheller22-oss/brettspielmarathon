@@ -79,7 +79,7 @@ button:disabled{opacity:.45}
     </section>
   </div>
 </div>
-<script src="stats.js?v=20261222"></script>
+<script src="stats.js?v=20261223"></script>
 <script>
 const {esc,norm,api}=BSM;
 const $=s=>document.querySelector(s);
@@ -90,7 +90,8 @@ let S=null,C=null,busy=false,sel=new Set(),extra=[],openFinish=null,finishState=
 function setStatus(m,err){const s=$("#status");s.textContent=m||"";s.className="status"+(err?" err":"");}
 function run(fn,args,after){if(busy)return;busy=true;setStatus("Speichere …");
   api(fn,[PIN,...args]).then(r=>{busy=false;setStatus(r.msg||"Gespeichert.");if(after)after();load(true);})
-  .catch(e=>{busy=false;setStatus(e.message,true);if(/PIN/.test(e.message))logout();});}
+  .catch(e=>{busy=false;if(/PIN/.test(e.message)){setStatus(e.message,true);return logout();}
+    const net=!/^(Bitte|Diese|Dieses|Gerade|Ungültig)/.test(e.message);setStatus(net?"Verbindung gestört. Bitte unten prüfen, ob es gespeichert wurde, bevor du es nochmal versuchst.":e.message,true);load(true);});}
 function logout(){try{localStorage.removeItem("bsm-pin");}catch(e){}$("#app").hidden=true;$("#login").hidden=false;}
 
 $("#pinbtn").onclick=()=>{const p=$("#pin").value.trim();api("adminCheck",[p]).then(()=>{PIN=p;try{localStorage.setItem("bsm-pin",p);}catch(e){}enter();}).catch(e=>alertLogin(e.message));};
@@ -123,7 +124,7 @@ $("#startBtn").onclick=()=>{
   if(!name)return setStatus("Bitte einen Spielnamen eingeben.",true);
   const players=knownNames().filter(n=>sel.has(norm(n)));
   if(!startDirty)$("#startT").value=nowHHMM();
-  run("adminStart",[name,players,$("#startT").value,g?!!g.team:$("#freeTeam").checked,!g],()=>{$("#freeName").value="";startDirty=false;$("#startT").value=nowHHMM();});
+  run("adminStart",[name,players,$("#startT").value,g?!!g.team:$("#freeTeam").checked,!g],()=>{$("#freeName").value="";$("#game").value="";startDirty=false;$("#startT").value=nowHHMM();});
 };
 
 function renderGameSelect(){
@@ -164,7 +165,7 @@ function render(){
 }
 function bind(){
   const q=(a,f)=>document.querySelectorAll(`[${a}]`).forEach(b=>b.onclick=()=>f(b.getAttribute(a),b));
-  q("data-fin-open",id=>{const p=C.plays.find(x=>x.id===id);finishState[id]={order:p.done&&!p.team?p.players.slice().sort((a,b)=>a.place-b.place).map(x=>x.name):[],winners:new Set(p.team?p.players.filter(x=>x.win).map(x=>x.name):[]),end:p.end||nowHHMM()};openFinish=id;render();});
+  q("data-fin-open",id=>{const p=C.plays.find(x=>x.id===id);finishState[id]={order:p.done&&!p.team?p.players.slice().sort((a,b)=>a.place-b.place).map(x=>x.name):[],winners:new Set(p.team?p.players.filter(x=>x.win).map(x=>x.name):[]),end:p.end||nowHHMM(),endDirty:!!p.done};openFinish=id;render();});
   q("data-cancel",()=>{openFinish=null;render();});
   document.querySelectorAll("[data-fin] button").forEach(b=>b.onclick=()=>{const id=b.parentNode.dataset.fin,p=C.plays.find(x=>x.id===id),st=finishState[id],n=b.dataset.n;
     if(p.team){st.winners.has(n)?st.winners.delete(n):st.winners.add(n);}else{const i=st.order.indexOf(n);i>=0?st.order.splice(i,1):st.order.push(n);}render();});
@@ -227,8 +228,9 @@ function renderTickets(){
 }
 $("#tAddBtn").onclick=()=>{const n=$("#tAdd").value.trim();if(!n)return;const g=lsGet("bsm-guests",[]);if(!g.some(x=>norm(x)===norm(n)))g.push(n);lsSet("bsm-guests",g);$("#tAdd").value="";renderTickets();};
 function load(fresh){BSM.loadState("",fresh).then(st=>{S=st;renderGameSelect();if(!$("#players").children.length)preselect();else renderPick();if(!busy)render();}).catch(()=>setStatus("Daten gerade nicht erreichbar.",true));}
-setInterval(()=>{if(!busy&&!openFinish&&!$("#app").hidden&&document.activeElement.tagName!=="INPUT")load();},20000);
-if(PIN)api("adminCheck",[PIN]).then(enter).catch(logout);
+setInterval(()=>{if(!busy&&!openFinish&&!$("#app").hidden&&!/^(INPUT|SELECT)$/.test(document.activeElement.tagName))load();},20000);
+// Bei Netzproblemen angemeldet bleiben, nur bei falscher PIN abmelden
+if(PIN)api("adminCheck",[PIN]).then(enter).catch(e=>{if(/PIN/.test(e.message))logout();else enter();});
 </script>
 </body>
 </html>
