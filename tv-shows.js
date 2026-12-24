@@ -96,6 +96,8 @@ const st=document.createElement("style");st.textContent=`.gs{opacity:0;transform
 @media (prefers-reduced-motion:reduce){.gs,.gs *,.pk *{animation:none!important;transition:none!important}}
 
 .crew.two{display:grid;grid-template-columns:repeat(var(--k),1fr);row-gap:calc(.7*var(--u))}.crew.two div{gap:calc(.3*var(--u))}.crew span{max-width:100%}
+
+.bsp{position:absolute;right:calc(1.2*var(--u));top:calc(1.2*var(--u));z-index:9;background:#fff;border:calc(.3*var(--u)) solid #16324f;font:400 calc(1.7*var(--u))/1 var(--fd);letter-spacing:.05em;padding:calc(.45*var(--u)) calc(1*var(--u)) calc(.3*var(--u))}
 `;document.head.appendChild(st);
 const clk=()=>performance.now();   // unabhaengig von der Uhrzeit des Rechners
 const $=id=>document.getElementById(id),norm=BSM.norm;
@@ -118,6 +120,9 @@ function shrink(el,w,h,min){if(!el)return;const u=parseFloat(getComputedStyle(do
 let el=null,kind="",endT=0,closeT=null,lastBusy=-1e9,queue=[],seen=null,called=new Set(),lastFinale=-1e9,peekAt=-1e9,peekEl=null,peekT=[],panelOwner=false;
 const othersBusy=()=>!$("news").hidden||!$("ads").hidden||$("newph").classList.contains("on");
 const busy=()=>!!el;
+// Beispiele zum Anschauen gibt es nur vor der Party. Ab dem 27.12.2026, 6 Uhr, zeigen die Tasten ausschliesslich echte Daten.
+const probe=()=>new Date()<new Date(2026,11,27,6)&&!C.plays.some(p=>p.done);
+const alsBeispiel=()=>{if(el)el.insertAdjacentHTML("beforeend",'<div class="bsp">Beispiel</div>');};
 const geekOk=()=>window.Geek3D&&Geek3D.ok();
 
 function open(k,html,ms,geek,after){
@@ -130,7 +135,7 @@ function open(k,html,ms,geek,after){
   endT=clk()+ms;clearTimeout(closeT);closeT=setTimeout(()=>close(),ms);
 }
 function close(now){
-  if(!el)return;const o=el;el=null;endT=0;clearTimeout(closeT);o.classList.remove("on");lastBusy=clk();
+  if(!el)return;try{SND.stop(ton,.5);}catch(e){}ton=null;const o=el;el=null;endT=0;clearTimeout(closeT);o.classList.remove("on");lastBusy=clk();
   const canvas=o.querySelector("canvas");if(canvas&&window.Geek3D)Geek3D.stop();
   setTimeout(()=>o.remove(),now?0:600);if(!now)setTimeout(remount,650);
 }
@@ -207,7 +212,7 @@ function finale(){
     ${box(4.5,1.2,37,42)}<div class="ty a-up" style="--d:4.4s">${ppl.size} Leute, ${D.length} Partien, ein Marathon. Danke, dass ihr da wart!</div></div>`,
     42000,{mode:0,prop:"cup",mic:true,noFans:true,tilt:-.2,view:[1.8,1.62,9.4],hold:{Rr:.34,Rf:.3,Rb:.72,hy:.22,hz:-.06,cy:.1,sm:1.15,mo:.5,low:.3,gx:.03},acts:[[2.6,"talk",1.2],[4,"cheer"],[7,"talk",4],[12,"cheer"],[17,"talk",4],[22,"cheer"],[27,"glasses"],[31,"cheer"],[36,"talk",3]]},
     e=>{e.querySelectorAll(".bl").forEach(b=>{const n=b.querySelector(".n");let f=parseFloat(getComputedStyle(b).getPropertyValue("--ns"));while(n.offsetWidth>b.clientWidth*.9&&f>1.4){f*=.93;b.style.setProperty("--ns",f.toFixed(2));}});});
-  snd("sieg");return true;
+  snd("finale");return true;
 }
 /* ---------- 5 Reinschauen ---------- */
 function peek(p){
@@ -217,15 +222,14 @@ function peek(p){
   const d=document.createElement("div");d.className="pk";
   d.innerHTML=box(0,0,30,35,"bottom:auto;left:calc(-14.2*var(--u));top:calc(1.6*var(--u));rotate:26deg")+`<div class="spk"><svg class="tail" style="left:calc(-3*var(--u));top:calc(1*var(--u));width:calc(3.6*var(--u));height:calc(2.8*var(--u))" viewBox="0 0 40 30"><path d="M40 3L3 14 40 26" fill="#fff" stroke="#16324f" stroke-width="5" stroke-linejoin="round"/><path d="M36 2h10v25h-10z" fill="#fff"/></svg>${esc(txt)}</div>`;
   p.appendChild(d);peekEl=d;
-  peekT=[setTimeout(()=>{if(peekEl!==d||busy()||othersBusy()){stopPeek();return;}panelOwner=true;Geek3D.mount(d.querySelector("[data-geek]"),{mode:4,noFans:true,view:[1.8,1.5,8.6],hold:{hy:.38,hz:-.1,gx:.045,sm:1.1,mo:.4,Rr:-.1,Rb:.7},acts:[[1.2,"talk",2.4],[4.2,"glasses"]]});d.classList.add("on");},1800),
+  peekT=[setTimeout(()=>{if(peekEl!==d||busy()||othersBusy()){stopPeek();return;}panelOwner=true;Geek3D.mount(d.querySelector("[data-geek]"),{mode:4,noFans:true,view:[1.8,1.5,8.6],hold:{hy:.38,hz:-.1,gx:.045,sm:1.1,mo:.4,Rr:-.1,Rb:.7},acts:[[1.2,"talk",2.4],[4.2,"glasses"]]});d.classList.add("on");snd("peek");},1800),
     setTimeout(()=>d.classList.remove("on"),10500),setTimeout(stopPeek,11400)];
 }
 function stopPeek(){peekT.forEach(clearTimeout);peekT=[];if(!peekEl)return;const d=peekEl;peekEl=null;if(d.querySelector("canvas")&&!busy()&&$("news").hidden&&window.Geek3D){Geek3D.stop();panelOwner=false;}d.remove();}
 
 /* ---------- Klang ---------- */
-function snd(k){try{if(!SND.ok())return;SND.out=null;const t=SND.ctx.currentTime+(k==="sieg"?.85:.9),n=x=>440*Math.pow(2,(x-69)/12);
-  if(k==="sieg"){[[60,0],[64,.12],[67,.24]].forEach(([m,o])=>SND.tone(n(m),t+o,.16,{vol:.14,cut:2600}));[60,64,67,72].forEach(m=>SND.tone(n(m),t+.38,1.3,{vol:.11,cut:3000,att:.02}));[84,88,91].forEach((m,i)=>SND.tone(n(m),t+.4+i*.07,.35,{type:"square",vol:.05,cut:6000}));SND.hit(t+.38,1.1,{vol:.2,hp:5000});}
-  else[[76,0],[72,.28],[76,.75],[72,1.03]].forEach(([m,o])=>SND.tone(n(m),t+o,.5,{type:"triangle",vol:.3,cut:3500}));}catch(e){}}
+let ton=null;
+function snd(k){try{ton=SND.play({sieg:"sieg",ruf:"aufruf",finale:"finale",peek:"reinschauen"}[k],{sieg:.9,ruf:.8,finale:.95,peek:.4}[k]);}catch(e){}}
 
 /* ---------- Ablauf ---------- */
 function onState(){
@@ -251,12 +255,13 @@ function tick(){
 function abort(){close(true);stopPeek();}
 document.addEventListener("keydown",e=>{if(!C||e.ctrlKey||e.metaKey||e.altKey)return;try{
   if(e.key==="Escape")close();
-  if(e.key==="1"){const D=C.plays.filter(p=>p.done&&p.players.length>1),G=S.games[2]||S.games[0];sieg(D.length?D[Math.random()*D.length|0]:{id:"x",game:G.name,s:0,e:0,players:[S.host||"Tim",...S.bookings.filter(b=>b.key===G.name).map(b=>b.name)].map((n,i)=>({name:n,place:i+1}))});}
-  if(e.key==="2"){const G=S.games.filter(g=>S.bookings.some(b=>b.key===g.name)),g=(C.next||[])[0]||G[Math.random()*G.length|0];ruf({...g,s:BSM.toMin(g.start)});}
-  if(e.key==="3"){const p=document.querySelector(".panel.on");if(p){p.innerHTML=emptyPanel();onPanel(p);}}
-  if(e.key==="4"&&!finale())demoFinale();
+  if(e.key==="1"){const D=C.plays.filter(p=>p.done&&p.players.length>1).sort((a,b)=>b.e-a.e);if(D[0])sieg(D[0]);
+    else if(probe()){const g=S.games[2]||S.games[0];sieg({id:"x",game:g.name,s:0,e:0,players:[S.host||"Tim",...S.bookings.filter(b=>b.key===g.name).map(b=>b.name)].map((n,i)=>({name:n,place:i+1}))});alsBeispiel();}}
+  if(e.key==="2"){const g=(C.next||[])[0];if(g)ruf({...g,s:BSM.toMin(g.start)});}
+  if(e.key==="3"){const p=document.querySelector(".panel.on");if(p&&!C.running.length){p.innerHTML=emptyPanel();onPanel(p);}}
+  if(e.key==="4"){if(over())finale();else if(probe())demoFinale();}
   if(e.key==="5"){const i=panels.findIndex(f=>/medalPanel/.test(String(f)));if(i>=0){peekAt=clk();idx=i;show();const p=document.querySelector(".panel:not(.gone)");peek(p);}}
 }catch(x){}});
-function demoFinale(){const o=C.byPoints,pl=C.plays;const nm=[...new Set(S.bookings.map(b=>b.name))].slice(0,2);C.byPoints=[S.host||"Tim",...nm].map((n,i)=>({name:n,points:21-i*5,wins:4-i}));finale();C.byPoints=o;}
+function demoFinale(){const o=C.byPoints,pl=C.plays;const nm=[...new Set(S.bookings.map(b=>b.name))].slice(0,2);C.byPoints=[S.host||"Tim",...nm].map((n,i)=>({name:n,points:21-i*5,wins:4-i}));finale();C.byPoints=o;alsBeispiel();}
 return{tick,onState,onPanel,emptyPanel,abort,busy,remount};
 })();

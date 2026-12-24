@@ -491,6 +491,7 @@ tr.first td{background:#fff3bf}
 .nb::before{content:"";position:absolute;left:calc(-2.2*var(--u));top:50%;width:calc(2.4*var(--u));height:calc(2*var(--u));margin-top:calc(-1*var(--u));background:#16324f;clip-path:polygon(100% 0,0 60%,100% 100%)}
 .nb::after{content:"";position:absolute;left:calc(-1.3*var(--u));top:50%;width:calc(1.6*var(--u));height:calc(1.2*var(--u));margin-top:calc(-.6*var(--u));background:#fff;clip-path:polygon(100% 0,0 60%,100% 100%)}
 .nb b{display:inline-block;background:#ff5a5a;color:#fff;font:400 calc(1.4*var(--u))/1 var(--fd);letter-spacing:.08em;padding:calc(.3*var(--u)) calc(.7*var(--u));margin-right:calc(.8*var(--u));vertical-align:calc(.2*var(--u));border:calc(.2*var(--u)) solid #16324f}
+.nb{text-wrap:pretty}.nb.bye{text-wrap:balance}
 @keyframes pop{to{opacity:1;transform:none}}
 @keyframes pop2{to{opacity:1;transform:rotate(.6deg)}}
 @media (prefers-reduced-motion:reduce){.nrays,.nburst,.anchor{animation:none}.nb{animation:none;opacity:1;transform:none}.news{transition:none}}
@@ -589,9 +590,11 @@ tr.first td{background:#fff3bf}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <!-- tv.html?geek=alt zeigt die gesicherte alte Figur -->
-<script>document.write('<script src="'+(/[?&]geek=alt/.test(location.search)?"sicherung/geek3d-v13.js":"geek3d.js?v=15")+'"><\/script>');</script>
+<script>document.write('<script src="'+(/[?&]geek=alt/.test(location.search)?"sicherung/geek3d-v13.js":"geek3d.js?v=16")+'"><\/script>');</script>
 <script src="stats.js?v=20261223"></script>
-<script src="tv-shows.js?v=1"></script>
+<script src="tv-shows.js?v=2"></script>
+<script src="tv-texte.js?v=1"></script>
+<script>/* Figur macht leise Geraeusche, nur waehrend der News */window.GeekFx=n=>{const e=document.getElementById("news");if(e&&!e.hidden)SND.play("g_"+n,{landen:.55,sprung:.3,wuerfel:.4,wusch:.3,konfetti:.35,glanz:.3}[n]||.3);};</script>
 <script>
 const {esc,fmtClock,fmtDur,fmtDurShort,norm}=BSM;
 const COLS=["#ffd9d9","#fff3bf","#cdeeff","#e5f6c8","#ffe2c7","#f6d8ff"];
@@ -736,11 +739,16 @@ function spotPanel(){
 const SND={ctx:null,master:null,noise:null,bed:null,muted:false,
   unlock(){
     const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
-    if(!this.ctx){this.ctx=new A();this.master=this.ctx.createGain();this.master.gain.value=.6;
+    if(!this.ctx){this.ctx=new A();this.master=this.ctx.createGain();this.master.gain.value=.8;
       const comp=this.ctx.createDynamicsCompressor();this.master.connect(comp);comp.connect(this.ctx.destination);
       const b=this.ctx.createBuffer(1,this.ctx.sampleRate,this.ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.noise=b;}
-    this.ctx.resume().then(updateSoundBtn);
+    this.ctx.resume().then(updateSoundBtn);this.laden();
   },
+  // Aufgenommene Klaenge (Ordner klang/); die alten Synthesizer-Toene bleiben nur als Reserve
+  buf:{},NAMEN:["news_auftakt","news_ende","news_bett_tag","news_bett_nacht","meldung1","meldung2","meldung3","sieg","aufruf","finale","foto","reinschauen","werbung","g_landen","g_sprung","g_wuerfel","g_wusch","g_konfetti","g_glanz"],
+  laden(){if(this.lad)return;this.lad=true;const c=this.ctx;this.NAMEN.reduce((p,n)=>p.then(()=>fetch("klang/"+n+".mp3?v=1").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(a=>new Promise((g,b)=>c.decodeAudioData(a,g,b))).then(b=>{this.buf[n]=b;}).catch(()=>{})),Promise.resolve());},
+  play(n,vol=1,when=0){if(!this.ok()||!this.buf[n])return null;const c=this.ctx,s=c.createBufferSource(),g=c.createGain();s.buffer=this.buf[n];g.gain.value=vol;s.connect(g);g.connect(this.master);s.start(c.currentTime+when);return{s,g};},
+  stop(x,d=.4){if(!x||!this.ctx)return;const t=this.ctx.currentTime;try{x.g.gain.cancelScheduledValues(t);x.g.gain.setValueAtTime(x.g.gain.value,t);x.g.gain.linearRampToValueAtTime(0,t+d);x.s.stop(t+d+.05);}catch(e){}},
   ok(){return !!this.ctx&&this.ctx.state==="running"&&!this.muted;},
   tone(f,t,d,{type="sawtooth",vol=.2,cut=2400,to=null,att=.01}={}){
     const c=this.ctx,o=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter();
@@ -769,6 +777,7 @@ const SND={ctx:null,master:null,noise:null,bed:null,muted:false,
   },
   startBed(){
     if(!this.ok()||this.bed)return;
+    {const h=new Date().getHours(),b=this.play(h>=21||h<6?"news_bett_nacht":"news_bett_tag",.75);if(b){this.bed={rec:b};return;}}
     const c=this.ctx,out=c.createGain();out.gain.value=0;out.gain.linearRampToValueAtTime(.55,c.currentTime+1.5);out.connect(this.master);
     const n=x=>440*Math.pow(2,(x-69)/12),bpm=112,step=60/bpm/4;
     const chords=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],bass=[45,41,36,43];
@@ -782,7 +791,7 @@ const SND={ctx:null,master:null,noise:null,bed:null,muted:false,
         this.out=null;next+=step;i++;}};
     sched();this.bed={out,timer:setInterval(sched,60)};
   },
-  stopBed(){if(!this.bed)return;const b=this.bed;this.bed=null;const c=this.ctx;
+  stopBed(){if(!this.bed)return;const b=this.bed;this.bed=null;if(b.rec){this.stop(b.rec,1.2);return;}const c=this.ctx;
     b.out.gain.cancelScheduledValues(c.currentTime);b.out.gain.setValueAtTime(b.out.gain.value,c.currentTime);b.out.gain.linearRampToValueAtTime(0,c.currentTime+1.5);
     setTimeout(()=>{clearInterval(b.timer);b.out.disconnect();},1700);}
 };
@@ -806,12 +815,12 @@ const ANCHOR=`<svg class="anchor" viewBox="0 0 200 240" aria-hidden="true">
   <path d="M92 80l8 8 8-8-4 46h-8z" fill="#ff3d3d" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
   <g class="mic"><rect x="150" y="100" width="12" height="44" rx="4" fill="#555" stroke="#111" stroke-width="3.5"/><circle cx="156" cy="94" r="13" fill="#333" stroke="#111" stroke-width="3.5"/><path d="M147 90h18M146 97h20" stroke="#777" stroke-width="2"/></g>
 </svg>`;
-let newsHour=-1,newsTimer=null,talkT=[];
+let newsHour=-1,newsTimer=null,talkT=[],newsKlang=null;
 function showNews(force){
   if(!C||!C.news)return;
   sh(()=>Shows.abort());
   const d=new Date(),el=document.getElementById("news"),use3d=window.Geek3D&&Geek3D.ok();
-  const items=C.news.slice(0,5),dur=force?35000:60000,lastAt=(dur-7000)/1000-12,step=items.length>1?(lastAt-2.8)/(items.length-1):0,at=i=>2.8+i*step;
+  const items=(sh(()=>Texte.news(C,S))||C.news).slice(0,5),dur=force?35000:60000,lastAt=(dur-7000)/1000-12,step=items.length>1?(lastAt-2.8)/(items.length-1):0,at=i=>2.8+i*step;
   el.innerHTML=`<div class="nrays"></div><div class="nfloor"></div>
     <div class="nhead">${use3d?'<div class="ncube" id="ncube"></div>':'<span class="nburst">NEWS!</span>'}<span class="ntitle">Die Stunden-News<small>${String(d.getHours()).padStart(2,"0")}:00 Uhr</small></span><span class="nticker"><i></i>LIVE</span></div>
     <div class="nbody"><div class="nanchor">${use3d?'<div class="anchor3d" id="a3d"></div>':ANCHOR}<div class="nname">Boardgamegeek<small>Ihr Reporter vor Ort</small></div></div>
@@ -820,15 +829,17 @@ function showNews(force){
   talkT.forEach(clearTimeout);talkT=[];
   if(use3d){Geek3D.mount(document.getElementById("a3d"));window.Cube3D&&Cube3D.mount(document.getElementById("ncube"));
     talkT=items.map((n,i)=>setTimeout(()=>Geek3D.say(2200,n),at(i)*1000));}
-  SND.jingle();setTimeout(()=>{if(!el.hidden)SND.startBed();},2600);
+  if(!(newsKlang=SND.play("news_auftakt",.9)))SND.jingle();setTimeout(()=>{if(!el.hidden)SND.startBed();},3600);
+  items.forEach((n,i)=>talkT.push(setTimeout(()=>SND.play("meldung"+(i%3+1),.5),at(i)*1000)));
   clearTimeout(newsTimer);
-  talkT.push(setTimeout(()=>{const nb=el.querySelector(".nbubbles");if(!nb||el.hidden)return;nb.classList.add("out");
-    setTimeout(()=>{nb.querySelectorAll(".nb").forEach(x=>x.remove());nb.insertAdjacentHTML("beforeend",`<div class="nb bye">Das war’s! Zurück an die Tische!<small>Wir hören uns in einer Stunde wieder.</small></div>`);window.Geek3D&&Geek3D.say(2200,{k:'BYE'});},350);},dur-7000));
+  talkT.push(setTimeout(()=>{const nb=el.querySelector(".nbubbles");if(!nb||el.hidden)return;const ende=sh(()=>Texte.bye())||["Das war's! Zurück an die Tische!","Wir hören uns in einer Stunde wieder."];SND.play("meldung1",.45,.35);nb.classList.add("out");
+    setTimeout(()=>{nb.querySelectorAll(".nb").forEach(x=>x.remove());nb.insertAdjacentHTML("beforeend",`<div class="nb bye">${esc(ende[0])}<small>${esc(ende[1])}</small></div>`);window.Geek3D&&Geek3D.say(2200,{k:'BYE'});},350);},dur-7000));
+  talkT.push(setTimeout(()=>{SND.stopBed();SND.play("news_ende",.8);},dur-3300));
   if(use3d)talkT.push(setTimeout(()=>Geek3D.leave(),dur-1700));
   newsTimer=setTimeout(hideNews,dur);newsEnd=Date.now()+dur;
 }
 let newsEnd=0,adsEnd=0;
-function hideNews(){newsEnd=0;SND.stopBed();talkT.forEach(clearTimeout);setTimeout(()=>{window.Geek3D&&Geek3D.stop();window.Cube3D&&Cube3D.stop();sh(()=>Shows.remount());},650);const el=document.getElementById("news");el.classList.remove("on");setTimeout(()=>{el.hidden=true;},600);}
+function hideNews(){newsEnd=0;SND.stopBed();SND.stop(newsKlang,.3);newsKlang=null;talkT.forEach(clearTimeout);setTimeout(()=>{window.Geek3D&&Geek3D.stop();window.Cube3D&&Cube3D.stop();sh(()=>Shows.remount());},650);const el=document.getElementById("news");el.classList.remove("on");setTimeout(()=>{el.hidden=true;},600);}
 function medalPanel(){
   const m=C.medals,top=m.slice(0,3),rest=m.slice(0,10);
   const cnt=x=>`<div class="cnt"><span><i class="md"></i>${x.gold}</span><span><i class="md s"></i>${x.silver}</span><span><i class="md b"></i>${x.bronze}</span></div>`;
@@ -871,7 +882,7 @@ function photoNext(){
   const p=phQueue.shift(),el=document.getElementById("newph"),im=new Image();phBusy=true;
   const done=()=>{phBusy=false;setTimeout(photoNext,800);};
   im.onload=()=>{el.innerHTML=`<div class="nb2" style="--burst:${BURST}"><i></i><em></em><span>NEUES<br>FOTO!</span></div>`+polHtml(p,1600);
-    requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("on")));SND.jingle&&SND.jingle();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("on")));SND.play("foto",.75);
     setTimeout(()=>{el.classList.remove("on");setTimeout(done,700);},7000);};
   im.onerror=done;im.referrerPolicy="no-referrer";im.src=BSM.photoUrl(p.id,1600);
 }
@@ -889,7 +900,7 @@ function nextPanel(){return `<h2>Gleich geht's los</h2>`+nowGrid(C.next.map((g,i
   return nowCard(g.name,COLS[(i+2)%6],`<div class="nrow"><div class="timer">${esc(g.start)}</div><div class="nmeta">${d>0?`in ${fmtDur(d)}`:"jetzt!"}<br>Dauer ${fmtDurShort(g.duration)} h</div></div>`,chipL(pl)+(free?`<span class="chip fr">${free===1?"1 Platz":free+" Plätze"} frei</span>`:""));}));}
 
 // Auftritte des Geek (tv-shows.js); Fehler dort duerfen den Fernseher nie anhalten
-function sh(f){try{return window.Shows?f():null;}catch(e){console.warn("Auftritt:",e);return null;}}
+function sh(f){try{return f();}catch(e){console.warn("Auftritt:",e);return null;}}
 function build(){
   const out=[];
   out.push(()=>!C.running.length?(sh(()=>Shows.emptyPanel())||`<h2>Läuft gerade</h2>${emptyP("Gerade läuft keine Partie")}`):runPanel());
@@ -935,8 +946,8 @@ function show(){
   document.getElementById("dots").innerHTML=panels.map((_,i)=>`<i class="${i===idx?"on":""}"></i>`).join("");
 }
 let lastTicker="";
-function renderTicker(){if(!C.ticker)return;const t=C.ticker.join("|");if(t===lastTicker)return;lastTicker=t;
-  const el=document.getElementById("ticker");el.innerHTML=C.ticker.map(x=>esc(x).replace(/^(\S+(?: &amp; \S+)?)/,"<em>$1</em>")).join('<i class="tsep"></i>')+'<i class="tsep"></i>';el.style.setProperty("--dur",Math.max(20,Math.round(t.length/7))+"s");}
+function renderTicker(){const T=sh(()=>Texte.ticker(C,S))||C.ticker;if(!T)return;const t=T.join("|");if(t===lastTicker)return;lastTicker=t;
+  const el=document.getElementById("ticker");el.innerHTML=T.map(x=>esc(x).replace(/^(\S+(?: &amp; \S+)?)/,"<em>$1</em>")).join('<i class="tsep"></i>')+'<i class="tsep"></i>';el.style.setProperty("--dur",Math.max(20,Math.round(t.length/7))+"s");}
 // Werbepause: jede Stunde zur halben Stunde, mit W von Hand
 let adHour=-1,adT=[];
 function showAds(){
@@ -948,7 +959,7 @@ function showAds(){
   adT.forEach(clearTimeout);adT=[];
   el.hidden=false;el.classList.remove("run");bar.style.transitionDuration="0s";
   requestAnimationFrame(()=>{el.classList.add("on");requestAnimationFrame(()=>{bar.style.transitionDuration=total+"ms";el.classList.add("run");});});
-  SND.jingle&&SND.jingle();
+  if(!SND.play("werbung",.8))SND.jingle();
   let t=0;sc.forEach((x,i)=>{adT.push(setTimeout(()=>{sc.forEach(y=>y.classList.remove("on"));x.classList.add("on");},t));t+=Number(x.dataset.t);});
   adT.push(setTimeout(hideAds,total));adsEnd=Date.now()+total;
 }
