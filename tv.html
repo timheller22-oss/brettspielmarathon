@@ -589,8 +589,9 @@ tr.first td{background:#fff3bf}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <!-- tv.html?geek=alt zeigt die gesicherte alte Figur -->
-<script>document.write('<script src="'+(/[?&]geek=alt/.test(location.search)?"sicherung/geek3d-v13.js":"geek3d.js?v=14")+'"><\/script>');</script>
+<script>document.write('<script src="'+(/[?&]geek=alt/.test(location.search)?"sicherung/geek3d-v13.js":"geek3d.js?v=15")+'"><\/script>');</script>
 <script src="stats.js?v=20261223"></script>
+<script src="tv-shows.js?v=1"></script>
 <script>
 const {esc,fmtClock,fmtDur,fmtDurShort,norm}=BSM;
 const COLS=["#ffd9d9","#fff3bf","#cdeeff","#e5f6c8","#ffe2c7","#f6d8ff"];
@@ -808,6 +809,7 @@ const ANCHOR=`<svg class="anchor" viewBox="0 0 200 240" aria-hidden="true">
 let newsHour=-1,newsTimer=null,talkT=[];
 function showNews(force){
   if(!C||!C.news)return;
+  sh(()=>Shows.abort());
   const d=new Date(),el=document.getElementById("news"),use3d=window.Geek3D&&Geek3D.ok();
   const items=C.news.slice(0,5),dur=force?35000:60000,lastAt=(dur-7000)/1000-12,step=items.length>1?(lastAt-2.8)/(items.length-1):0,at=i=>2.8+i*step;
   el.innerHTML=`<div class="nrays"></div><div class="nfloor"></div>
@@ -826,7 +828,7 @@ function showNews(force){
   newsTimer=setTimeout(hideNews,dur);newsEnd=Date.now()+dur;
 }
 let newsEnd=0,adsEnd=0;
-function hideNews(){newsEnd=0;SND.stopBed();talkT.forEach(clearTimeout);setTimeout(()=>{window.Geek3D&&Geek3D.stop();window.Cube3D&&Cube3D.stop();},650);const el=document.getElementById("news");el.classList.remove("on");setTimeout(()=>{el.hidden=true;},600);}
+function hideNews(){newsEnd=0;SND.stopBed();talkT.forEach(clearTimeout);setTimeout(()=>{window.Geek3D&&Geek3D.stop();window.Cube3D&&Cube3D.stop();sh(()=>Shows.remount());},650);const el=document.getElementById("news");el.classList.remove("on");setTimeout(()=>{el.hidden=true;},600);}
 function medalPanel(){
   const m=C.medals,top=m.slice(0,3),rest=m.slice(0,10);
   const cnt=x=>`<div class="cnt"><span><i class="md"></i>${x.gold}</span><span><i class="md s"></i>${x.silver}</span><span><i class="md b"></i>${x.bronze}</span></div>`;
@@ -865,7 +867,7 @@ function photoCheck(){
 }
 function photoNext(){
   if(phBusy||!phQueue.length)return;
-  if(!document.getElementById("news").hidden||!document.getElementById("ads").hidden){setTimeout(photoNext,5000);return;}
+  if(!document.getElementById("news").hidden||!document.getElementById("ads").hidden||sh(()=>Shows.busy())){setTimeout(photoNext,5000);return;}
   const p=phQueue.shift(),el=document.getElementById("newph"),im=new Image();phBusy=true;
   const done=()=>{phBusy=false;setTimeout(photoNext,800);};
   im.onload=()=>{el.innerHTML=`<div class="nb2" style="--burst:${BURST}"><i></i><em></em><span>NEUES<br>FOTO!</span></div>`+polHtml(p,1600);
@@ -886,10 +888,12 @@ function runPanel(){return `<h2>Läuft gerade</h2>`+nowGrid(C.running.map((p,i)=
 function nextPanel(){return `<h2>Gleich geht's los</h2>`+nowGrid(C.next.map((g,i)=>{const pl=[...(g.host!==false?[S.host]:[]),...S.bookings.filter(b=>b.key===g.name).map(b=>b.name)],free=Math.max(0,g.seats-pl.length),d=Math.round(g.s-C.now);
   return nowCard(g.name,COLS[(i+2)%6],`<div class="nrow"><div class="timer">${esc(g.start)}</div><div class="nmeta">${d>0?`in ${fmtDur(d)}`:"jetzt!"}<br>Dauer ${fmtDurShort(g.duration)} h</div></div>`,chipL(pl)+(free?`<span class="chip fr">${free===1?"1 Platz":free+" Plätze"} frei</span>`:""));}));}
 
+// Auftritte des Geek (tv-shows.js); Fehler dort duerfen den Fernseher nie anhalten
+function sh(f){try{return window.Shows?f():null;}catch(e){console.warn("Auftritt:",e);return null;}}
 function build(){
   const out=[];
-  out.push(()=>!C.running.length?`<h2>Läuft gerade</h2>${emptyP("Gerade läuft keine Partie")}`:runPanel());
-  out.push(()=>!C.next.length?`<h2>Gleich geht's los</h2>${emptyP("Alle geplanten Spiele sind gestartet")}`:nextPanel());
+  out.push(()=>!C.running.length?(sh(()=>Shows.emptyPanel())||`<h2>Läuft gerade</h2>${emptyP("Gerade läuft keine Partie")}`):runPanel());
+  if(C.next.length)out.push(()=>nextPanel());
   out.push(()=>photoPanel());
   // Tafeln ohne Inhalt ueberspringen (vormittags gibt es noch keine Ergebnisse)
   if(C.medals.length)out.push(()=>medalPanel());
@@ -927,6 +931,7 @@ function show(){
   if(panels[idx].spot)spotI++;
   stage.appendChild(el);fitPanel(el);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("on")));
   olds.forEach(o=>{o.classList.remove("on");o.classList.add("gone");setTimeout(()=>o.remove(),700);});
+  sh(()=>Shows.onPanel(el));
   document.getElementById("dots").innerHTML=panels.map((_,i)=>`<i class="${i===idx?"on":""}"></i>`).join("");
 }
 let lastTicker="";
@@ -935,6 +940,7 @@ function renderTicker(){if(!C.ticker)return;const t=C.ticker.join("|");if(t===la
 // Werbepause: jede Stunde zur halben Stunde, mit W von Hand
 let adHour=-1,adT=[];
 function showAds(){
+  sh(()=>Shows.abort());
   const el=document.getElementById("ads");if(!el||!el.hidden)return;
   if(!document.getElementById("news").hidden)return;
   const sc=[...el.querySelectorAll(".adscene")],bar=document.getElementById("adbar");
@@ -962,8 +968,9 @@ function tick(){
   document.getElementById("clock").textContent=fmtClock(now);
   document.querySelectorAll(".panel.on .timer[data-start]").forEach(t=>{t.textContent=fmtDurShort(now-Number(t.dataset.start));});
   if(C){document.getElementById("progbar").style.width=C.tim.progress+"%";document.getElementById("progtxt").textContent="Marathon "+C.tim.progress+" %";}
+  sh(()=>Shows.tick());
 }
-function onState(st){S=st;C=BSM.compute(S);renderTicker();photoCheck();if(!started){started=true;show();}tick();}
+function onState(st){S=st;C=BSM.compute(S);renderTicker();photoCheck();sh(()=>Shows.onState());if(!started){started=true;show();}tick();}
 function load(){if(document.hidden)return;BSM.loadState("").then(onState).catch(()=>{});}
 {const c=BSM.cachedState("");if(c)onState(c);}
 load();setInterval(load,30000);setInterval(tick,1000);
