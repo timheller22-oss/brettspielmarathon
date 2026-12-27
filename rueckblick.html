@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Rückblick · Tims Brettspielmarathon</title>
+<meta name="theme-color" content="#00a6ed">
+<meta property="og:title" content="Der Rückblick auf Tims Brettspielmarathon">
+<meta property="og:description" content="13 Partien, 17 Leute, ein Tag. Mit deinem ganz persönlichen Teil und allen Fotos.">
+<meta property="og:image" content="https://timheller22-oss.github.io/brettspielmarathon/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#00a6ed;background-image:radial-gradient(rgba(255,255,255,.28) 2px,transparent 2.5px);background-size:14px 14px;font:700 16px/1.45 'Comic Neue',system-ui,sans-serif;color:#111;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #111;outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 16px 60px;display:flex;flex-direction:column;gap:38px}
+.bang,h1,h2,h3{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.03em;line-height:1.02;margin:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top b,.top button{font:400 20px Bangers,Impact,sans-serif;letter-spacing:.03em;color:#ffcc00;-webkit-text-stroke:1.2px #111;paint-order:stroke fill;background:none;border:0;padding:6px 0}
+h2{font-size:clamp(34px,6vw,50px);color:#ffcc00;-webkit-text-stroke:1.8px #111;paint-order:stroke fill;padding-right:6px}
+.sec{display:flex;flex-direction:column;gap:14px}
+.sub{margin:-6px 0 2px;max-width:62ch;background:#fff;border:2.5px solid #111;padding:8px 12px;align-self:flex-start;font-size:15px}
+.box{position:relative;background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111;padding:16px}
+.tag{position:absolute;left:-3px;top:-3px;background:#fff3b0;border:3px solid #111;font-size:13px;font-style:italic;padding:3px 10px;line-height:1.3}
+svg.ic,.ic svg{display:block;width:100%;height:100%}
+.ic{flex:none;width:64px;height:64px;display:block}
+/* Start */
+.hero{position:relative;border:3px solid #111;box-shadow:7px 7px 0 #111;background:#ffcc00;background-image:repeating-conic-gradient(from 0deg at 50% 120%,rgba(255,255,255,.38) 0 5deg,transparent 5deg 10deg);padding:44px 20px 24px;display:grid;gap:18px;overflow:hidden}
+h1{font-size:clamp(50px,11vw,104px);color:#ff3d3d;-webkit-text-stroke:2.4px #111;paint-order:stroke fill;transform:rotate(-1.5deg);padding-right:8px;line-height:.94}
+.hero p{margin:0;max-width:54ch;font-size:17px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.num{background:#fff;border:3px solid #111;padding:10px 12px;box-shadow:4px 4px 0 #111}
+.num b{display:block;font:400 clamp(34px,6.4vw,54px)/1 Bangers,Impact,sans-serif;color:#ff3d3d;-webkit-text-stroke:1.4px #111;paint-order:stroke fill;letter-spacing:.02em}
+.num span{font-size:14px;line-height:1.25;display:block;margin-top:4px}
+@media(min-width:760px){.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Namen */
+.names{display:flex;flex-wrap:wrap;gap:9px}
+.nm{background:#fff;border:3px solid #111;box-shadow:3px 3px 0 #111;padding:7px 13px;font:400 21px/1.1 Bangers,Impact,sans-serif;letter-spacing:.03em;min-height:44px}
+.nm:hover{background:#fff3b0}.nm:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}.nm.on{background:#ffcc00}
+.pick{background:#ff3d3d;background-image:radial-gradient(rgba(255,255,255,.22) 2px,transparent 2.5px);background-size:12px 12px}
+.pick h2{color:#fff}
+/* Karten */
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.card{background:var(--c,#fff);border:3px solid #111;box-shadow:5px 5px 0 #111;padding:14px;display:flex;gap:13px;align-items:flex-start}
+.card>div{min-width:0}
+.card h3{font-size:18px;background:#111;color:#ffcc00;display:inline-block;padding:4px 9px 3px;line-height:1.05}
+.card b{display:block;font:400 28px/1.05 Bangers,Impact,sans-serif;letter-spacing:.02em;margin:7px 0 3px;overflow-wrap:anywhere}
+.card p{margin:0;font-size:15px;line-height:1.35}
+/* Treppchen */
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;max-width:640px;width:100%;margin:0 auto}
+.pod button{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;min-width:0}
+.pod .cup{width:min(100%,var(--w));aspect-ratio:100/112}
+.pod .cup svg{display:block;width:100%;height:100%}
+.pod .n{font:400 clamp(24px,6vw,38px)/1 Bangers,Impact,sans-serif;background:#fff;border:3px solid #111;padding:5px 10px 3px;margin-top:-2px;z-index:1}
+.pod .st{width:100%;border:3px solid #111;background:var(--c);height:var(--h);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:1.25;margin-top:-3px;padding:4px}
+.pod .st b{font:400 34px/1 Bangers,Impact,sans-serif}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{font-size:13px;text-align:right;padding:4px 6px;border-bottom:3px solid #111;line-height:1.15;vertical-align:bottom}
+.tbl td{padding:6px;border-bottom:2px solid #ddd;text-align:right;font-variant-numeric:tabular-nums}
+.tbl th:nth-child(2),.tbl td:nth-child(2){text-align:left}
+.tbl tr[data-go]{cursor:pointer}.tbl tr[data-go]:hover td{background:#fff3b0}
+.tbl .nmx{font:400 20px/1 Bangers,Impact,sans-serif;letter-spacing:.03em;background:none;border:0;padding:0;text-align:left}
+@media(max-width:560px){.hid{display:none}.tbl td,.tbl th{padding:6px 4px}}
+/* Diagramme */
+.chart{width:100%;height:auto;display:block;font-family:'Comic Neue',sans-serif;font-weight:700}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hint{font-size:14px;margin:0;line-height:1.35}
+.leg{display:flex;flex-wrap:wrap;gap:6px}
+.leg button{border:2.5px solid #111;background:#fff;padding:3px 10px;font-size:15px;min-height:36px;display:flex;align-items:center;gap:6px}
+.leg i{width:13px;height:13px;border:2px solid #111;border-radius:50%;background:var(--c)}
+.leg button:not(.on){background:#e9eef2;color:#555}.leg button:not(.on) i{background:#fff}
+.read{background:#fff3b0;border:2.5px solid #111;padding:9px 12px;font-size:15px;min-height:42px;line-height:1.35}
+.mx{border-collapse:separate;border-spacing:3px;font-size:14px;margin:0 auto}
+.mx th{font-weight:700;padding:0 4px;text-align:right;white-space:nowrap;position:sticky;left:0;background:#fff;z-index:1}
+.mx thead th{position:static;height:76px;vertical-align:bottom;padding:0;text-align:left}
+.mx thead span{display:block;width:30px;transform-origin:left bottom;transform:translateX(18px) rotate(-55deg)}
+.mx td{padding:0}
+.mx td button,.mx td span{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;font-size:15px;padding:0;background:#eef2f5}
+.mx td button{border:2px solid #111}.mx td button.on{outline:3px solid #111;outline-offset:1px}
+/* Chronik */
+.chron{display:flex;flex-direction:column;gap:26px;position:relative;padding-left:30px}
+.chron:before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:8px;background:#fff;border:3px solid #111}
+.ev{position:relative;display:grid;gap:14px}
+.ev:before{content:"";position:absolute;left:-29px;top:14px;width:22px;height:22px;border-radius:50%;background:#ffcc00;border:3px solid #111}
+.evh{display:flex;gap:13px;align-items:flex-start}
+.cov{flex:none;width:84px;height:84px;border:3px solid #111;background:#fff;object-fit:contain;display:block}
+.covx{display:flex;align-items:center;justify-content:center;text-align:center;background:#7b5cd6;color:#fff;font:400 14px/1.05 Bangers,Impact,sans-serif;padding:2px}
+.evh h3{font-size:clamp(25px,4.6vw,34px)}
+.when{display:inline-block;background:#111;color:#ffcc00;font:400 18px/1 Bangers,Impact,sans-serif;letter-spacing:.04em;padding:5px 9px 3px;margin-bottom:7px}
+.ev p{margin:10px 0 0;max-width:66ch}
+.res{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding:0;list-style:none}
+.res li{border:2.5px solid #111;background:#fff;padding:2px 9px;font-size:15px}
+.res .p1{background:#ffcc00}.res .p2{background:#dfe5ec}.res .p3{background:#f0b987}.res .me{box-shadow:3px 3px 0 #111}
+.evl{display:grid;gap:14px;align-content:start}
+@media(min-width:820px){.ev.f{grid-template-columns:1fr 1fr;gap:24px}.ev.f .pols{align-content:start}}
+/* Fotos */
+.pols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:18px 16px}
+.pol{background:#fff;border:3px solid #111;box-shadow:4px 4px 0 #111;padding:7px 7px 9px;display:flex;flex-direction:column;gap:6px;text-align:left;min-width:0;max-width:340px;width:100%}
+.pol:nth-child(odd){transform:rotate(-1.4deg)}.pol:nth-child(even){transform:rotate(1.2deg)}
+.pol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#d9e6ee}
+.pol span{font-size:14px;line-height:1.25}.pol small{font-size:13px;color:#444}
+.ev .pols{grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr))}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(6,20,34,.96);display:none;flex-direction:column;color:#fff}
+.lb.go{display:flex}
+.lb .im{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px;touch-action:pan-y}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border:4px solid #fff;background:#1c3346}
+.lb .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
+.lb .bar p{margin:0;flex:1;text-align:center;line-height:1.3;font-size:15px}
+.lb button,.lb a{flex:none;background:#ffcc00;color:#111;border:3px solid #111;min-width:46px;height:46px;font:400 24px/1 Bangers,Impact,sans-serif;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:0 10px}
+.lb .hd{display:flex;justify-content:space-between;padding:12px 14px 0}
+.lb .hd a{font-size:19px}
+/* Persoenlich */
+.phero{border:3px solid #111;box-shadow:7px 7px 0 #111;background:#fff;background-image:radial-gradient(#ffe88a 2px,transparent 2.6px);background-size:12px 12px;padding:22px 18px;display:grid;gap:16px}
+.pname{font-size:clamp(56px,14vw,120px);color:#ff3d3d;-webkit-text-stroke:2.4px #111;paint-order:stroke fill;line-height:.9;padding-right:8px;overflow-wrap:anywhere}
+.ptitle{display:flex;gap:16px;align-items:center;background:#ffcc00;border:3px solid #111;box-shadow:4px 4px 0 #111;padding:12px 14px}
+.ptitle .ic{width:86px;height:86px}
+.ptitle>div{min-width:0}
+@media(max-width:480px){.ptitle{gap:11px;padding:11px 10px}.ptitle .ic{width:62px;height:62px}}
+.ptitle h2{font-size:clamp(25px,6.6vw,46px);color:#111;-webkit-text-stroke:0}
+.ptitle p{margin:5px 0 0;line-height:1.35}
+.brief{background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111;padding:22px 20px;font-size:18px;line-height:1.55}
+.brief p{margin:0 0 14px;max-width:62ch}.brief p:last-child{margin:0}
+.brief .sig{font:400 28px/1 Bangers,Impact,sans-serif;letter-spacing:.03em}
+.two{display:grid;gap:20px}
+@media(min-width:820px){.two{grid-template-columns:1fr 1fr}}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chain b{border:3px solid #111;background:#ffcc00;padding:5px 11px 3px;font:400 23px/1.05 Bangers,Impact,sans-serif;letter-spacing:.03em}
+.chain span{font-size:14px}
+.duel{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:15px}
+.duel .bar2{display:flex;height:24px;border:2.5px solid #111;background:#fff}
+.duel .bar2 i{background:#2e9e5b}.duel .bar2 u{background:#ff8a7a}.duel .bar2 s{background:#dfe5ec}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:#ff3d3d;color:#fff;-webkit-text-stroke:1px #111;paint-order:stroke fill;border:3px solid #111;box-shadow:4px 4px 0 #111;padding:11px 18px 9px;font:400 25px/1.05 Bangers,Impact,sans-serif;letter-spacing:.04em;text-decoration:none}
+.btn.y{background:#ffcc00;color:#111;-webkit-text-stroke:0}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #111}
+.end{text-align:center;background:#fff;border:3px solid #111;box-shadow:7px 7px 0 #111;padding:26px 18px;display:grid;gap:14px;justify-items:center}
+.end h2{color:#ff3d3d}
+.end p{margin:0;max-width:56ch}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.lb,.top,.btns,.pick{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto"><div class="hd"><a id="lbdl" target="_blank" rel="noopener">Original</a><button id="lbx" aria-label="Schließen">×</button></div><div class="im" id="lbim"><img id="lbi" alt=""></div><div class="bar"><button id="lbp" aria-label="Voriges Foto">‹</button><p id="lbt"></p><button id="lbn" aria-label="Nächstes Foto">›</button></div></div>
+<script src="stats.js?v=20261223"></script>
+<script>
+(()=>{
+// Eingefrorener Endstand vom 27.12.2026 (aus dem Google Sheet, ohne persoenliche Codes)
+const R=(id,game,start,end,team,spontan,res)=>({id,game,start,end,team:!!team,spontan:!!spontan,players:res.split(",").map(x=>{const[n,p]=x.split(":");return{name:n,place:+p,win:+p===1};})});
+const D={plays:[
+R("abcb5167","Dune Imperium","08:09","09:40",0,0,"Tim:1,Marlene:2,Ruben:3"),
+R("0c7b9a64","Unmatched Legends Volume 2","10:50","12:03",1,0,"Marc:1,Robin:1,Fabi:2,Tim:2"),
+R("309a3214","Ganz schön clever","11:09","11:46",0,1,"Marlene:1,Ruben:2"),
+R("710778b1","Terraforming Mars","12:25","16:34",0,0,"Tim:1,Sven:2,Marc:3,Ruben:4"),
+R("53f0c106","Arche Nova","12:26","15:42",0,0,"Lena:1,Maik:2,Tim:3,Alisa:4"),
+R("13945385","Fantastische Reiche","16:08","16:29",0,0,"Lena:1,Marlene:2,Marius:3,Jana:4"),
+R("0db688ab","Captain Sonar","16:56","17:14",1,0,"Maik:1,Ruben:1,Sven:1,Tim:1,Marc:2,Marie:2,Marius:2"),
+R("283eb1bc","Azul","17:09","17:46",0,0,"Lena:1,Alisa:2,Marlene:3,Jana:4"),
+R("2cf943c3","Captain Sonar","17:21","17:53",1,0,"Maik:1,Ruben:1,Sven:1,Tim:1,Marc:2,Marie:2,Marius:2,Max:2"),
+R("f7da313f","Mischwald","18:18","19:59",0,0,"Maik:1,Marius:2,Alisa:3,Ruben:4,Jana:5"),
+R("54d3e5a9","Mischwald Dartmoor","18:18","19:14",0,0,"Tim:1,Lena:2,Lukas:3,Christian:4,Sara:5"),
+R("3e5c64ac","Mischwald Dartmoor","19:15","20:10",0,0,"Christian:1,Sara:2"),
+R("13677b86","Great Western Trail","20:34","23:45",0,0,"Tim:1,Christian:2,Marlene:3,Sven:4")]};
+// Titel, Begruendung und persoenlicher Brief. Alles aus den Daten des Tages belegt.
+const T={
+Tim:{title:"Marathon-Champion",icon:"aw:Marathon-Champion",why:"20 Punkte und 6 Siege aus 8 Partien. Niemand war näher am Sieg, und niemand war öfter dran.",
+ brief:["Happy Birthday, Tim! Um 8:09 Uhr hast du mit Dune eröffnet und gewonnen. Um 23:45 Uhr hast du mit Great Western Trail aufgehört und gewonnen. Am Ende waren es fünf Siege in Folge.",
+ "Dein verrücktester Moment: Von 12:26 bis 15:42 Uhr hast du Terraforming Mars und Arche Nova gleichzeitig gespielt. Den Mars hast du dabei gewonnen, im Zoo bist du immerhin Dritter geworden.",
+ "Mit 15 von 16 Gästen hast du an einem Tisch gesessen. Nur mit Jana hat es nicht geklappt. Da ist also noch eine Partie offen."]},
+Lena:{title:"Spielkönigin",icon:"aw:Spielkönig",why:"94 % Leistungsquote: drei Siege, einmal Platz 2. Besser war im Schnitt niemand.",
+ brief:["Liebe Lena, vier Partien, drei Siege, ein zweiter Platz. Schlechter als Zweite warst du den ganzen Tag nicht. Das hat bei so vielen Partien sonst nur Maik geschafft, und gegen den hast du Arche Nova gewonnen.",
+ "Du hast den besten Zoo gebaut, das stärkste Fantasiereich gesammelt und die schönsten Fliesen gelegt, alles hintereinander. Erst im Dartmoor war Schluss, und da fehlte nur ein Platz.",
+ "Dazu kommen drei Fotos für die Fotowand. Danke, dass du so viel vom Tag mitgenommen und mitgegeben hast!"]},
+Maik:{title:"Hattrick-Held",icon:"aw:Seriensieger",why:"Drei Siege in Folge: zweimal Captain Sonar, dann Mischwald.",
+ brief:["Lieber Maik, du hast bei Arche Nova mit Platz 2 angefangen und danach einfach nicht mehr verloren. Zweimal hast du mit der Sonar-Crew das andere U-Boot versenkt, dann hast du dir noch den Mischwald geholt.",
+ "Mit 92 % Leistungsquote liegst du hauchdünn hinter Lena. Und du gehörst zu den vier Menschen, die an diesem Tag vor mir gelandet sind.",
+ "Im Gesamtstand hat dich nur der Gastgeber überholt. Der hatte allerdings doppelt so viele Partien. Danke für einen richtig starken Tag!"]},
+Sven:{title:"Langstreckenspieler",icon:"st:Längste Partie",why:"Im Schnitt 2 h 03 min pro Partie. So lange Spiele hatte sonst niemand.",
+ brief:["Lieber Sven, du hast dir die dicken Brocken ausgesucht: 4 h 09 min Terraforming Mars und 3 h 11 min Great Western Trail. Das waren zwei der drei längsten Partien des Tages.",
+ "Auf dem Mars bist du Zweiter geworden, und unter Wasser hast du mit deiner Crew beide Runden gewonnen. Außerdem warst du bis zum letzten Zug um 23:45 Uhr dabei.",
+ "Mit niemandem habe ich länger am Tisch gesessen als mit dir: 8 h 10 min. Danke für deine Ausdauer!"]},
+Ruben:{title:"Sitzfleisch",icon:"aw:Sitzfleisch",why:"8 h 48 min am Tisch und 6 Partien. Mehr hat kein anderer Gast geschafft.",
+ brief:["Lieber Ruben, deine Buchung vom 3. November um 23:41 Uhr ist die früheste im ganzen Plan. Und du warst dann auch wirklich um 8:09 Uhr bei der ersten Partie dabei.",
+ "Danach kamen noch fünf weitere. Zwischendurch hast du mit Marlene spontan Ganz schön clever ausgepackt, die einzige ungeplante Partie des Tages. Mit der Sonar-Crew hast du zweimal gewonnen.",
+ "Und dein Foto „Lasset die Spiele beginnen!“ hat die Fotowand eröffnet. Danke, dass du vom ersten Kaffee an dabei warst!"]},
+Marlene:{title:"Catering-Award",icon:"aw:Catering-Award",why:"Für die beste Verpflegung des Tages. Und nebenbei fünf Partien gespielt.",
+ brief:["Liebe Marlene, um 12:01 Uhr gehörten dir alle vier Awards auf dem Fernseher: Catering, Champion, Spielkönig und Sitzfleisch. Es gibt ein Beweisfoto.",
+ "Du warst bei der ersten und bei der letzten Partie dabei, hast fünf verschiedene Spiele gespielt und bei Ganz schön clever gewonnen. Dazwischen kam der „Nächste Gang“ mit dem großen Nudelsalat.",
+ "Ohne dich hätte dieser Tag weder funktioniert noch geschmeckt. Danke, danke, danke!"]},
+Christian:{title:"Comeback-Kid",icon:"st:Comeback-Kid",why:"Im ersten Dartmoor Platz 4, im zweiten direkt Platz 1.",
+ brief:["Lieber Christian, die erste Runde Mischwald Dartmoor lief mit Platz 4 noch nicht nach Plan. Also hast du eine Minute später die nächste gestartet und gewonnen.",
+ "Danach kam noch Great Western Trail: 3 h 11 min lang Rinder treiben, bis kurz vor Mitternacht. Am Ende warst du Zweiter von vier.",
+ "Vom vierten Platz zu Sieg und Silber, das ist die schönste Steigerung des Tages. Danke, dass du bis zum Schluss geblieben bist!"]},
+Alisa:{title:"Hoffotografin",icon:"hi:camera",why:"Drei Fotos für die Fotowand, darunter beide Bilder vom großen U-Boot-Duell.",
+ brief:["Liebe Alisa, dass es von Captain Sonar so tolle Bilder gibt, verdanken wir dir. Man sieht richtig, wie konzentriert an beiden Seiten der Sichtschirme gerätselt wurde.",
+ "Gespielt hast du auch reichlich: über drei Stunden Arche Nova, dann Azul mit Platz 2 und zum Abschluss Mischwald mit Platz 3.",
+ "Danke für deinen Blick für die schönen Momente!"]},
+Marius:{title:"Netzwerker",icon:"st:Unzertrennlich",why:"11 verschiedene Mitspieler in vier Partien. Mehr hatte kein anderer Gast.",
+ brief:["Lieber Marius, wenn du dich an einen Tisch gesetzt hast, saß dort fast immer jemand Neues. Elf verschiedene Leute hast du an diesem Tag gegen dich oder in deinem Team gehabt.",
+ "Bei Fantastische Reiche bist du Dritter geworden, im Mischwald Zweiter von fünf. Unter Wasser hast du zwei Runden lang tapfer durchgehalten, auch wenn das andere Boot besser gezielt hat.",
+ "Danke, dass du den halben Freundeskreis miteinander verbunden hast!"]},
+Marc:{title:"Tim-Bezwinger",icon:"aw:Tims Erzfeind",why:"Sieg bei Unmatched, und das gegen Tim. Das gelang nur vier Gästen.",
+ brief:["Lieber Marc, den wichtigsten Sieg hast du gleich am Anfang geholt: Bei Unmatched habt ihr, Robin und du, mich und Fabi geschlagen. Nur vier Gäste sind an diesem Tag vor mir gelandet, und du bist einer davon.",
+ "Danach hast du mir vier Stunden lang auf dem Mars Gesellschaft geleistet und bist zweimal mit abgetaucht. Insgesamt saßen wir viermal zusammen am Tisch.",
+ "Für Captain Sonar fordere ich dich gern zur Revanche heraus. Danke fürs Mitkämpfen!"]},
+Robin:{title:"Perfekte Bilanz",icon:"st:Allrounder",why:"Eine Partie, ein Sieg, 100 %.",
+ brief:["Hallo Robin, effizienter geht es nicht: hinsetzen, Unmatched gewinnen, fertig. 100 % Siegquote, und die konnte dir den ganzen Tag niemand mehr nehmen.",
+ "Um 12:08 Uhr stand dein Pokal auf dem Fernseher vor meinem. „Moment für die Geschichtsbücher“ hast du unter das Foto geschrieben. Hiermit ist er offiziell eingetragen.",
+ "Danke, dass du da warst. Beim nächsten Mal musst du deinen Titel verteidigen!"]},
+Lukas:{title:"Moorläufer",icon:"hi:medal",why:"Eine Partie, direkt aufs Treppchen: Platz 3 von 5 im Dartmoor.",
+ brief:["Lieber Lukas, eine Partie hat dir gereicht, um in die Medaillenwertung zu kommen. Im Dartmoor bist du Dritter von fünf geworden und hast dabei Christian und Sara hinter dir gelassen.",
+ "Christian hat danach die nächste Runde gewonnen. Rechnerisch hast du also den späteren Sieger geschlagen.",
+ "Danke, dass du mit uns durchs Moor gezogen bist!"]},
+Fabi:{title:"Tims Teampartner",icon:"hi:star",why:"Der erste Mensch des Tages, der mit Tim in einem Team gekämpft hat.",
+ brief:["Hallo Fabi, bei Unmatched haben wir Seite an Seite gekämpft. 73 Minuten lang haben wir alles gegeben, am Ende hatten Marc und Robin die Nase vorn.",
+ "Fürs Protokoll: Das war die einzige Teampartie, die ich an diesem Tag verloren habe. Es kann also unmöglich an mir gelegen haben. An dir natürlich auch nicht.",
+ "Danke, dass du mit mir in die Arena gestiegen bist. Diese Rechnung begleichen wir noch!"]},
+Jana:{title:"Dreikämpferin",icon:"hi:chart",why:"Drei verschiedene Spiele in unter vier Stunden: Fantastische Reiche, Azul und Mischwald.",
+ brief:["Liebe Jana, Karten sammeln, Fliesen legen, Bäume pflanzen: Du hast in weniger als vier Stunden drei völlig verschiedene Spiele gespielt.",
+ "Die Punkte waren an diesem Tag nicht auf deiner Seite, dafür hältst du einen ganz eigenen Rekord: Du bist der einzige Gast, mit dem ich keine einzige Partie gespielt habe. Ich habe dich also nie geschlagen.",
+ "Das holen wir nach, versprochen. Danke, dass du dabei warst!"]},
+Marie:{title:"Tiefsee-Matrosin",icon:"hi:play",why:"Beide Runden Captain Sonar mitgetaucht, insgesamt 50 Minuten unter Wasser.",
+ brief:["Liebe Marie, du bist zweimal mit abgetaucht. In der ersten Runde wart ihr zu dritt gegen vier, und trotzdem ging es gleich noch einmal los.",
+ "Die Treffer haben leider die anderen gelandet. Die zweite Runde hat aber schon fast doppelt so lange gedauert wie die erste: 32 statt 18 Minuten. Der Trend stimmt also.",
+ "Danke für deinen Einsatz unter Wasser. Beim nächsten Mal versenkt ihr uns!"]},
+Max:{title:"Nummer acht",icon:"hi:rank",why:"Erst mit ihm war die Sonar-Crew komplett: vier gegen vier.",
+ brief:["Lieber Max, in der ersten Runde Captain Sonar fehlte noch jemand. In der zweiten warst du da, und plötzlich war es ein echtes Duell: vier gegen vier.",
+ "Mit dir hat euer Boot 14 Minuten länger durchgehalten als vorher. Außerdem warst du genau im vollsten Moment des Tages dabei: Ab 17:21 Uhr haben zwölf Leute gleichzeitig gespielt.",
+ "Danke, dass du uns vollzählig gemacht hast!"]},
+Sara:{title:"Revanche-Königin",icon:"st:Rivalen-Duell",why:"Eine Minute nach dem Ende der ersten Partie saß sie schon in der nächsten.",
+ brief:["Liebe Sara, um 19:14 Uhr war die erste Runde Dartmoor vorbei, um 19:15 Uhr lief schon die zweite. Schneller als ihr zwei war niemand zurück im Spiel.",
+ "Aus der großen Runde zu fünft wurde ein Duell mit Christian. 55 Minuten nur ihr zwei und das Moor. Gewonnen hat er, aber ohne dich hätte es die Partie nicht gegeben.",
+ "Danke für deine Lust auf noch eine Runde. Genau darum ging es an diesem Tag!"]}
+};
+const CH={
+"abcb5167":"Draußen ist es noch ruhig, drinnen wird schon um Spice gekämpft. Drei Frühaufsteher eröffnen den Marathon, neun Minuten nach Plan. Nach 91 Minuten steht der erste Sieger fest.",
+"0c7b9a64":"Zwei gegen zwei in der Arena. Marc und Robin schlagen Tim und Fabi und bringen dem Gastgeber seine erste Niederlage des Tages bei.",
+"309a3214":"Nicht geplant, einfach ausgepackt: Während nebenan die Legenden kämpfen, würfeln Marlene und Ruben. Marlene gewinnt und führt um 12:01 Uhr die Rangliste an.",
+"710778b1":"Die längste Partie des Tages: 4 Stunden und 9 Minuten, bis der Mars bewohnbar ist. Tim gewinnt, obwohl er am Nebentisch gleichzeitig einen Zoo leitet.",
+"53f0c106":"Das laut BoardGameGeek zweitbeste Brettspiel der Welt. Lena baut den besten Zoo und startet damit ihre Serie von drei Siegen.",
+"13945385":"Sieben Karten auf der Hand, 21 Minuten Spielzeit. Lena gewinnt schon wieder, Marlene wird Zweite.",
+"0db688ab":"Zwei U-Boote, ein Tisch voller Sichtschirme, kein Zug zum Durchatmen. Vier gegen drei, nach 18 Minuten ist das erste Boot gesunken. Die kürzeste Partie des Tages.",
+"283eb1bc":"Während nebenan Torpedos fliegen, werden hier in aller Ruhe Fliesen gelegt. Lena macht den Hattrick perfekt.",
+"2cf943c3":"Revanche! Diesmal mit Max und vier gegen vier. Es dauert länger, aber die Siegercrew bleibt dieselbe. Mit der Azul-Runde spielen jetzt zwölf Leute gleichzeitig: Tagesrekord.",
+"f7da313f":"Fünf Leute, ein Wald, 101 Minuten. Maik gewinnt und macht damit auch seinen Hattrick perfekt.",
+"54d3e5a9":"Am zweiten Tisch geht es ins Moor. Tim gewinnt vor Lena. Nur hier muss sie sich mal hinten anstellen.",
+"3e5c64ac":"Eine Minute Pause, dann gleich nochmal. Diesmal sind Christian und Sara unter sich, und Christian holt sich den Sieg.",
+"13677b86":"Das große Finale. Vier Leute treiben ihre Rinder nach Kansas City, bis 23:45 Uhr. Tim gewinnt die letzte Partie, so wie er schon die erste gewonnen hat."};
+const PH=[
+["1EzS9arupGYli3Du-X339ijot2H14WEtb","09:57","Ruben","Lasset die Spiele beginnen!","abcb5167"],
+["1csEgrSAKh9D_jfJgfNmTIjbrGOzbflko","09:59","Tim","Dune am Morgen, gute Laune inklusive","abcb5167"],
+["1snZ3iA1GERkxtHKHPH3uR1Y6Kc9TuulK","11:03","Ruben","Die Bogenschützin legt an","0c7b9a64"],
+["1RhtUiJJqBEu1DSOXm4MExnUpl_F-6KO0","11:05","Marlene","Nächster Gang 😁","0c7b9a64"],
+["1KuLGimIc6G0QVmZsEUXP0hmMHYlj_WYR","12:01","Ruben","12:01 Uhr: Alle Awards gehören Marlene","309a3214"],
+["1cP7b2R9xpMgP9qvaY1kIQUsUvsoXbl6g","12:20","Robin","Moment für die Geschichtsbücher","0c7b9a64"],
+["1ATzO4niqmu0tRDtrUGKsHr2nSO8UN7Yh","14:16","Lena","Zoodirektion bei der Arbeit","53f0c106"],
+["1_oqq21Yq7ho3Ynjb1-jL1yfkjD59FXj2","14:57","Alisa","Zwei Tische, zwei Welten","53f0c106"],
+["1qVyRhB9OowosZfvGXpY_PJzQKVxtU6h4","16:00","Lena","Der Mars wird langsam grün","710778b1"],
+["1MofOQWgrtbToSDH0sdTSRiWcJ5pnrsv8","16:10","Maik","Letzte Züge auf dem Mars","710778b1"],
+["1LQWBAD8Qs5jC9nDwxF6jGO9n3vpcajdM","16:42","Lena","Sieben Karten, eine Kerze","13945385"],
+["1PMNo7X1HQaMj9Uy-I9F9TCZI98Zh_sjg","16:52","Alisa","Klar zum Tauchen!","0db688ab"],
+["1vu2SOeQRViww70nIq36nLb37l2p_t_7C","17:40","Alisa","Runde zwei, volle Besatzung","2cf943c3"]];
+const CV={"Dune Imperium":"https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQYC-Tm6NJ0iL5QdJGFbv60a6Efn3Myne_Vc8U9cMOI3WOSSRixJqor8BDH7Ks1WTT9j-sqe_3Nahq8hRtv3zNSznF0e7evYcVxKIqT44vu&usqp=CAc",
+"Unmatched Legends Volume 2":"covers/unmatched-vol2.webp","Arche Nova":"covers/arche-nova.webp?v=2",
+"Terraforming Mars":"https://www.spielezar.ch/products/11258-genzo_theme_large_default/terraforming-mars.webp",
+"Mischwald":"https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTgqaJ_CwCawvZX855cxEFgEi4jonNhRzTDXgH5GvOc_b8eWGBVbOhrrmofcADZXcIU5mJ2C11sZdeP9Fwwrptr2jYMMtIwk4mIJ8ANhgcOqMl_fusrcH9JJHNrWSvDtkkyOO8ol0MXbw&usqp=CAc",
+"Captain Sonar":"https://cf.geekdo-images.com/FoHWR06ysAmjZRbvUx6JSA__imagepage/img/qStbmRaGao7ZotO7qcNucQodzjk=/fit-in/900x600/filters:no_upscale():strip_icc()/pic3116960.jpg",
+"Fantastische Reiche":"https://www.spielezar.ch/products/86159-genzo_theme_large_default/fantastische-reiche.webp",
+"Great Western Trail":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzsXylodo51ELnhPbSCjN1Abn1muPyEYCi5TSJBrJuxg&s",
+"Mischwald Dartmoor":"https://i.otto.de/i/otto/a09478a4-903c-592e-8d44-b72b19b44279?h=1040&w=1102&sm=clamp&upscale=true&fmt=auto&qlt=40&unsharp=0,1,0.6,7",
+"Azul":"https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSjf2wmEFR_n5-L-18lut2Vodeuo6keMnMnXIKjnpsOAZFnYvK9h1UcJ18WwHQW4D3JXE7X3lsVvwPlPivpXHlzi1GFqH03DyQpPinXUMj40uyBK-GVMX7MP1OlvhsOvydgx-J0sVM&usqp=CAc"};
+// geplanter Start und Dauer
+const PL={"abcb5167":["08:00",150],"0c7b9a64":["10:45",60],"710778b1":["12:00",220],"53f0c106":["12:00",220],"13945385":["15:50",40],"0db688ab":["16:40",80],"283eb1bc":["16:40",45],"f7da313f":["18:10",65],"54d3e5a9":["18:10",65],"13677b86":["19:30",150]};
+
+const AW_SVG=(()=>{const W='stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';const svg=b=>`<svg viewBox="0 0 100 100" ${W}>${b}</svg>`;return{
+"Catering-Award":svg(`<path d="M34 20c-5-5 5-8 0-15M66 20c-5-5 5-8 0-15" fill="none" stroke-width="4"/><path d="M12 56h12M76 56h12" stroke-width="8"/><path d="M22 48h56v24c0 9-7 16-16 16H38c-9 0-16-7-16-16z" fill="#e63b2e"/><path d="M31 58v14" stroke="#fff" stroke-width="5"/><path d="M20 46c0-12 14-16 30-16s30 4 30 16z" fill="#ffcc00"/><circle cx="50" cy="27" r="6" fill="#e63b2e"/>`),
+"Marathon-Champion":svg(`<path d="M30 26H16c0 16 8 22 16 22M70 26h14c0 16-8 22-16 22" fill="none" stroke-width="6"/><path d="M28 14h44v22c0 17-10 28-22 28S28 53 28 36z" fill="#ffcc00"/><path d="M36 22v14c0 7 3 12 7 15" fill="none" stroke="#fff" stroke-width="4"/><path d="M50 26l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff" stroke-width="3"/><path d="M44 64h12v10H44z" fill="#ffcc00"/><path d="M30 74h40v14H30z" fill="#e63b2e"/>`),
+"Spielkönig":svg(`<path d="M50 34a11 11 0 0 1 11 11c0 3-1 5-3 7l19 7c4 2 6 6 4 10-2 3-6 4-10 3l-6-2 9 17c1 4-1 7-5 7H60l-10-13-10 13H31c-4 0-6-3-5-7l9-17-6 2c-4 1-8 0-10-3-2-4 0-8 4-10l19-7c-2-2-3-4-3-7a11 11 0 0 1 11-11z" fill="#3aa0ff"/><path d="M34 32l3-22 9 10 4-12 4 12 9-10 3 22z" fill="#ffcc00"/><circle cx="50" cy="8" r="3" fill="#e63b2e" stroke-width="3"/>`),
+"Sitzfleisch":svg(`<path d="M24 66v22M62 66v22" stroke-width="7"/><path d="M26 20h32v36H26z" fill="#d98b3a"/><path d="M18 54h52v12H18z" fill="#e63b2e"/><circle cx="70" cy="34" r="20" fill="#fff"/><path d="M70 34V22M70 34l9 6" stroke-width="5"/><circle cx="70" cy="34" r="2.5" fill="#111" stroke="none"/><path d="M58 10l-6-4M82 10l6-4" stroke-width="5"/>`),
+"Seriensieger":svg(`<path d="M50 6c4 16 26 24 26 50 0 19-12 32-26 32S24 75 24 58c0-13 8-20 12-28 2 8 6 13 10 13-2-13 0-27 4-37z" fill="#e63b2e"/><path d="M50 46c4 8 13 12 13 23 0 9-6 15-13 15s-13-6-13-15c0-6 4-9 7-13 1 4 3 6 5 6-1-6 0-12 1-16z" fill="#ffcc00" stroke-width="4"/><path d="M78 16l4-8 4 8 8 4-8 4-4 8-4-8-8-4z" fill="#ffcc00" stroke-width="3"/>`),
+"Ewiger Zweiter":svg(`<path d="M30 4h14l12 34H42z" fill="#3aa0ff"/><path d="M70 4H56L44 38h14z" fill="#e63b2e"/><circle cx="50" cy="64" r="26" fill="#d7dde4"/><circle cx="50" cy="64" r="17" fill="#eef2f6" stroke-width="3"/><text x="50" y="76" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="32" fill="#111" stroke="none">2</text><path d="M34 52a20 20 0 0 1 10-8" fill="none" stroke="#fff" stroke-width="4"/>`),
+"Tims Erzfeind":svg(`<path d="M28 36L16 8l22 18zM72 36l12-28-22 18z" fill="#e63b2e"/><rect x="20" y="28" width="60" height="60" rx="12" fill="#fff"/><path d="M32 46l14 6M68 46l-14 6" stroke-width="5"/><circle cx="40" cy="58" r="4.5" fill="#111" stroke="none"/><circle cx="60" cy="58" r="4.5" fill="#111" stroke="none"/><path d="M34 70q16 12 32 0" fill="none"/><path d="M42 74l3 5 3-4M52 75l3 4 3-5" fill="#fff" stroke-width="3"/>`)
+};})();
+const HI=(()=>{const W='stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';const svg=b=>`<svg viewBox="0 0 100 100" ${W}>${b}</svg>`;return{
+play:svg(`<circle cx="50" cy="50" r="40" fill="#ff3d3d"/><path d="M41 31l29 19-29 19z" fill="#fff"/><path d="M24 38a28 28 0 0 1 12-15" fill="none" stroke="#fff" stroke-width="5"/>`),
+next:svg(`<path d="M40 7h20M50 7v11M78 24l7-7" fill="none" stroke-width="6"/><circle cx="50" cy="57" r="36" fill="#fff"/><path d="M50 21a36 36 0 0 1 33 22L50 57z" fill="#ffcc00" stroke-width="3"/><path d="M50 57V33M50 57l14 9" stroke-width="6"/><circle cx="50" cy="57" r="4" fill="#111"/>`),
+star:svg(`<path d="M34 62l-10 32 14-6 8 12 5-32M66 62l10 32-14-6-8 12-5-32" fill="#ff3d3d"/><path d="M50 5l12 25 27 4-20 19 5 27-24-13-24 13 5-27L11 34l27-4z" fill="#ffcc00"/><path d="M42 30l-6 11" stroke="#fff" stroke-width="5" fill="none"/>`),
+rank:svg(`<path d="M30 62l-8 32 16-8 10 12 4-32M70 62l8 32-16-8-10 12-4-32" fill="#3aa0ff"/><path d="M50 4l9 8 12-2 4 11 11 5-2 12 8 9-8 9 2 12-11 5-4 11-12-2-9 8-9-8-12 2-4-11-11-5 2-12-8-9 8-9-2-12 11-5 4-11 12 2z" fill="#ffcc00"/><circle cx="50" cy="46" r="21" fill="#fff"/><text x="50" y="59" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="36" fill="#ff3d3d" stroke="none">#</text>`),
+cake:svg(`<path d="M50 4c7 9 7 15 0 19-7-4-7-10 0-19z" fill="#ff7a00"/><path d="M45 23h10v19H45z" fill="#3aa0ff"/><rect x="13" y="42" width="74" height="44" rx="7" fill="#ffd9e6"/><path d="M13 55c9 9 17-7 25 2s17-7 25 2 16-7 24 2" fill="none" stroke="#ff3d3d" stroke-width="6"/><circle cx="30" cy="74" r="3" fill="#3aa0ff" stroke="none"/><circle cx="52" cy="70" r="3" fill="#ffcc00" stroke="none"/><circle cx="70" cy="76" r="3" fill="#7cc000" stroke="none"/><path d="M6 87h88" stroke-width="7"/>`),
+medal:svg(`<path d="M30 4h14l12 34H42z" fill="#3aa0ff"/><path d="M70 4H56L44 38h14z" fill="#ff3d3d"/><circle cx="50" cy="64" r="27" fill="#ffcc00"/><circle cx="50" cy="64" r="18" fill="#ffe680" stroke-width="3"/><text x="50" y="77" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="33" fill="#111" stroke="none">1</text><path d="M33 52a20 20 0 0 1 9-8" fill="none" stroke="#fff" stroke-width="4"/>`),
+chart:svg(`<rect x="14" y="54" width="20" height="36" fill="#3aa0ff"/><rect x="40" y="32" width="20" height="58" fill="#ffcc00"/><rect x="66" y="12" width="20" height="78" fill="#ff3d3d"/><path d="M8 90h84" stroke-width="7"/><path d="M70 22v20" stroke="#fff" stroke-width="5"/>`),
+shelf:svg(`<rect x="10" y="8" width="80" height="86" rx="5" fill="#d98b3a"/><rect x="18" y="16" width="64" height="32" fill="#fff3d6"/><rect x="18" y="56" width="64" height="30" fill="#fff3d6"/><path d="M27 23h18v9c0 6-4 9-9 9s-9-3-9-9z" fill="#ffcc00" stroke-width="4"/><path d="M32 41h8v7h-8z" fill="#ffcc00" stroke-width="3"/><circle cx="64" cy="35" r="10" fill="#d7dde4" stroke-width="4"/><path d="M56 63h18v9c0 6-4 9-9 9s-9-3-9-9z" fill="#e0a36b" stroke-width="4"/><circle cx="32" cy="74" r="8" fill="#ffcc00" stroke-width="4"/>`),
+spot:svg(`<path d="M52 46L97 96H22z" fill="#fff3b0" stroke="none"/><path d="M8 20l36 21-12 21-36-21z" fill="#3aa0ff"/><path d="M44 41l11 5-12 22-10-5z" fill="#ffcc00"/><path d="M22 58l-9 32M6 90h22" fill="none" stroke-width="6"/>`),
+camera:svg(`<path d="M74 2l4 10 10-4-4 10 10 4-10 4 4 10-10-4-4 10-4-10-10 4 4-10-10-4 10-4-4-10 10 4z" fill="#ffcc00" stroke-width="3"/><path d="M26 36l7-11h22l7 11z" fill="#3aa0ff"/><rect x="8" y="35" width="78" height="54" rx="10" fill="#3aa0ff"/><circle cx="47" cy="62" r="19" fill="#fff"/><circle cx="47" cy="62" r="9" fill="#111"/><circle cx="43" cy="58" r="3" fill="#fff" stroke="none"/><rect x="68" y="43" width="11" height="7" fill="#ff3d3d" stroke-width="3"/>`),
+crown:svg(`<path d="M14 74l6-48 18 20 12-28 12 28 18-20 6 48z" fill="#ffcc00"/><path d="M14 74h72v12H14z" fill="#ff3d3d"/><circle cx="50" cy="18" r="5" fill="#ff3d3d" stroke-width="3"/>`)
+};})();
+const ST_SVG=(()=>{const W='stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';const svg=b=>`<svg viewBox="0 0 100 100" ${W}>${b}</svg>`;
+const mp=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M50 8C61 8 66 16 66 24C66 31 62 35 60 37C72 39 92 44 92 54C92 60 84 60 76 58C72 57 70 60 72 66L82 90C84 95 80 96 76 96L58 96C55 96 53 94 52 90L50 82L48 90C47 94 45 96 42 96L24 96C20 96 16 95 18 90L28 66C30 60 28 57 24 58C16 60 8 60 8 54C8 44 28 39 40 37C38 35 34 31 34 24C34 16 39 8 50 8Z" fill="${c}" stroke-width="${5/k}"/></g>`;return{
+"Gemeinsame Spielzeit":svg(`<path d="M42 6h16M50 6v12M80 24l6-6" stroke-width="7"/><circle cx="50" cy="56" r="37" fill="#ffcc00"/><circle cx="50" cy="56" r="27" fill="#fff"/><path d="M50 29a27 27 0 0 1 25 37L50 56z" fill="#ff3d3d" stroke-width="3"/><circle cx="50" cy="56" r="4" fill="#111"/>`),
+"Längste Partie":svg(`<path d="M8 82c0-6 5-8 12-8h50c4 0 6-3 6-8V42c0-8 14-8 14 2v26c0 12-8 18-20 18H16c-5 0-8-2-8-6z" fill="#ffcc00"/><path d="M78 38l-4-16M88 38l5-15" stroke-width="4"/><circle cx="74" cy="20" r="3.5" fill="#111"/><circle cx="93" cy="21" r="3.5" fill="#111"/><circle cx="43" cy="50" r="28" fill="#e63b2e"/><path d="M43 50c0-6 9-6 9 1 0 9-17 10-18-1-1-15 25-18 28 1" fill="none" stroke="#fff" stroke-width="5"/>`),
+"Beliebtestes Spiel":svg(`<path d="M50 90C12 62 6 42 14 26c8-15 28-14 36 3 8-17 28-18 36-3 8 16 2 36-36 64z" fill="#ff3d3d"/><path d="M24 34c2-6 7-8 12-7" fill="none" stroke="#fff"/>`),
+"Unzertrennlich":svg(mp(-4,16,.72,"#3aa0ff")+mp(34,16,.72,"#ffcc00")+`<path d="M50 26c-10-7-12-13-9-17 3-4 8-3 9 1 1-4 6-5 9-1 3 4 1 10-9 17z" fill="#ff3d3d" stroke-width="4"/>`),
+"Rivalen-Duell":svg(`<g><path d="M14 8l12 2 44 50-8 8-46-46z" fill="#d7dde4"/><path d="M56 74l20-20M70 66l16 18" stroke-width="8"/><path d="M58 72l16-16" stroke="#ffcc00" stroke-width="3"/></g><g transform="matrix(-1 0 0 1 100 0)"><path d="M14 8l12 2 44 50-8 8-46-46z" fill="#fff"/><path d="M56 74l20-20M70 66l16 18" stroke-width="8"/><path d="M58 72l16-16" stroke="#ff3d3d" stroke-width="3"/></g>`),
+"Comeback-Kid":svg(`<path d="M36 40C18 50 10 70 6 90c14-8 26-6 36-14 12 8 26 8 44 12-2-20-10-38-24-48z" fill="#ff3d3d"/>`+mp(12,6,.78,"#3aa0ff")+`<path d="M50 44l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#ffcc00" stroke-width="3"/>`),
+"Allrounder":svg(`<path d="M50 6l40 20v46L50 94 10 72V26z" fill="#fff"/><path d="M50 48L10 26v46l40 22z" fill="#ff3d3d"/><path d="M50 48l40-22v46L50 94z" fill="#ffcc00"/><g fill="#111" stroke="none"><ellipse cx="50" cy="27" rx="7" ry="4.5"/><ellipse cx="21" cy="44" rx="4" ry="6"/><ellipse cx="38" cy="73" rx="4" ry="6"/><ellipse cx="62" cy="58" rx="4" ry="6"/><ellipse cx="70" cy="66" rx="4" ry="6"/><ellipse cx="79" cy="74" rx="4" ry="6"/></g>`),
+"Marathon-Fortschritt":svg(`<path d="M20 6v88" stroke-width="8"/><path d="M22 12c18-9 34 9 62 0v44c-28 9-44-9-62 0z" fill="#fff"/><g fill="#111" stroke="none"><path d="M22 12c5-2 10-3 15-2v14c-5-1-10 0-15 2zM53 13c5 2 10 3 16 3v14c-6 0-11-2-16-3zM37 24c5 0 11 2 16 3v15c-5-2-11-3-16-3zM69 30c5 0 10-1 15-3v14c-5 2-10 3-15 3zM22 41c5-2 10-2 15-2v13c-5-1-10 0-15 2zM53 42c5 2 10 2 16 2v14c-6 0-11-1-16-2z"/></g>`)
+};})();
+const CUP=(g,s,b)=>{const c=g?["#ffcc00","#fff0a0","#d99a00"]:s?["#c9d2dc","#ffffff","#8d99a8"]:["#d98b4a","#ffd2a6","#a55a22"],n=g||s||b,big=g>=3;
+  return `<svg viewBox="0 0 100 112" stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M26 20H10c0 20 9 28 20 29M74 20h16c0 20-9 28-20 29" fill="none" stroke-width="13"/><path d="M26 20H10c0 20 9 28 20 29M74 20h16c0 20-9 28-20 29" fill="none" stroke="${c[0]}" stroke-width="5"/><path d="M22 8h56v26c0 21-12 34-28 34S22 55 22 34z" fill="${c[0]}"/><path d="M64 11h11v24c0 13-5 22-13 27 3-9 2-30 2-51z" fill="${c[2]}" stroke="none"/><path d="M31 17v19c0 7 2 12 5 16" fill="none" stroke="${c[1]}" stroke-width="6"/><path d="M43 68h14v13H43z" fill="${c[2]}"/><path d="M30 81h40v10H30z" fill="${c[0]}"/><path d="M22 91h56v17H22z" fill="${big?"#e63b2e":"#2b3550"}"/><text x="51" y="51" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="34" fill="#fff" stroke="#111" stroke-width="7" paint-order="stroke">${n}</text></svg>`;};
+
+const B=window.BSM,$=s=>document.querySelector(s),esc=B.esc;
+const mm=t=>{const[a,b]=t.split(":");return a*60+ +b;},hm=m=>Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")+" min",dur=m=>m<60?m+" min":hm(m);
+const kurz=g=>g.replace(" Legends Volume 2","");
+const pl=(n,a,b)=>n+" "+(n===1?a:b);
+const und=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" und "+a[a.length-1];
+const COL={Tim:"#ff3d3d",Lena:"#7b5cd6",Maik:"#2e9e5b",Sven:"#0b7fc2",Ruben:"#f07c12",Marlene:"#e0439a",Christian:"#8a5a2b",Alisa:"#12a5a0",Marius:"#5c6b7a",Marc:"#b38600",Robin:"#111"};
+const GC={"Dune Imperium":"#e08a3c","Unmatched Legends Volume 2":"#7b5cd6","Ganz schön clever":"#3ec1f3","Terraforming Mars":"#ff5b4a","Arche Nova":"#2ea69a","Fantastische Reiche":"#c65bd0","Captain Sonar":"#2b6fd6","Azul":"#ffcc00","Mischwald":"#4caf50","Mischwald Dartmoor":"#a3b84c","Great Western Trail":"#b9773f"};
+const P=D.plays.map(p=>({...p,s:mm(p.start),e:mm(p.end),d:mm(p.end)-mm(p.start)}));
+const C=B.compute({host:"Tim",games:[],bookings:[],infos:[],plays:D.plays});
+const RK=C.byPoints,by={};RK.forEach((x,i)=>{by[x.name]=x;x.rank=i+1;x.pl=P.filter(p=>p.players.some(y=>y.name===x.name));
+  x.net=(()=>{const s=new Set();x.pl.forEach(p=>{for(let t=p.s;t<p.e;t++)s.add(t);});return s.size;})();
+  x.exp=x.pl.reduce((a,p)=>a+(p.team?.5:1/p.players.length),0);});
+// gleiche Punkte und gleiche Siege teilen sich den Platz
+RK.forEach((x,i)=>{const v=RK[i-1];if(v&&v.points===x.points&&v.wins===x.wins)x.rank=v.rank;});
+const NAMES=RK.map(x=>x.name);
+const gw={},tog={},togT={};const inc=(o,a,b,v)=>{(o[a]=o[a]||{})[b]=(o[a][b]||0)+v;};
+P.forEach(p=>p.players.forEach(a=>p.players.forEach(b=>{if(a===b)return;inc(tog,a.name,b.name,1);inc(togT,a.name,b.name,p.d);if(a.place<b.place)inc(gw,a.name,b.name,1);})));
+const W=(a,b)=>(gw[a]||{})[b]||0,G2=(a,b)=>(tog[a]||{})[b]||0;
+function chain(a,b){const Q=[[a]],s=new Set([a]);while(Q.length){const p=Q.shift(),l=p[p.length-1];if(l===b)return p;for(const n of NAMES)if(W(l,n)&&!s.has(n)){s.add(n);Q.push([...p,n]);}}return null;}
+const cover=(g,c)=>CV[g]?`<img class="cov" src="${esc(CV[g])}" alt="" referrerpolicy="no-referrer" loading="lazy" data-g="${esc(kurz(g))}">`:`<span class="cov covx">${esc(g)}</span>`;
+const ic=k=>{const[a,b]=k.split(":");return `<span class="ic" aria-hidden="true">${({aw:AW_SVG,st:ST_SVG,hi:HI}[a]||{})[b]||""}</span>`;};
+let photos=PH.map(p=>({id:p[0],t:p[1],who:p[2],cap:p[3],play:p[4]}));
+const photo=p=>`<button class="pol" type="button" data-ph="${esc(p.id)}"><img src="${B.photoUrl(p.id,600)}" alt="${esc(p.cap||"Foto von "+p.who)}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(p.cap||"Schnappschuss")}</span><small>${esc(p.who)}${p.t?`, ${p.t} Uhr`:""}</small></button>`;
+const results=(p,me)=>`<ul class="res">${p.players.slice().sort((a,b)=>a.place-b.place).map(x=>`<li class="p${x.place}${x.name===me?" me":""}">${p.team?(x.win?"🏆 ":""):x.place+". "}${esc(x.name)}</li>`).join("")}</ul>`;
+
+/* ---------- Diagramme ---------- */
+const sm=()=>innerWidth<620;
+function timeline(only){
+  const list=only?[only]:NAMES.slice().sort((a,b)=>by[a].pl[0].s-by[b].pl[0].s||by[b].net-by[a].net);
+  const lanesOf=n=>{const L=[];by[n].pl.forEach(p=>{let i=L.findIndex(e=>e<=p.s);if(i<0){i=L.length;L.push(0);}L[i]=p.e;p["_"+n]=i;});return L.length;};
+  const S=sm(),X0=only?6:S?70:92,WD=S?350:only?700:960,rh=only?40:30,hs=S?4:2,x=t=>X0+(t-480)/(1440-480)*(WD-X0-8);let y=30,o="";
+  const H=30+list.reduce((a,n)=>a+Math.max(rh,(by[n]._l=lanesOf(n))*22+8),0)+4;
+  for(let h=8;h<=24;h+=hs){o+=`<line x1="${x(h*60)}" x2="${x(h*60)}" y1="24" y2="${H}" stroke="#cfd8df" stroke-width="2"/><text x="${x(h*60)}" y="17" font-size="${S?13:15}" text-anchor="${h===24?"end":h===8?"start":"middle"}">${h}${S?"":" Uhr"}</text>`;}
+  list.forEach((n,i)=>{const h=Math.max(rh,by[n]._l*22+8);if(!only&&i%2===0)o+=`<rect x="0" y="${y}" width="${WD}" height="${h}" fill="#00a6ed" opacity=".08"/>`;
+    if(!only)o+=`<text x="${X0-8}" y="${y+h/2+5}" font-size="${S?14:16}" text-anchor="end">${n}</text>`;
+    const bh=only&&by[n]._l===1?30:20,off=(h-by[n]._l*(bh+2))/2;
+    by[n].pl.forEach(p=>{const me=p.players.find(q=>q.name===n),yy=y+off+p["_"+n]*(bh+2);o+=`<g data-tip="${esc(`${n}: ${p.game}, ${p.start} bis ${p.end} Uhr, ${p.team?(me.win?"Teamsieg":"Team verloren"):"Platz "+me.place+" von "+p.players.length}`)}"><rect x="${x(p.s)}" y="${yy}" width="${x(p.e)-x(p.s)}" height="${bh}" fill="${GC[p.game]}" stroke="#111" stroke-width="${S?2:2.5}"/>${me.win&&p.d>(S?34:17)?`<text x="${(x(p.s)+x(p.e))/2}" y="${yy+bh/2+5}" font-size="15" text-anchor="middle">★</text>`:""}</g>`;});y+=h;});
+  return `<div class="scroll"><svg class="chart" viewBox="0 0 ${WD} ${H}" role="img" aria-label="Zeitstrahl der Partien">${o}</svg></div>`;
+}
+const gLegend=ps=>`<div class="leg" aria-hidden="true">${[...new Set(ps.map(p=>p.game))].map(g=>`<span style="display:flex;align-items:center;gap:6px;font-size:14px"><i style="--c:${GC[g]};border-radius:0"></i>${esc(kurz(g))}</span>`).join("")}</div>`;
+const RACE=NAMES.slice(0,11);let raceOn=new Set(["Tim","Maik","Lena","Marlene","Ruben","Sven"]);
+const cum={};RACE.forEach(n=>{let c=0;cum[n]=by[n].pl.slice().sort((a,b)=>a.e-b.e).map(p=>{const me=p.players.find(q=>q.name===n);c+=p.team?(me.win?p.players.filter(q=>!q.win).length:0):p.players.length-me.place;return{t:p.e,c,g:p.game};});});
+function race(){
+  const S=sm(),WD=S?350:900,H=S?340:430,L0=S?24:40,R0=S?64:84,fs=S?13:16,x=t=>L0+(t-480)/(1440-480)*(WD-L0-R0),y=v=>H-34-v/21*(H-60);let o="";
+  for(let v=0;v<=20;v+=5)o+=`<line x1="${L0}" x2="${WD-R0}" y1="${y(v)}" y2="${y(v)}" stroke="#cfd8df" stroke-width="2"/><text x="${L0-6}" y="${y(v)+5}" font-size="${fs}" text-anchor="end">${v}</text>`;
+  for(let h=8;h<=24;h+=S?4:2)o+=`<text x="${x(h*60)}" y="${H-8}" font-size="${fs}" text-anchor="middle">${h}</text>`;
+  const lab=[];RACE.filter(n=>raceOn.has(n)).reverse().forEach(n=>{let d=`M${x(480)} ${y(0)}`,l=0;cum[n].forEach(q=>{d+=`H${x(q.t)}V${y(q.c)}`;l=q.c;});d+=`H${x(1440)}`;
+    o+=`<path d="${d}" fill="none" stroke="#111" stroke-width="${S?6:8}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${COL[n]}" stroke-width="${S?3.5:5}" stroke-linejoin="round"/>`;
+    cum[n].forEach(q=>o+=`<circle cx="${x(q.t)}" cy="${y(q.c)}" r="${S?4:6}" fill="${COL[n]}" stroke="#111" stroke-width="${S?1.8:2.5}"/>`);lab.push({n,y:y(l)});});
+  lab.sort((a,b)=>a.y-b.y);for(let i=1;i<lab.length;i++)if(lab[i].y-lab[i-1].y<18)lab[i].y=lab[i-1].y+18;
+  for(let i=lab.length-1,m=H-36;i>=0;i--){if(lab[i].y>m)lab[i].y=m;m=lab[i].y-18;}
+  lab.forEach(l=>o+=`<text x="${WD-R0+7}" y="${l.y+5}" font-size="${S?13:17}" fill="${COL[l.n]}">${l.n}</text>`);
+  return `<div class="scroll"><svg class="chart" viewBox="0 0 ${WD} ${H}" role="img" aria-label="Punkteverlauf über den Tag">${o}</svg></div>`;
+}
+function luck(){
+  const L=NAMES.filter(n=>by[n].plays>1).sort((a,b)=>(by[b].wins-by[b].exp)-(by[a].wins-by[a].exp)),S=sm(),WD=S?350:620,rh=34,H=L.length*rh+46,L0=S?88:108,x=v=>L0+v/6*(WD-L0-14);let o="";
+  for(let v=0;v<=6;v++)o+=`<line x1="${x(v)}" x2="${x(v)}" y1="28" y2="${H-6}" stroke="#cfd8df" stroke-width="2"/><text x="${x(v)}" y="19" font-size="16" text-anchor="middle">${v}</text>`;
+  L.forEach((n,i)=>{const q=by[n],y=28+i*rh+rh/2,up=q.wins>=q.exp;o+=`<text x="${L0-18}" y="${y+5}" font-size="${S?14:16}" text-anchor="end">${n}</text><line x1="${x(q.exp)}" x2="${x(q.wins)}" y1="${y}" y2="${y}" stroke="${up?"#2e9e5b":"#ff8a7a"}" stroke-width="9"/><circle cx="${x(q.exp)}" cy="${y}" r="7" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="${x(q.wins)}" cy="${y}" r="10" fill="${up?"#2e9e5b":"#ff8a7a"}" stroke="#111" stroke-width="3"/>`;});
+  return `<svg class="chart" viewBox="0 0 ${WD} ${H}" role="img" aria-label="Erwartete und tatsächliche Siege">${o}</svg>`;
+}
+function plan(){
+  const L=P.filter(p=>PL[p.id]).sort((a,b)=>a.s-b.s),S=sm(),WD=S?350:620,rh=S?64:54,H=L.length*rh+30,x=t=>4+(t-480)/(1440-480)*(WD-8);let o="";
+  for(let h=8;h<=24;h+=4)o+=`<text x="${x(h*60)}" y="17" font-size="${S?13:15}" text-anchor="${h===24?"end":h===8?"start":"middle"}">${h} Uhr</text>`;
+  L.forEach((p,i)=>{const[a,d]=PL[p.id],s=mm(a),y=28+i*rh,late=p.s-s,df=p.d-d;
+    if(i%2===0)o+=`<rect x="0" y="${y}" width="${WD}" height="${rh}" fill="#00a6ed" opacity=".08"/>`;
+    o+=`<text x="4" y="${y+17}" font-size="${S?14:15}">${esc(kurz(p.game))}</text><text x="${WD-4}" y="${y+17}" font-size="${S?12:13}" fill="#444" text-anchor="end">Start +${late} min, ${Math.abs(df)} min ${df<0?"kürzer":"länger"}</text>
+    <rect x="${x(s)}" y="${y+24}" width="${x(s+d)-x(s)}" height="24" fill="#fff" stroke="#111" stroke-width="2" stroke-dasharray="5 4"/><rect x="${x(p.s)}" y="${y+29}" width="${Math.max(5,x(p.e)-x(p.s))}" height="14" fill="${GC[p.game]}" stroke="#111" stroke-width="2.5"/>`;});
+  return `<svg class="chart" viewBox="0 0 ${WD} ${H}" role="img" aria-label="Geplante und echte Spielzeiten">${o}</svg>`;
+}
+function matrix(){
+  return `<div class="scroll"><table class="mx"><thead><tr><th></th>${NAMES.map(n=>`<th scope="col"><span>${n}</span></th>`).join("")}</tr></thead><tbody>${NAMES.map(a=>`<tr><th scope="row">${a}</th>${NAMES.map(b=>{
+    if(a===b)return `<td><span style="background:#111"></span></td>`;const n=G2(a,b);if(!n)return `<td><span></span></td>`;const w=W(a,b),l=W(b,a),c=w>l?["#bfe8c8","#7fd094","#2e9e5b"][Math.min(2,w-l-1)]:l>w?["#ffd3cc","#ffa99d","#ff7a69"][Math.min(2,l-w-1)]:w?"#fff3b0":"#cdeeff";
+    return `<td><button type="button" data-a="${a}" data-b="${b}" style="background:${c}" aria-label="${a} gegen ${b}: ${w} zu ${l}">${w||l?w:"T"}</button></td>`;}).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+
+/* ---------- Seiten ---------- */
+const picker=me=>`<div class="names">${NAMES.map(n=>`<button class="nm${n===me?" on":""}" type="button" data-go="${n}">${n}</button>`).join("")}</div>`;
+const totT=RK.reduce((a,x)=>a+x.time,0),half=n=>(Math.round(n*10+1e-6)/10).toFixed(1).replace(".",",");
+function allPage(){
+  const card=(i,t,b,p,c)=>`<div class="card" style="--c:${c}">${ic(i)}<div><h3>${t}</h3><b>${b}</b><p>${p}</p></div></div>`;
+  const top=[RK[1],RK[0],RK[2]],cupH=[92,132,66],cupW=[118,150,104],cc=["#dfe5ec","#ffcc00","#f0b987"],cups=[CUP(0,1,0).replace(/>1</,">2<"),CUP(1,0,0),CUP(0,0,1).replace(/>1</,">3<")];
+  return `<div class="top"><b>Tims Brettspielmarathon</b></div>
+  <header class="hero"><span class="tag">Sonntag, 27. Dezember 2026</span><h1>Das war der Marathon!</h1>
+   <p>Von 8:09 Uhr bis 23:45 Uhr wurde gewürfelt, gebaut, getaucht und gezittert. Hier ist der ganze Tag zum Nochmal-Erleben: mit allen Ergebnissen, allen Fotos und einem eigenen Teil für jeden, der dabei war.</p>
+   <div class="nums"><div class="num"><b>78 h</b><span>gemeinsame Spielzeit, wenn man alle zusammenzählt</span></div><div class="num"><b>17</b><span>Menschen am Tisch</span></div><div class="num"><b>13</b><span>Partien mit 11 verschiedenen Spielen</span></div><div class="num"><b>12</b><span>Leute gleichzeitig im Spiel, ab 17:21 Uhr</span></div></div></header>
+  <section class="box pick sec"><h2>Wer bist du?</h2><p class="sub" style="margin:0">Tipp auf deinen Namen, dann kommt dein persönlicher Rückblick.</p>${picker()}</section>
+
+  <section class="sec"><h2>Das Siegertreppchen</h2>
+   <div class="pod">${top.map((x,i)=>`<button type="button" data-go="${x.name}" aria-label="Rückblick von ${x.name}"><span class="cup" style="--w:${cupW[i]}px">${cups[i]}</span><span class="n">${x.name}</span><span class="st" style="--c:${cc[i]};--h:${cupH[i]}px"><b>${x.points}</b>Punkte</span></button>`).join("")}</div>
+   <div class="box"><table class="tbl"><thead><tr><th>Platz</th><th>Name</th><th>Punkte</th><th>Siege</th><th>Partien</th><th class="hid">Leistungs&shy;quote</th><th>Spielzeit</th></tr></thead><tbody>${RK.map(x=>`<tr data-go="${x.name}"><td>${x.rank}</td><td><button class="nmx" type="button">${x.name}</button></td><td>${x.points}</td><td>${x.wins}</td><td>${x.plays}</td><td class="hid">${Math.round(x.quote*100)} %</td><td>${B.fmtDurShort(x.time)} h</td></tr>`).join("")}</tbody></table>
+   <p class="hint" style="margin-top:12px">Einen Punkt gibt es für jeden, den man in einer Partie hinter sich lässt. Die Leistungsquote sagt, wie weit vorne man im Schnitt landet: 100 % heißt immer Erster, 0 % immer Letzter. Bei gleichen Punkten zählen die Siege.</p></div></section>
+
+  <section class="sec"><h2>Das Rennen um die Krone</h2><p class="sub">Tim lag nach Dune vorne, Marlene zog kurz nach. Ab 15:42 Uhr machte Lena Druck, um 17:46 Uhr lag sie mit 9 Punkten gleichauf mit Tim. Dann zog er davon.</p>
+   <div class="box sec"><div class="leg" id="rl"></div><div id="race"></div><p class="hint">Punkte im Verlauf des Tages, unten die Uhrzeit. Tipp auf Namen, um Linien ein- oder auszublenden.</p></div></section>
+
+  <section class="sec"><h2>Rekorde des Tages</h2><div class="cards">
+   ${card("st:Längste Partie","Längste Partie","Terraforming Mars","4 h 09 min. In der Zeit hätte man Captain Sonar fast vierzehnmal spielen können.","#fff3bf")}
+   ${card("hi:play","Kürzeste Partie","Captain Sonar, Runde 1","18 Minuten, dann war das erste U-Boot gesunken.","#cdeeff")}
+   ${card("aw:Seriensieger","Beste Serie","Tim","Fünf Siege in Folge: Mars, zweimal Sonar, Dartmoor, Great Western Trail.","#ffd9d9")}
+   ${card("aw:Spielkönig","Beste Quote","Lena","94 %. In vier Partien nie schlechter als Platz 2.","#f1e2ff")}
+   ${card("aw:Sitzfleisch","Längster Gast","Ruben","8 h 48 min Spielzeit in sechs Partien.","#e5f6c8")}
+   ${card("st:Unzertrennlich","Dauer-Duo","Tim & Sven","8 h 10 min am selben Tisch, verteilt auf vier Partien.","#ffe1ef")}
+   ${card("hi:rank","Weltklasse","3 Spiele aus den Top 10","Arche Nova (2), Dune Imperium (6) und Terraforming Mars (9) stehen in der BoardGameGeek-Weltrangliste ganz oben.","#cdeeff")}
+   ${card("st:Allrounder","Doppelschicht","Tim","3 h 16 min lang zwei Spiele gleichzeitig. Eins davon hat er gewonnen.","#fff3bf")}
+   ${card("hi:medal","Viele Sieger","9 von 17","Mehr als die Hälfte aller Leute hat mindestens eine Partie gewonnen.","#e5f6c8")}
+  </div></section>
+
+  <section class="sec"><h2>Wer war wann am Tisch?</h2><p class="sub">Jeder Balken ist eine Partie, ein Stern steht für einen Sieg. In 83 % der Zeit lief irgendwo ein Spiel. Der Rest war Ankommen, Aufbauen und Essen.</p>
+   <div class="box sec">${timeline()}<div class="read" data-read>Tipp auf einen Balken für die Einzelheiten.</div>${gLegend(P)}</div></section>
+
+  <section class="sec"><h2>Die Chronik</h2><p class="sub">13 Partien, von der ersten bis zur letzten.</p><div class="chron">${P.slice().sort((a,b)=>a.s-b.s).map(p=>{const f=photos.filter(q=>q.play===p.id);return `<article class="ev box${f.length?" f":""}"><div class="evl"><div class="evh">${cover(p.game)}<div><span class="when">${p.start} bis ${p.end} Uhr</span><h3>${esc(p.game)}</h3></div></div><div><p style="margin-top:0">${esc(CH[p.id])}</p>${results(p)}</div></div>${f.length?`<div class="pols">${f.map(photo).join("")}</div>`:""}</article>`;}).join("")}</div></section>
+
+  <section class="sec"><h2>Wer hat wen geschlagen?</h2><p class="sub">Zeile gegen Spalte: Die Zahl sagt, wie oft die Person links vor der Person oben gelandet ist. Grün heißt positive Bilanz, Rot heißt negative, Gelb ausgeglichen. Ein T heißt: nur im selben Team gespielt.</p>
+   <div class="box sec">${matrix()}<div class="read" id="mxr">Tipp auf ein Feld für das direkte Duell.</div><p class="hint">64 der 136 möglichen Paare saßen mindestens einmal zusammen an einem Tisch. Das ist fast die Hälfte.</p></div></section>
+
+  <div class="two"><section class="sec"><h2>Können oder Glück?</h2><div class="box sec">${luck()}<p class="hint">Weißer Kreis: So viele Siege wären bei reinem Zufall zu erwarten. Bunter Kreis: So viele waren es wirklich. Dabei sind alle mit mindestens zwei Partien.</p><p class="hint">Hätte nur der Zufall entschieden, wären 6 Siege in Tims 8 Partien bloß in 2 von 100 Marathons passiert. Lenas 3 Siege aus 4 Partien in etwa 4 von 100.</p></div></section>
+  <section class="sec"><h2>Plan und Wirklichkeit</h2><div class="box sec">${plan()}<p class="hint">Gestrichelt ist der Plan, bunt die Wirklichkeit. Alles startete später, aber Dune war eine Stunde schneller fertig als gedacht. Ein Fest für Odin blieb im Regal. Das heben wir uns fürs nächste Mal auf.</p></div></section></div>
+
+  <section class="sec"><h2>17 Leute, 17 Titel</h2><div class="cards">${NAMES.map((n,i)=>`<button type="button" data-go="${n}" class="card" style="--c:${["#fff3bf","#cdeeff","#ffd9d9","#e5f6c8","#f1e2ff","#ffe1ef"][i%6]};text-align:left">${ic(T[n].icon)}<div><h3>${T[n].title}</h3><b>${n}</b><p>${T[n].why}</p></div></button>`).join("")}</div></section>
+
+  <section class="sec" id="fotos"><h2>Das Fotoalbum</h2><p class="sub">Tipp auf ein Bild, um es groß zu sehen und durchzublättern. Du hast noch welche auf dem Handy? Dann <a href="fotos.html">lade sie hier hoch</a>, sie tauchen automatisch im Album auf.</p><div class="pols" id="album">${photos.map(photo).join("")}</div></section>
+
+  <section class="end"><h2>Danke, dass ihr da wart!</h2><p>An alle, die mitgespielt, zugeschaut, Regeln erklärt, Fotos gemacht und Nudelsalat gegessen haben: Ihr habt diesen Tag zu etwas ganz Besonderem gemacht.</p><p class="bang" style="font-size:30px">Tim</p></section>`;
+}
+function personPage(n){
+  const x=by[n],t=T[n],tim=n==="Tim",mates=NAMES.filter(o=>G2(n,o)).sort((a,b)=>togT[n][b]-togT[n][a]||G2(n,b)-G2(n,a));
+  const duels=mates.filter(o=>W(n,o)+W(o,n)).sort((a,b)=>(W(n,b)+W(b,n))-(W(n,a)+W(a,n))||(W(n,b)-W(b,n))-(W(n,a)-W(a,n))),mx=Math.max(1,...duels.map(o=>W(n,o)+W(o,n)));
+  const mine=photos.filter(p=>p.who===n),around=photos.filter(p=>p.who!==n&&x.pl.some(q=>q.id===p.play));
+  const ch=tim?null:chain(n,"Tim"),d=x.wins-x.exp;
+  const luckT=x.plays<2?`Bei einer einzigen Partie entscheidet auch mal der Zufall. ${x.wins?"Aber ein Sieg ist ein Sieg.":"Für ein Urteil brauchen wir dringend mehr Partien von dir."}`:d>.8?"Das war kein Zufall mehr, das war richtig stark.":d>0?"Du hast etwas mehr geholt, als der Zufall dir zugestanden hätte.":x.wins?"Ein bisschen Würfelpech war also dabei.":"Das Glück schuldet dir eindeutig noch etwas.";
+  const best=x.pl.slice().sort((a,b)=>{const q=p=>{const m=p.players.find(y=>y.name===n);return p.team?(m.win?1:0):(p.players.length-m.place)/(p.players.length-1);};return q(b)-q(a)||a.team-b.team||b.d-a.d;})[0],bm=best.players.find(y=>y.name===n);
+  const num=(b,s)=>`<div class="num"><b>${b}</b><span>${s}</span></div>`;
+  return `<div class="top"><button type="button" data-go="">‹ Der ganze Tag</button><b>27.12.2026</b></div>
+  <header class="phero"><div><span class="when">Dein Marathon-Rückblick</span><h1 class="pname">${n}</h1></div>
+   <div class="ptitle">${ic(t.icon)}<div><h2>${t.title}</h2><p>${t.why}</p></div></div></header>
+  <section class="brief">${t.brief.map(p=>`<p>${esc(p)}</p>`).join("")}<p class="sig">${tim?"Deine Spielerunde":"Dein Tim"}</p></section>
+  <section class="sec"><h2>Dein Tag in Zahlen</h2><div class="nums">
+   ${x.points?num(x.rank+".",`Platz in der Gesamtwertung von ${NAMES.length}, mit ${pl(x.points,"Punkt","Punkten")}`)+num(x.wins,`${x.wins===1?"Sieg":"Siege"} in ${pl(x.plays,"Partie","Partien")}`):num(x.plays,x.plays===1?"Partie, mittendrin im Getümmel":"Partien, mittendrin im Getümmel")+num(new Set(x.pl.map(p=>p.game)).size,new Set(x.pl.map(p=>p.game)).size===1?"Spiel ausprobiert":"verschiedene Spiele ausprobiert")}${num(B.fmtDurShort(x.time)+" h","Spielzeit"+(x.net<x.time?`, davon einiges doppelt: echte Zeit am Tisch waren ${hm(x.net)}`:" am Tisch"))}${num(mates.length,mates.length===1?"Mensch, mit dem du gespielt hast":"Menschen, mit denen du gespielt hast")}</div>
+   <div class="box sec">${timeline(n)}<div class="read" data-read>Tipp auf einen Balken für die Einzelheiten.</div>${gLegend(x.pl)}</div></section>
+  <section class="sec"><h2>${x.plays===1?"Deine Partie":"Deine Partien"}</h2><div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))">${x.pl.map(p=>{const m=p.players.find(y=>y.name===n);return `<article class="box"><div class="evh">${cover(p.game)}<div><span class="when">${p.start} Uhr, ${dur(p.d)}</span><h3 style="font-size:27px">${esc(kurz(p.game))}</h3><p style="margin:5px 0 0">${p.team?(m.win?"Gewonnen im Team":"Im Team verloren"):m.place===1?"Gewonnen!":`Platz ${m.place} von ${p.players.length}`}</p></div></div>${results(p,n)}</article>`;}).join("")}</div></section>
+  <div class="two">
+   <section class="sec"><h2>Dein bester Moment</h2><div class="box sec"><div class="evh">${cover(best.game)}<div><h3 style="font-size:28px">${esc(kurz(best.game))}</h3><p style="margin:6px 0 0">${best.team?(bm.win?`Sieg im Team mit ${und(best.players.filter(y=>y.win&&y.name!==n).map(y=>y.name))}.`:`${dur(best.d)} Teamarbeit mit ${und(best.players.filter(y=>!y.win&&y.name!==n).map(y=>y.name))}. Verloren, aber gemeinsam.`):bm.place===1?`Sieg gegen ${und(best.players.filter(y=>y.name!==n).map(y=>y.name))}.`:bm.place<best.players.length?`Platz ${bm.place}, vor ${und(best.players.filter(y=>y.place>bm.place).map(y=>y.name))}.`:`${dur(best.d)} in bester Gesellschaft mit ${und(best.players.filter(y=>y.name!==n).map(y=>y.name))}.`}</p></div></div></div></section>
+   <section class="sec"><h2>Können oder Glück?</h2><div class="box"><p style="margin:0">Bei reinem Zufall wären für dich <b>${half(x.exp)} ${half(x.exp)==="1,0"?"Sieg":"Siege"}</b> zu erwarten gewesen. Geholt hast du <b>${x.wins}</b>. ${luckT}</p></div></section>
+   <section class="sec"><h2>Deine Tischnachbarn</h2><div class="box"><p style="margin:0 0 12px">Die meiste Zeit hast du mit <b>${esc(mates[0])}</b> verbracht: ${dur(togT[n][mates[0]])} in ${pl(G2(n,mates[0]),"Partie","Partien")}.</p><div class="res" style="margin:0">${mates.map(o=>`<span style="border:2.5px solid #111;padding:2px 9px;font-size:15px">${o}, ${dur(togT[n][o])}</span>`).join("")}</div></div></section>
+   ${tim?`<section class="sec"><h2>Vor dir gelandet</h2><div class="box"><p style="margin:0 0 12px">Nur vier Gäste haben es an diesem Tag geschafft:</p><div class="chain">${NAMES.filter(o=>W(o,"Tim")).map(o=>`<b>${o}</b>`).join("")}</div></div></section>`
+   :`<section class="sec"><h2>${ch?"So hast du Tim besiegt":"Du und Tim"}</h2><div class="box">${ch?(ch.length===2?`<p style="margin:0 0 12px">Ganz direkt, ohne Umwege:</p>`:`<p style="margin:0 0 12px">Über Ecken zählt auch! Wer jemanden schlägt, der Tim geschlagen hat, hat irgendwie auch Tim geschlagen:</p>`)+`<div class="chain">${ch.map((c,i)=>(i?`<span>schlägt</span>`:"")+`<b>${c}</b>`).join("")}</div>`:G2(n,"Tim")?`<p style="margin:0">Ihr habt ${pl(G2(n,"Tim"),"Partie","Partien")} zusammen gespielt, das macht ${dur(togT[n].Tim)} an einem Tisch. ${W("Tim",n)?"Eine Revanche steht dir jederzeit zu.":"Und zwar im selben Team!"}</p>`:`<p style="margin:0">Ihr habt euch knapp verpasst: keine einzige gemeinsame Partie. Tim schuldet dir also ein Spiel, und du darfst es aussuchen.</p>`}</div></section>`}
+  </div>
+  ${duels.some(o=>W(n,o))?`<section class="sec"><h2>Deine direkten Duelle</h2><div class="box sec"><div class="duel">${duels.map(o=>{const a=W(n,o),b=W(o,n);return `<span>${o}</span><span class="bar2" role="img" aria-label="${a} zu ${b}" style="width:${(a+b)/mx*100}%">${a?`<i style="flex:${a}"></i>`:""}${b?`<u style="flex:${b}"></u>`:""}</span><b>${a} : ${b}</b>`;}).join("")}</div><p class="hint">Grün: So oft bist du vor dieser Person gelandet. Rot: So oft war es umgekehrt. Im selben Team zählt nicht.</p></div></section>`:""}
+  ${mine.length?`<section class="sec"><h2>${mine.length===1?"Dein Foto":"Deine Fotos"}</h2><div class="pols">${mine.map(photo).join("")}</div></section>`:""}
+  ${around.length?`<section class="sec"><h2>Bilder aus deinen Partien</h2><p class="sub">Von anderen geknipst, während deine Spiele liefen.</p><div class="pols">${around.map(photo).join("")}</div></section>`:""}
+  <section class="box sec" style="background:#ffcc00"><h2 style="color:#ff3d3d">Und jetzt?</h2><div class="btns"><button class="btn" type="button" data-go="">Der ganze Tag</button><button class="btn y" type="button" id="share">Meinen Rückblick teilen</button><a class="btn y" href="fotos.html">Fotos hochladen</a></div><p class="hint" id="shm" role="status"></p><p style="margin:0">Oder schau bei den anderen vorbei:</p>${picker(n)}</section>`;
+}
+
+/* ---------- Ablauf ---------- */
+const app=$("#app");let view="";
+const want=()=>{const g=(new URLSearchParams(location.search).get("g")||"").trim().toLowerCase();return NAMES.find(n=>n.toLowerCase()===g)||"";};
+function drawRace(){const r=$("#race");if(!r)return;r.innerHTML=race();$("#rl").innerHTML=RACE.map(n=>`<button type="button" class="${raceOn.has(n)?"on":""}" aria-pressed="${raceOn.has(n)}" data-race="${n}"><i style="--c:${COL[n]}"></i>${n}</button>`).join("");}
+function render(){view=want();app.innerHTML=view?personPage(view):allPage();document.title=(view?view+"s Rückblick":"Rückblick")+" · Tims Brettspielmarathon";drawRace();
+  app.querySelectorAll("img.cov").forEach(i=>i.addEventListener("error",()=>{const s=document.createElement("span");s.className="cov covx";s.textContent=i.dataset.g;i.replaceWith(s);},{once:true}));}
+let wasSm=sm();addEventListener("resize",()=>{if(sm()!==wasSm){wasSm=sm();const y=scrollY;render();window.scrollTo({top:y,behavior:"instant"});}});
+function go(n){history.pushState({},"",location.pathname+(n?"?g="+encodeURIComponent(n):""));render();window.scrollTo({top:0,behavior:"instant"});}
+window.addEventListener("popstate",()=>{closeLb();render();});
+app.addEventListener("click",e=>{const q=s=>e.target.closest(s);let b;
+  if(b=q("[data-ph]"))return openLb(b.dataset.ph,b);
+  if(b=q("[data-race]")){const n=b.dataset.race;raceOn.has(n)?raceOn.delete(n):raceOn.add(n);drawRace();$(`[data-race="${n}"]`).focus();return;}
+  if(b=q("[data-tip]")){b.closest(".box").querySelector("[data-read]").textContent=b.dataset.tip;return;}
+  if(b=q("[data-a]")){const x=b.dataset.a,y=b.dataset.b,w=W(x,y),l=W(y,x),n=G2(x,y);app.querySelectorAll(".mx .on").forEach(z=>z.classList.remove("on"));b.classList.add("on");
+    $("#mxr").textContent=`${x} gegen ${y}: ${w} zu ${l}. Zusammen am Tisch bei ${und([...new Set(P.filter(p=>[x,y].every(k=>p.players.some(q=>q.name===k))).map(p=>kurz(p.game)))])}${n>w+l?`, davon ${pl(n-w-l,"Partie","Partien")} im selben Team`:""}.`;return;}
+  if(b=q("#share")){const u=location.href,m=$("#shm");if(navigator.share){navigator.share({title:document.title,url:u}).catch(()=>{});}else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>m.textContent="Link kopiert!",()=>m.textContent=u);else m.textContent=u;return;}
+  if(b=q("[data-go]"))go(b.dataset.go);});
+const lb=$("#lb");let li=0,lf=null,set=[];
+function showLb(){const p=photos.find(q=>q.id===set[li]);if(!p)return closeLb();$("#lbi").src=B.photoUrl(p.id,1600);$("#lbi").alt=p.cap||"Foto von "+p.who;$("#lbt").textContent=`${p.cap?p.cap+" · ":""}${p.who}${p.t?`, ${p.t} Uhr`:""} (${li+1}/${set.length})`;$("#lbdl").href="https://drive.google.com/file/d/"+encodeURIComponent(p.id)+"/view";}
+function openLb(id,el){lf=el;set=photos.map(p=>p.id);li=Math.max(0,set.indexOf(id));showLb();lb.classList.add("go");document.body.style.overflow="hidden";$("#lbx").focus();}
+function closeLb(){lb.classList.remove("go");document.body.style.overflow="";if(lf&&lf.isConnected)lf.focus({preventScroll:true});}
+const step=d=>{li=(li+d+set.length)%set.length;showLb();};
+$("#lbx").onclick=closeLb;$("#lbp").onclick=()=>step(-1);$("#lbn").onclick=()=>step(1);
+lb.addEventListener("click",e=>{if(e.target.id==="lbim")closeLb();});
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("go"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1);
+  if(e.key==="Tab"){const f=[...lb.querySelectorAll("a,button")],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();}});
+let tx=null;$("#lbim").addEventListener("touchstart",e=>{tx=e.touches.length===1?e.touches[0].clientX:null;},{passive:true});$("#lbim").addEventListener("touchend",e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>45)step(d<0?1:-1);});
+render();
+// Spaeter hochgeladene oder ausgeblendete Fotos live uebernehmen, der Rest der Seite ist fest gespeichert
+B.loadState("rueckblick").then(st=>{const T0=+new Date("2026-12-27T06:00:00+01:00"),live=(st.photos||[]).filter(p=>p.ts>=T0);if(!live.length)return;
+  const old={};photos.forEach(p=>old[p.id]=p);
+  const nu=live.sort((a,b)=>a.ts-b.ts).map(p=>old[p.id]||{id:p.id,who:NAMES.find(n=>n.toLowerCase()===String(p.name).toLowerCase())||p.name,cap:p.caption||"",t:p.ts<T0+24*3600e3?new Date(p.ts).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Berlin"}):""});
+  if(nu.map(p=>p.id).join()===photos.map(p=>p.id).join())return;photos=nu;
+  if(!lb.classList.contains("go")){const y=scrollY;render();window.scrollTo({top:y,behavior:"instant"});}}).catch(()=>{});
+
+})();
+</script>
+</body>
+</html>

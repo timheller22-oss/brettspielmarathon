@@ -1,0 +1,415 @@
+{
+ "hinweis": "Endstand Tims Brettspielmarathon, 27.12.2026, ohne persoenliche Codes",
+ "partien": [
+  {
+   "id": "abcb5167",
+   "game": "Dune Imperium",
+   "start": "08:09",
+   "end": "09:40",
+   "team": false,
+   "spontan": false,
+   "players": [
+    {
+     "name": "Tim",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Marlene",
+     "place": 2,
+     "win": false
+    },
+    {
+     "name": "Ruben",
+     "place": 3,
+     "win": false
+    }
+   ]
+  },
+  {
+   "id": "0c7b9a64",
+   "game": "Unmatched Legends Volume 2",
+   "start": "10:50",
+   "end": "12:03",
+   "team": true,
+   "spontan": false,
+   "players": [
+    {
+     "name": "Marc",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Robin",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Fabi",
+     "place": 2,
+     "win": false
+    },
+    {
+     "name": "Tim",
+     "place": 2,
+     "win": false
+    }
+   ]
+  },
+  {
+   "id": "309a3214",
+   "game": "Ganz schön clever",
+   "start": "11:09",
+   "end": "11:46",
+   "team": false,
+   "spontan": true,
+   "players": [
+    {
+     "name": "Marlene",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Ruben",
+     "place": 2,
+     "win": false
+    }
+   ]
+  },
+  {
+   "id": "710778b1",
+   "game": "Terraforming Mars",
+   "start": "12:25",
+   "end": "16:34",
+   "team": false,
+   "spontan": false,
+   "players": [
+    {
+     "name": "Tim",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Sven",
+     "place": 2,
+     "win": false
+    },
+    {
+     "name": "Marc",
+     "place": 3,
+     "win": false
+    },
+    {
+     "name": "Ruben",
+     "place": 4,
+     "win": false
+    }
+   ]
+  },
+  {
+   "id": "53f0c106",
+   "game": "Arche Nova",
+   "start": "12:26",
+   "end": "15:42",
+   "team": false,
+   "spontan": false,
+   "players": [
+    {
+     "name": "Lena",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Maik",
+     "place": 2,
+     "win": false
+    },
+    {
+     "name": "Tim",
+     "place": 3,
+     "win": false
+    },
+    {
+     "name": "Alisa",
+     "place": 4,
+     "win": false
+    }
+   ]
+  },
+  {
+   "id": "13945385",
+   "game": "Fantastische Reiche",
+   "start": "16:08",
+   "end": "16:29",
+   "team": false,
+   "spontan": false,
+   "players": [
+    {
+     "name": "Lena",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Marlene",
+     "place": 2,
+     "win": false
+    },
+    {
+     "name": "Marius",
+     "place": 3,
+     "win": false
+    },
+    {
+     "name": "Jana",
+     "place": 4,
+     "win": false
+    }
+   ]
+  },
+  {
+   "id": "0db688ab",
+   "game": "Captain Sonar",
+   "start": "16:56",
+   "end": "17:14",
+   "team": true,
+   "spontan": false,
+   "players": [
+    {
+     "name": "Maik",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Ruben",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Sven",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Tim",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Marc",
+     "place": 2,
+     "win": false
+    },
+    {
+     "name": "Marie",
+     "place": 2,
+     "win": false
+    },
+    {
+     "name": "Marius",
+     "place": 2,
+     "win": false
+    }
+   ]
+  },
+  {
+   "id": "283eb1bc",
+   "game": "Azul",
+   "start": "17:09",
+   "end": "17:46",
+   "team": false,
+   "spontan": false,
+   "players": [
+    {
+     "name": "Lena",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Alisa",
+     "place": 2,
+     "win": false
+    },
+    {
+     "name": "Marlene",
+     "place": 3,
+     "win": false
+    },
+    {
+     "name": "Jana",
+     "place": 4,
+     "win": false
+    }
+   ]
+  },
+  {
+   "id": "2cf943c3",
+   "game": "Captain Sonar",
+   "start": "17:21",
+   "end": "17:53",
+   "team": true,
+   "spontan": false,
+   "players": [
+    {
+     "name": "Maik",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Ruben",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Sven",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Tim",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Marc",
+     "place": 2,
+     "win": false
+    },
+    {
+     "name": "Marie",
+     "place": 2,
+     "win": false
+    },
+    {
+     "name": "Marius",
+     "place": 2,
+     "win": false
+    },
+    {
+     "name": "Max",
+     "place": 2,
+     "win": false
+    }
+   ]
+  },
+  {
+   "id": "f7da313f",
+   "game": "Mischwald",
+   "start": "18:18",
+   "end": "19:59",
+   "team": false,
+   "spontan": false,
+   "players": [
+    {
+     "name": "Maik",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Marius",
+     "place": 2,
+     "win": false
+    },
+    {
+     "name": "Alisa",
+     "place": 3,
+     "win": false
+    },
+    {
+     "name": "Ruben",
+     "place": 4,
+     "win": false
+    },
+    {
+     "name": "Jana",
+     "place": 5,
+     "win": false
+    }
+   ]
+  },
+  {
+   "id": "54d3e5a9",
+   "game": "Mischwald Dartmoor",
+   "start": "18:18",
+   "end": "19:14",
+   "team": false,
+   "spontan": false,
+   "players": [
+    {
+     "name": "Tim",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Lena",
+     "place": 2,
+     "win": false
+    },
+    {
+     "name": "Lukas",
+     "place": 3,
+     "win": false
+    },
+    {
+     "name": "Christian",
+     "place": 4,
+     "win": false
+    },
+    {
+     "name": "Sara",
+     "place": 5,
+     "win": false
+    }
+   ]
+  },
+  {
+   "id": "3e5c64ac",
+   "game": "Mischwald Dartmoor",
+   "start": "19:15",
+   "end": "20:10",
+   "team": false,
+   "spontan": false,
+   "players": [
+    {
+     "name": "Christian",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Sara",
+     "place": 2,
+     "win": false
+    }
+   ]
+  },
+  {
+   "id": "13677b86",
+   "game": "Great Western Trail",
+   "start": "20:34",
+   "end": "23:45",
+   "team": false,
+   "spontan": false,
+   "players": [
+    {
+     "name": "Tim",
+     "place": 1,
+     "win": true
+    },
+    {
+     "name": "Christian",
+     "place": 2,
+     "win": false
+    },
+    {
+     "name": "Marlene",
+     "place": 3,
+     "win": false
+    },
+    {
+     "name": "Sven",
+     "place": 4,
+     "win": false
+    }
+   ]
+  }
+ ]
+}
