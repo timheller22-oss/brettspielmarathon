@@ -76,13 +76,6 @@ h1{font-size:clamp(50px,11vw,104px);color:#ff3d3d;-webkit-text-stroke:2.4px #111
 .leg i{width:13px;height:13px;border:2px solid #111;border-radius:50%;background:var(--c)}
 .leg button:not(.on){background:#e9eef2;color:#555}.leg button:not(.on) i{background:#fff}
 .read{background:#fff3b0;border:2.5px solid #111;padding:9px 12px;font-size:15px;min-height:42px;line-height:1.35}
-.mx{border-collapse:separate;border-spacing:3px;font-size:14px;margin:0 auto}
-.mx th{font-weight:700;padding:0 4px;text-align:right;white-space:nowrap;position:sticky;left:0;background:#fff;z-index:1}
-.mx thead th{position:static;height:76px;vertical-align:bottom;padding:0;text-align:left}
-.mx thead span{display:block;width:30px;transform-origin:left bottom;transform:translateX(18px) rotate(-55deg)}
-.mx td{padding:0}
-.mx td button,.mx td span{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;font-size:15px;padding:0;background:#eef2f5}
-.mx td button{border:2px solid #111}.mx td button.on{outline:3px solid #111;outline-offset:1px}
 /* Chronik */
 .chron{display:flex;flex-direction:column;gap:26px;position:relative;padding-left:30px}
 .chron:before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:8px;background:#fff;border:3px solid #111}
@@ -126,15 +119,9 @@ h1{font-size:clamp(50px,11vw,104px);color:#ff3d3d;-webkit-text-stroke:2.4px #111
 .ptitle p{margin:5px 0 0;line-height:1.35}
 .brief{background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111;padding:22px 20px;font-size:18px;line-height:1.55}
 .brief p{margin:0 0 14px;max-width:62ch}.brief p:last-child{margin:0}
-.brief .sig{font:400 28px/1 Bangers,Impact,sans-serif;letter-spacing:.03em}
-.two{display:grid;gap:20px}
+.two{display:grid;gap:38px 20px}
+[data-net]:focus{outline:none}[data-net]:focus-visible circle:nth-child(2){stroke-width:6}
 @media(min-width:820px){.two{grid-template-columns:1fr 1fr}}
-.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.chain b{border:3px solid #111;background:#ffcc00;padding:5px 11px 3px;font:400 23px/1.05 Bangers,Impact,sans-serif;letter-spacing:.03em}
-.chain span{font-size:14px}
-.duel{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:15px}
-.duel .bar2{display:flex;height:24px;border:2.5px solid #111;background:#fff}
-.duel .bar2 i{background:#2e9e5b}.duel .bar2 u{background:#ff8a7a}.duel .bar2 s{background:#dfe5ec}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;background:#ff3d3d;color:#fff;-webkit-text-stroke:1px #111;paint-order:stroke fill;border:3px solid #111;box-shadow:4px 4px 0 #111;padding:11px 18px 9px;font:400 25px/1.05 Bangers,Impact,sans-serif;letter-spacing:.04em;text-decoration:none}
 .btn.y{background:#ffcc00;color:#111;-webkit-text-stroke:0}
@@ -170,80 +157,46 @@ R("3e5c64ac","Mischwald Dartmoor","19:15","20:10",0,0,"Christian:1,Sara:2"),
 R("13677b86","Great Western Trail","20:34","23:45",0,0,"Tim:1,Christian:2,Marlene:3,Sven:4")]};
 // Titel, Begruendung und persoenlicher Brief. Alles aus den Daten des Tages belegt.
 const T={
-Tim:{title:"Marathon-Champion",icon:"aw:Marathon-Champion",why:"20 Punkte und 6 Siege aus 8 Partien. Niemand war näher am Sieg, und niemand war öfter dran.",
- brief:["Happy Birthday, Tim! Um 8:09 Uhr hast du mit Dune eröffnet und gewonnen. Um 23:45 Uhr hast du mit Great Western Trail aufgehört und gewonnen. Am Ende waren es fünf Siege in Folge.",
- "Dein verrücktester Moment: Von 12:26 bis 15:42 Uhr hast du Terraforming Mars und Arche Nova gleichzeitig gespielt. Den Mars hast du dabei gewonnen, im Zoo bist du immerhin Dritter geworden.",
- "Mit 15 von 16 Gästen hast du an einem Tisch gesessen. Nur mit Jana hat es nicht geklappt. Da ist also noch eine Partie offen."]},
+Tim:{title:"Marathon-Champion",icon:"aw:Marathon-Champion",why:"Die meisten Punkte bei den meisten Partien: acht waren es insgesamt.",
+ text:["Eröffnet wurde mit Dune um 8:09 Uhr, beendet mit Great Western Trail um 23:45 Uhr. Mit acht Partien warst du am häufigsten dran, zwischendurch sogar an zwei Tischen gleichzeitig: Terraforming Mars und Arche Nova liefen über drei Stunden parallel.", "Mit 15 von 16 Gästen hast du mindestens einmal zusammen gespielt. Nur mit Jana steht die erste Partie noch aus. Sechs Siege in acht Partien sind mehr, als statistisch zu erwarten wären, nämlich knapp drei."]},
 Lena:{title:"Spielkönigin",icon:"aw:Spielkönig",why:"94 % Leistungsquote: drei Siege, einmal Platz 2. Besser war im Schnitt niemand.",
- brief:["Liebe Lena, vier Partien, drei Siege, ein zweiter Platz. Schlechter als Zweite warst du den ganzen Tag nicht. Das hat bei so vielen Partien sonst nur Maik geschafft, und gegen den hast du Arche Nova gewonnen.",
- "Du hast den besten Zoo gebaut, das stärkste Fantasiereich gesammelt und die schönsten Fliesen gelegt, alles hintereinander. Erst im Dartmoor war Schluss, und da fehlte nur ein Platz.",
- "Dazu kommen drei Fotos für die Fotowand. Danke, dass du so viel vom Tag mitgenommen und mitgegeben hast!"]},
+ text:["Arche Nova, Fantastische Reiche und Azul: drei Siege hintereinander. Im Dartmoor kam dann noch ein zweiter Platz dazu. Schlechter lief es in keiner deiner vier Partien.", "Rein statistisch wäre bei diesen Runden etwa ein Sieg zu erwarten gewesen. Es wurden drei. Nebenbei sind noch drei Fotos für die Fotowand entstanden."]},
 Maik:{title:"Hattrick-Held",icon:"aw:Seriensieger",why:"Drei Siege in Folge: zweimal Captain Sonar, dann Mischwald.",
- brief:["Lieber Maik, du hast bei Arche Nova mit Platz 2 angefangen und danach einfach nicht mehr verloren. Zweimal hast du mit der Sonar-Crew das andere U-Boot versenkt, dann hast du dir noch den Mischwald geholt.",
- "Mit 92 % Leistungsquote liegst du hauchdünn hinter Lena. Und du gehörst zu den vier Menschen, die an diesem Tag vor mir gelandet sind.",
- "Im Gesamtstand hat dich nur der Gastgeber überholt. Der hatte allerdings doppelt so viele Partien. Danke für einen richtig starken Tag!"]},
+ text:["Los ging es mit über drei Stunden Arche Nova und Platz 2. Danach folgten drei Siege am Stück: zweimal mit der Crew bei Captain Sonar und zum Abschluss im Mischwald.", "Statistisch wären in deinen vier Partien ein bis zwei Siege zu erwarten gewesen. Mit dreien liegst du deutlich darüber. In der Gesamtwertung reichte das für Platz 2."]},
 Sven:{title:"Langstreckenspieler",icon:"st:Längste Partie",why:"Im Schnitt 2 h 03 min pro Partie. So lange Spiele hatte sonst niemand.",
- brief:["Lieber Sven, du hast dir die dicken Brocken ausgesucht: 4 h 09 min Terraforming Mars und 3 h 11 min Great Western Trail. Das waren zwei der drei längsten Partien des Tages.",
- "Auf dem Mars bist du Zweiter geworden, und unter Wasser hast du mit deiner Crew beide Runden gewonnen. Außerdem warst du bis zum letzten Zug um 23:45 Uhr dabei.",
- "Mit niemandem habe ich länger am Tisch gesessen als mit dir: 8 h 10 min. Danke für deine Ausdauer!"]},
+ text:["Zwei der drei längsten Partien des Tages waren deine: gut vier Stunden Terraforming Mars mit Platz 2 und über drei Stunden Great Western Trail.", "Dazwischen ging es für zwei Runden unter Wasser, beide Male mit der Siegercrew. Beim letzten Zug um 23:45 Uhr warst du immer noch am Tisch."]},
 Ruben:{title:"Sitzfleisch",icon:"aw:Sitzfleisch",why:"8 h 48 min am Tisch und 6 Partien. Mehr hat kein anderer Gast geschafft.",
- brief:["Lieber Ruben, deine Buchung vom 3. November um 23:41 Uhr ist die früheste im ganzen Plan. Und du warst dann auch wirklich um 8:09 Uhr bei der ersten Partie dabei.",
- "Danach kamen noch fünf weitere. Zwischendurch hast du mit Marlene spontan Ganz schön clever ausgepackt, die einzige ungeplante Partie des Tages. Mit der Sonar-Crew hast du zweimal gewonnen.",
- "Und dein Foto „Lasset die Spiele beginnen!“ hat die Fotowand eröffnet. Danke, dass du vom ersten Kaffee an dabei warst!"]},
+ text:["Deine Buchung vom 3. November um 23:41 Uhr ist die früheste im ganzen Plan, und bei der ersten Partie um 8:09 Uhr warst du dabei. Fünf weitere folgten, mehr als bei jedem anderen Gast.", "Mit Marlene kam Ganz schön clever auf den Tisch, die einzige ungeplante Partie des Tages. Bei Captain Sonar gab es zwei Siege mit der Crew. Und dein Foto „Lasset die Spiele beginnen!“ war das erste auf der Fotowand."]},
 Marlene:{title:"Catering-Award",icon:"aw:Catering-Award",why:"Für die beste Verpflegung des Tages. Und nebenbei fünf Partien gespielt.",
- brief:["Liebe Marlene, um 12:01 Uhr gehörten dir alle vier Awards auf dem Fernseher: Catering, Champion, Spielkönig und Sitzfleisch. Es gibt ein Beweisfoto.",
- "Du warst bei der ersten und bei der letzten Partie dabei, hast fünf verschiedene Spiele gespielt und bei Ganz schön clever gewonnen. Dazwischen kam der „Nächste Gang“ mit dem großen Nudelsalat.",
- "Ohne dich hätte dieser Tag weder funktioniert noch geschmeckt. Danke, danke, danke!"]},
+ text:["Fünf Partien, fünf verschiedene Spiele, dabei vom ersten bis zum letzten Zug des Tages. Bei Ganz schön clever gab es den Sieg, bei Dune und Fantastische Reiche jeweils Platz 2.", "Um 12:01 Uhr gehörten dir alle vier Awards auf dem Fernseher, das Beweisfoto hängt an der Fotowand. Und ganz nebenbei kam der „Nächste Gang“ mit dem großen Nudelsalat."]},
 Christian:{title:"Comeback-Kid",icon:"st:Comeback-Kid",why:"Im ersten Dartmoor Platz 4, im zweiten direkt Platz 1.",
- brief:["Lieber Christian, die erste Runde Mischwald Dartmoor lief mit Platz 4 noch nicht nach Plan. Also hast du eine Minute später die nächste gestartet und gewonnen.",
- "Danach kam noch Great Western Trail: 3 h 11 min lang Rinder treiben, bis kurz vor Mitternacht. Am Ende warst du Zweiter von vier.",
- "Vom vierten Platz zu Sieg und Silber, das ist die schönste Steigerung des Tages. Danke, dass du bis zum Schluss geblieben bist!"]},
+ text:["Die erste Runde Mischwald Dartmoor endete auf Platz 4. Eine Minute später lief schon die nächste, und die ging an dich.", "Danach folgte noch Great Western Trail: über drei Stunden Rinder treiben bis kurz vor Mitternacht, am Ende Platz 2 von 4."]},
 Alisa:{title:"Hoffotografin",icon:"hi:camera",why:"Drei Fotos für die Fotowand, darunter beide Bilder vom großen U-Boot-Duell.",
- brief:["Liebe Alisa, dass es von Captain Sonar so tolle Bilder gibt, verdanken wir dir. Man sieht richtig, wie konzentriert an beiden Seiten der Sichtschirme gerätselt wurde.",
- "Gespielt hast du auch reichlich: über drei Stunden Arche Nova, dann Azul mit Platz 2 und zum Abschluss Mischwald mit Platz 3.",
- "Danke für deinen Blick für die schönen Momente!"]},
+ text:["Über drei Stunden Arche Nova, danach Azul mit Platz 2 und zum Abschluss Mischwald mit Platz 3 von 5.", "Dazwischen blieb Zeit zum Fotografieren: Drei Bilder an der Fotowand sind von dir, darunter beide Aufnahmen vom U-Boot-Duell."]},
 Marius:{title:"Netzwerker",icon:"st:Unzertrennlich",why:"11 verschiedene Mitspieler in vier Partien. Mehr hatte kein anderer Gast.",
- brief:["Lieber Marius, wenn du dich an einen Tisch gesetzt hast, saß dort fast immer jemand Neues. Elf verschiedene Leute hast du an diesem Tag gegen dich oder in deinem Team gehabt.",
- "Bei Fantastische Reiche bist du Dritter geworden, im Mischwald Zweiter von fünf. Unter Wasser hast du zwei Runden lang tapfer durchgehalten, auch wenn das andere Boot besser gezielt hat.",
- "Danke, dass du den halben Freundeskreis miteinander verbunden hast!"]},
-Marc:{title:"Tim-Bezwinger",icon:"aw:Tims Erzfeind",why:"Sieg bei Unmatched, und das gegen Tim. Das gelang nur vier Gästen.",
- brief:["Lieber Marc, den wichtigsten Sieg hast du gleich am Anfang geholt: Bei Unmatched habt ihr, Robin und du, mich und Fabi geschlagen. Nur vier Gäste sind an diesem Tag vor mir gelandet, und du bist einer davon.",
- "Danach hast du mir vier Stunden lang auf dem Mars Gesellschaft geleistet und bist zweimal mit abgetaucht. Insgesamt saßen wir viermal zusammen am Tisch.",
- "Für Captain Sonar fordere ich dich gern zur Revanche heraus. Danke fürs Mitkämpfen!"]},
+ text:["Vier Partien, drei verschiedene Spiele und elf verschiedene Leute am Tisch. So viele Mitspieler hatte kein anderer Gast.", "Die beste Platzierung gab es im Mischwald: Zweiter von fünf. Dazu kamen Platz 3 bei Fantastische Reiche und zwei Tauchgänge mit Captain Sonar."]},
+Marc:{title:"Tim-Bezwinger",icon:"aw:Tims Erzfeind",why:"Sieg bei Unmatched im Team mit Robin, gegen Tim und Fabi.",
+ text:["Der Tag begann mit einem Sieg: Bei Unmatched wart ihr, Robin und du, das stärkere Team.", "Danach ging es für gut vier Stunden auf den Mars, mit Platz 3 am Ende, und anschließend für zwei Runden unter Wasser. Über sechs Stunden Spielzeit kamen so zusammen."]},
 Robin:{title:"Perfekte Bilanz",icon:"st:Allrounder",why:"Eine Partie, ein Sieg, 100 %.",
- brief:["Hallo Robin, effizienter geht es nicht: hinsetzen, Unmatched gewinnen, fertig. 100 % Siegquote, und die konnte dir den ganzen Tag niemand mehr nehmen.",
- "Um 12:08 Uhr stand dein Pokal auf dem Fernseher vor meinem. „Moment für die Geschichtsbücher“ hast du unter das Foto geschrieben. Hiermit ist er offiziell eingetragen.",
- "Danke, dass du da warst. Beim nächsten Mal musst du deinen Titel verteidigen!"]},
+ text:["Eine Partie, ein Sieg: Zusammen mit Marc ging Unmatched an euch. Damit steht deine Siegquote bei glatten 100 %.", "Um 12:08 Uhr stand dein Pokal im Pokalschrank auf dem Fernseher. Das Foto davon trägt den passenden Titel: „Moment für die Geschichtsbücher“."]},
 Lukas:{title:"Moorläufer",icon:"hi:medal",why:"Eine Partie, direkt aufs Treppchen: Platz 3 von 5 im Dartmoor.",
- brief:["Lieber Lukas, eine Partie hat dir gereicht, um in die Medaillenwertung zu kommen. Im Dartmoor bist du Dritter von fünf geworden und hast dabei Christian und Sara hinter dir gelassen.",
- "Christian hat danach die nächste Runde gewonnen. Rechnerisch hast du also den späteren Sieger geschlagen.",
- "Danke, dass du mit uns durchs Moor gezogen bist!"]},
+ text:["Eine Partie, ein Platz auf dem Treppchen: Im Dartmoor wurdest du Dritter von fünf.", "56 Minuten lang ging es durchs englische Moor, und zwar in der größten Dartmoor-Runde des Tages."]},
 Fabi:{title:"Tims Teampartner",icon:"hi:star",why:"Der erste Mensch des Tages, der mit Tim in einem Team gekämpft hat.",
- brief:["Hallo Fabi, bei Unmatched haben wir Seite an Seite gekämpft. 73 Minuten lang haben wir alles gegeben, am Ende hatten Marc und Robin die Nase vorn.",
- "Fürs Protokoll: Das war die einzige Teampartie, die ich an diesem Tag verloren habe. Es kann also unmöglich an mir gelegen haben. An dir natürlich auch nicht.",
- "Danke, dass du mit mir in die Arena gestiegen bist. Diese Rechnung begleichen wir noch!"]},
+ text:["Unmatched, zwei gegen zwei: 73 Minuten lang hast du mit Tim gegen Marc und Robin gekämpft.", "Der Sieg ging an die andere Seite. Dafür warst du bei der ersten Teampartie des Tages dabei."]},
 Jana:{title:"Dreikämpferin",icon:"hi:chart",why:"Drei verschiedene Spiele in unter vier Stunden: Fantastische Reiche, Azul und Mischwald.",
- brief:["Liebe Jana, Karten sammeln, Fliesen legen, Bäume pflanzen: Du hast in weniger als vier Stunden drei völlig verschiedene Spiele gespielt.",
- "Die Punkte waren an diesem Tag nicht auf deiner Seite, dafür hältst du einen ganz eigenen Rekord: Du bist der einzige Gast, mit dem ich keine einzige Partie gespielt habe. Ich habe dich also nie geschlagen.",
- "Das holen wir nach, versprochen. Danke, dass du dabei warst!"]},
+ text:["Karten sammeln, Fliesen legen, Bäume pflanzen: Fantastische Reiche, Azul und Mischwald in weniger als vier Stunden, drei völlig verschiedene Spiele.", "Sechs verschiedene Leute saßen dabei mit dir am Tisch. Nur eine Partie mit Tim hat sich nicht ergeben, die steht also noch aus."]},
 Marie:{title:"Tiefsee-Matrosin",icon:"hi:play",why:"Beide Runden Captain Sonar mitgetaucht, insgesamt 50 Minuten unter Wasser.",
- brief:["Liebe Marie, du bist zweimal mit abgetaucht. In der ersten Runde wart ihr zu dritt gegen vier, und trotzdem ging es gleich noch einmal los.",
- "Die Treffer haben leider die anderen gelandet. Die zweite Runde hat aber schon fast doppelt so lange gedauert wie die erste: 32 statt 18 Minuten. Der Trend stimmt also.",
- "Danke für deinen Einsatz unter Wasser. Beim nächsten Mal versenkt ihr uns!"]},
+ text:["Zwei Runden Captain Sonar, zusammen 50 Minuten unter Wasser. In der ersten wart ihr nur zu dritt gegen vier.", "In der zweiten kam Verstärkung, und das Boot hielt gleich 32 statt 18 Minuten durch."]},
 Max:{title:"Nummer acht",icon:"hi:rank",why:"Erst mit ihm war die Sonar-Crew komplett: vier gegen vier.",
- brief:["Lieber Max, in der ersten Runde Captain Sonar fehlte noch jemand. In der zweiten warst du da, und plötzlich war es ein echtes Duell: vier gegen vier.",
- "Mit dir hat euer Boot 14 Minuten länger durchgehalten als vorher. Außerdem warst du genau im vollsten Moment des Tages dabei: Ab 17:21 Uhr haben zwölf Leute gleichzeitig gespielt.",
- "Danke, dass du uns vollzählig gemacht hast!"]},
+ text:["Mit dir war die Sonar-Crew komplett: In der zweiten Runde stand es endlich vier gegen vier, und euer Boot hielt 14 Minuten länger durch als vorher.", "Damit warst du auch im vollsten Moment des Tages dabei. Ab 17:21 Uhr spielten zwölf Leute gleichzeitig."]},
 Sara:{title:"Revanche-Königin",icon:"st:Rivalen-Duell",why:"Eine Minute nach dem Ende der ersten Partie saß sie schon in der nächsten.",
- brief:["Liebe Sara, um 19:14 Uhr war die erste Runde Dartmoor vorbei, um 19:15 Uhr lief schon die zweite. Schneller als ihr zwei war niemand zurück im Spiel.",
- "Aus der großen Runde zu fünft wurde ein Duell mit Christian. 55 Minuten nur ihr zwei und das Moor. Gewonnen hat er, aber ohne dich hätte es die Partie nicht gegeben.",
- "Danke für deine Lust auf noch eine Runde. Genau darum ging es an diesem Tag!"]}
+ text:["Um 19:14 Uhr endete die erste Runde Dartmoor, um 19:15 Uhr lief schon die zweite.", "Aus der Runde zu fünft wurde ein Duell mit Christian: 55 Minuten zu zweit im Moor. Insgesamt kamen so fast zwei Stunden Dartmoor zusammen."]}
 };
 const CH={
 "abcb5167":"Draußen ist es noch ruhig, drinnen wird schon um Spice gekämpft. Drei Frühaufsteher eröffnen den Marathon, neun Minuten nach Plan. Nach 91 Minuten steht der erste Sieger fest.",
 "0c7b9a64":"Zwei gegen zwei in der Arena. Marc und Robin schlagen Tim und Fabi und bringen dem Gastgeber seine erste Niederlage des Tages bei.",
 "309a3214":"Nicht geplant, einfach ausgepackt: Während nebenan die Legenden kämpfen, würfeln Marlene und Ruben. Marlene gewinnt und führt um 12:01 Uhr die Rangliste an.",
-"710778b1":"Die längste Partie des Tages: 4 Stunden und 9 Minuten, bis der Mars bewohnbar ist. Tim gewinnt, obwohl er am Nebentisch gleichzeitig einen Zoo leitet.",
+"710778b1":"Die längste Partie des Tages: 4 Stunden und 9 Minuten, bis der Mars bewohnbar ist. Tim spielt nebenbei noch am Zootisch mit.",
 "53f0c106":"Das laut BoardGameGeek zweitbeste Brettspiel der Welt. Lena baut den besten Zoo und startet damit ihre Serie von drei Siegen.",
 "13945385":"Sieben Karten auf der Hand, 21 Minuten Spielzeit. Lena gewinnt schon wieder, Marlene wird Zweite.",
 "0db688ab":"Zwei U-Boote, ein Tisch voller Sichtschirme, kein Zug zum Durchatmen. Vier gegen drei, nach 18 Minuten ist das erste Boot gesunken. Die kürzeste Partie des Tages.",
@@ -252,7 +205,7 @@ const CH={
 "f7da313f":"Fünf Leute, ein Wald, 101 Minuten. Maik gewinnt und macht damit auch seinen Hattrick perfekt.",
 "54d3e5a9":"Am zweiten Tisch geht es ins Moor. Tim gewinnt vor Lena. Nur hier muss sie sich mal hinten anstellen.",
 "3e5c64ac":"Eine Minute Pause, dann gleich nochmal. Diesmal sind Christian und Sara unter sich, und Christian holt sich den Sieg.",
-"13677b86":"Das große Finale. Vier Leute treiben ihre Rinder nach Kansas City, bis 23:45 Uhr. Tim gewinnt die letzte Partie, so wie er schon die erste gewonnen hat."};
+"13677b86":"Das große Finale. Vier Leute treiben ihre Rinder nach Kansas City, bis 23:45 Uhr. Der letzte Sieg des Tages geht an Tim."};
 const PH=[
 ["1EzS9arupGYli3Du-X339ijot2H14WEtb","09:57","Ruben","Lasset die Spiele beginnen!","abcb5167"],
 ["1csEgrSAKh9D_jfJgfNmTIjbrGOzbflko","09:59","Tim","Dune am Morgen, gute Laune inklusive","abcb5167"],
@@ -333,7 +286,6 @@ const NAMES=RK.map(x=>x.name);
 const gw={},tog={},togT={};const inc=(o,a,b,v)=>{(o[a]=o[a]||{})[b]=(o[a][b]||0)+v;};
 P.forEach(p=>p.players.forEach(a=>p.players.forEach(b=>{if(a===b)return;inc(tog,a.name,b.name,1);inc(togT,a.name,b.name,p.d);if(a.place<b.place)inc(gw,a.name,b.name,1);})));
 const W=(a,b)=>(gw[a]||{})[b]||0,G2=(a,b)=>(tog[a]||{})[b]||0;
-function chain(a,b){const Q=[[a]],s=new Set([a]);while(Q.length){const p=Q.shift(),l=p[p.length-1];if(l===b)return p;for(const n of NAMES)if(W(l,n)&&!s.has(n)){s.add(n);Q.push([...p,n]);}}return null;}
 const cover=(g,c)=>CV[g]?`<img class="cov" src="${esc(CV[g])}" alt="" referrerpolicy="no-referrer" loading="lazy" data-g="${esc(kurz(g))}">`:`<span class="cov covx">${esc(g)}</span>`;
 const ic=k=>{const[a,b]=k.split(":");return `<span class="ic" aria-hidden="true">${({aw:AW_SVG,st:ST_SVG,hi:HI}[a]||{})[b]||""}</span>`;};
 let photos=PH.map(p=>({id:p[0],t:p[1],who:p[2],cap:p[3],play:p[4]}));
@@ -358,7 +310,7 @@ const gLegend=ps=>`<div class="leg" aria-hidden="true">${[...new Set(ps.map(p=>p
 const RACE=NAMES.slice(0,11);let raceOn=new Set(["Tim","Maik","Lena","Marlene","Ruben","Sven"]);
 const cum={};RACE.forEach(n=>{let c=0;cum[n]=by[n].pl.slice().sort((a,b)=>a.e-b.e).map(p=>{const me=p.players.find(q=>q.name===n);c+=p.team?(me.win?p.players.filter(q=>!q.win).length:0):p.players.length-me.place;return{t:p.e,c,g:p.game};});});
 function race(){
-  const S=sm(),WD=S?350:900,H=S?340:430,L0=S?24:40,R0=S?64:84,fs=S?13:16,x=t=>L0+(t-480)/(1440-480)*(WD-L0-R0),y=v=>H-34-v/21*(H-60);let o="";
+  const S=true,WD=350,H=340,L0=S?24:40,R0=S?64:84,fs=S?13:16,x=t=>L0+(t-480)/(1440-480)*(WD-L0-R0),y=v=>H-34-v/21*(H-60);let o="";
   for(let v=0;v<=20;v+=5)o+=`<line x1="${L0}" x2="${WD-R0}" y1="${y(v)}" y2="${y(v)}" stroke="#cfd8df" stroke-width="2"/><text x="${L0-6}" y="${y(v)+5}" font-size="${fs}" text-anchor="end">${v}</text>`;
   for(let h=8;h<=24;h+=S?4:2)o+=`<text x="${x(h*60)}" y="${H-8}" font-size="${fs}" text-anchor="middle">${h}</text>`;
   const lab=[];RACE.filter(n=>raceOn.has(n)).reverse().forEach(n=>{let d=`M${x(480)} ${y(0)}`,l=0;cum[n].forEach(q=>{d+=`H${x(q.t)}V${y(q.c)}`;l=q.c;});d+=`H${x(1440)}`;
@@ -369,12 +321,6 @@ function race(){
   lab.forEach(l=>o+=`<text x="${WD-R0+7}" y="${l.y+5}" font-size="${S?13:17}" fill="${COL[l.n]}">${l.n}</text>`);
   return `<div class="scroll"><svg class="chart" viewBox="0 0 ${WD} ${H}" role="img" aria-label="Punkteverlauf über den Tag">${o}</svg></div>`;
 }
-function luck(){
-  const L=NAMES.filter(n=>by[n].plays>1).sort((a,b)=>(by[b].wins-by[b].exp)-(by[a].wins-by[a].exp)),S=sm(),WD=S?350:620,rh=34,H=L.length*rh+46,L0=S?88:108,x=v=>L0+v/6*(WD-L0-14);let o="";
-  for(let v=0;v<=6;v++)o+=`<line x1="${x(v)}" x2="${x(v)}" y1="28" y2="${H-6}" stroke="#cfd8df" stroke-width="2"/><text x="${x(v)}" y="19" font-size="16" text-anchor="middle">${v}</text>`;
-  L.forEach((n,i)=>{const q=by[n],y=28+i*rh+rh/2,up=q.wins>=q.exp;o+=`<text x="${L0-18}" y="${y+5}" font-size="${S?14:16}" text-anchor="end">${n}</text><line x1="${x(q.exp)}" x2="${x(q.wins)}" y1="${y}" y2="${y}" stroke="${up?"#2e9e5b":"#ff8a7a"}" stroke-width="9"/><circle cx="${x(q.exp)}" cy="${y}" r="7" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="${x(q.wins)}" cy="${y}" r="10" fill="${up?"#2e9e5b":"#ff8a7a"}" stroke="#111" stroke-width="3"/>`;});
-  return `<svg class="chart" viewBox="0 0 ${WD} ${H}" role="img" aria-label="Erwartete und tatsächliche Siege">${o}</svg>`;
-}
 function plan(){
   const L=P.filter(p=>PL[p.id]).sort((a,b)=>a.s-b.s),S=sm(),WD=S?350:620,rh=S?64:54,H=L.length*rh+30,x=t=>4+(t-480)/(1440-480)*(WD-8);let o="";
   for(let h=8;h<=24;h+=4)o+=`<text x="${x(h*60)}" y="17" font-size="${S?13:15}" text-anchor="${h===24?"end":h===8?"start":"middle"}">${h} Uhr</text>`;
@@ -384,10 +330,35 @@ function plan(){
     <rect x="${x(s)}" y="${y+24}" width="${x(s+d)-x(s)}" height="24" fill="#fff" stroke="#111" stroke-width="2" stroke-dasharray="5 4"/><rect x="${x(p.s)}" y="${y+29}" width="${Math.max(5,x(p.e)-x(p.s))}" height="14" fill="${GC[p.game]}" stroke="#111" stroke-width="2.5"/>`;});
   return `<svg class="chart" viewBox="0 0 ${WD} ${H}" role="img" aria-label="Geplante und echte Spielzeiten">${o}</svg>`;
 }
-function matrix(){
-  return `<div class="scroll"><table class="mx"><thead><tr><th></th>${NAMES.map(n=>`<th scope="col"><span>${n}</span></th>`).join("")}</tr></thead><tbody>${NAMES.map(a=>`<tr><th scope="row">${a}</th>${NAMES.map(b=>{
-    if(a===b)return `<td><span style="background:#111"></span></td>`;const n=G2(a,b);if(!n)return `<td><span></span></td>`;const w=W(a,b),l=W(b,a),c=w>l?["#bfe8c8","#7fd094","#2e9e5b"][Math.min(2,w-l-1)]:l>w?["#ffd3cc","#ffa99d","#ff7a69"][Math.min(2,l-w-1)]:w?"#fff3b0":"#cdeeff";
-    return `<td><button type="button" data-a="${a}" data-b="${b}" style="background:${c}" aria-label="${a} gegen ${b}: ${w} zu ${l}">${w||l?w:"T"}</button></td>`;}).join("")}</tr>`).join("")}</tbody></table></div>`;
+const KX={"Dune Imperium":3,"Unmatched Legends Volume 2":2.1,"Terraforming Mars":3.3,"Arche Nova":3.8,"Mischwald":2.2,"Captain Sonar":2.2,"Fantastische Reiche":1.8,"Great Western Trail":3.7,"Mischwald Dartmoor":2.3,"Azul":1.8};
+function wave(){
+  const S=sm(),WD=S?350:960,H=S?190:230,L0=S?22:30,x=t=>L0+(t-480)/960*(WD-L0-8),y=v=>H-26-v/13*(H-44);let o="",d=`M${x(480)} ${y(0)}`,last=0;
+  for(let v=4;v<=12;v+=4)o+=`<line x1="${L0}" x2="${WD-8}" y1="${y(v)}" y2="${y(v)}" stroke="#cfd8df" stroke-width="2"/><text x="${L0-6}" y="${y(v)+5}" font-size="${S?13:15}" text-anchor="end">${v}</text>`;
+  for(let t=480;t<=1440;t++){const n=new Set(P.filter(p=>p.s<=t&&t<p.e).flatMap(p=>p.players.map(q=>q.name))).size;if(n!==last){d+=`H${x(t)}V${y(n)}`;last=n;}}
+  d+=`H${x(1440)}V${y(0)}Z`;o+=`<path d="${d}" fill="#ffcc00" stroke="#111" stroke-width="3" stroke-linejoin="round"/>`;
+  for(let h=8;h<=24;h+=S?4:2)o+=`<text x="${x(h*60)}" y="${H-6}" font-size="${S?13:15}" text-anchor="${h===24?"end":h===8?"start":"middle"}">${h}${S?"":" Uhr"}</text>`;
+  o+=`<text x="${x(1041)-8}" y="${y(12)+5}" font-size="${S?13:16}" text-anchor="end">17:21 Uhr: zwölf Leute</text>`;
+  return `<svg class="chart" viewBox="0 0 ${WD} ${H}" role="img" aria-label="Anzahl der Leute, die gleichzeitig spielen">${o}</svg>`;
+}
+let netOn="Marius";
+const mix=n=>NAMES.filter(o=>G2(n,o)).sort((a,b)=>togT[n][b]-togT[n][a]||G2(n,b)-G2(n,a));
+function net(){
+  const S=sm(),Z=S?350:620,R=S?118:228,c=Z/2,fs=S?14:18,pos={};
+  // Reihenfolge nach erster Partie, damit gemeinsame Runden nebeneinander liegen
+  const O=NAMES.slice().sort((a,b)=>by[a].pl[0].s-by[b].pl[0].s||by[a].pl[by[a].pl.length-1].s-by[b].pl[by[b].pl.length-1].s);
+  O.forEach((n,i)=>{const w=-Math.PI/2+i/O.length*Math.PI*2;pos[n]=[c+R*Math.cos(w),c+R*Math.sin(w),Math.cos(w),Math.sin(w)];});
+  let a="",b="",t="";const max=490;
+  O.forEach((m,i)=>O.slice(i+1).forEach(n=>{const v=(togT[m]||{})[n];if(!v)return;const on=m===netOn||n===netOn,w=(S?1:1.5)+v/max*(S?7:12),l=`x1="${pos[m][0]}" y1="${pos[m][1]}" x2="${pos[n][0]}" y2="${pos[n][1]}"`;
+    if(on)b+=`<line ${l} stroke="#111" stroke-width="${w+3}"/><line ${l} stroke="#ff3d3d" stroke-width="${w}"/>`;else a+=`<line ${l} stroke="#b9d6e6" stroke-width="${w}"/>`;}));
+  O.forEach(n=>{const[x,y,cx,sy]=pos[n],me=n===netOn,mate=G2(netOn,n),k=S?8:11,an=cx>.25?"start":cx<-.25?"end":"middle";
+    t+=`<g data-net="${n}" tabindex="0" role="button" aria-pressed="${me}" aria-label="${n}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${S?21:26}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${me?k+3:k}" fill="${me?"#ff3d3d":mate?"#ffcc00":"#fff"}" stroke="#111" stroke-width="3"/><text x="${x+cx*(k+8)}" y="${y+sy*(k+12)+5}" font-size="${fs}" text-anchor="${an}">${n}</text></g>`;});
+  return `<svg class="chart" viewBox="0 0 ${Z} ${Z}" style="max-width:620px;margin:0 auto" role="group" aria-label="Wer mit wem gespielt hat">${a}${b}${t}</svg>`;
+}
+function drawNet(){const e=$("#net");if(!e)return;e.innerHTML=net();const m=mix(netOn),g=[...new Set(by[netOn].pl.map(p=>kurz(p.game)))];$("#netr").textContent=`${netOn} hat mit ${pl(m.length,"Person","verschiedenen Leuten")} gespielt, am längsten mit ${m[0]} (${dur(togT[netOn][m[0]])}). Auf dem Tisch: ${und(g)}.`;}
+function gameMix(x){
+  const o={};x.pl.forEach(p=>o[p.game]=(o[p.game]||0)+p.d);const L=Object.entries(o).sort((a,b)=>b[1]-a[1]),k=x.pl.filter(p=>KX[p.game]),kt=k.reduce((a,p)=>a+p.d,0),v=k.reduce((a,p)=>a+p.d*KX[p.game],0)/kt;
+  const typ=v>=3.2?["Schwere Brocken","Du hast vor allem Spiele erwischt, bei denen der Kopf raucht."]:v>=2.6?["Gute Mischung","Mal knifflig, mal locker: Bei dir war von allem etwas dabei."]:["Locker und flott","Schnell erklärt, schnell gespielt: Bei dir ging es um Spaß ohne Regelwälzen."];
+  return `<div class="box sec"><h3 style="font-size:30px">${typ[0]}</h3><div style="display:flex;height:34px;border:3px solid #111" role="img" aria-label="Spielzeit nach Spiel">${L.map(([g,m],i)=>`<i style="flex:${m};background:${GC[g]};${i?"border-left:3px solid #111":""}"></i>`).join("")}</div><div class="leg">${L.map(([g,m])=>`<span style="display:flex;align-items:center;gap:6px;font-size:14px"><i style="--c:${GC[g]};border-radius:0"></i>${esc(kurz(g))}, ${dur(m)}</span>`).join("")}</div><p style="margin:0">${typ[1]} Im Schnitt lagen deine Spiele bei ${half(v)} von 5 auf der Komplexitätsskala von BoardGameGeek.</p></div>`;
 }
 
 /* ---------- Seiten ---------- */
@@ -407,72 +378,66 @@ function allPage(){
    <div class="box"><table class="tbl"><thead><tr><th>Platz</th><th>Name</th><th>Punkte</th><th>Siege</th><th>Partien</th><th class="hid">Leistungs&shy;quote</th><th>Spielzeit</th></tr></thead><tbody>${RK.map(x=>`<tr data-go="${x.name}"><td>${x.rank}</td><td><button class="nmx" type="button">${x.name}</button></td><td>${x.points}</td><td>${x.wins}</td><td>${x.plays}</td><td class="hid">${Math.round(x.quote*100)} %</td><td>${B.fmtDurShort(x.time)} h</td></tr>`).join("")}</tbody></table>
    <p class="hint" style="margin-top:12px">Einen Punkt gibt es für jeden, den man in einer Partie hinter sich lässt. Die Leistungsquote sagt, wie weit vorne man im Schnitt landet: 100 % heißt immer Erster, 0 % immer Letzter. Bei gleichen Punkten zählen die Siege.</p></div></section>
 
-  <section class="sec"><h2>Das Rennen um die Krone</h2><p class="sub">Tim lag nach Dune vorne, Marlene zog kurz nach. Ab 15:42 Uhr machte Lena Druck, um 17:46 Uhr lag sie mit 9 Punkten gleichauf mit Tim. Dann zog er davon.</p>
-   <div class="box sec"><div class="leg" id="rl"></div><div id="race"></div><p class="hint">Punkte im Verlauf des Tages, unten die Uhrzeit. Tipp auf Namen, um Linien ein- oder auszublenden.</p></div></section>
-
   <section class="sec"><h2>Rekorde des Tages</h2><div class="cards">
    ${card("st:Längste Partie","Längste Partie","Terraforming Mars","4 h 09 min. In der Zeit hätte man Captain Sonar fast vierzehnmal spielen können.","#fff3bf")}
    ${card("hi:play","Kürzeste Partie","Captain Sonar, Runde 1","18 Minuten, dann war das erste U-Boot gesunken.","#cdeeff")}
-   ${card("aw:Seriensieger","Beste Serie","Tim","Fünf Siege in Folge: Mars, zweimal Sonar, Dartmoor, Great Western Trail.","#ffd9d9")}
+   ${card("aw:Seriensieger","Hattricks","Lena & Maik","Lena mit Arche Nova, Fantastische Reiche und Azul. Maik mit zweimal Captain Sonar und Mischwald.","#ffd9d9")}
    ${card("aw:Spielkönig","Beste Quote","Lena","94 %. In vier Partien nie schlechter als Platz 2.","#f1e2ff")}
    ${card("aw:Sitzfleisch","Längster Gast","Ruben","8 h 48 min Spielzeit in sechs Partien.","#e5f6c8")}
    ${card("st:Unzertrennlich","Dauer-Duo","Tim & Sven","8 h 10 min am selben Tisch, verteilt auf vier Partien.","#ffe1ef")}
    ${card("hi:rank","Weltklasse","3 Spiele aus den Top 10","Arche Nova (2), Dune Imperium (6) und Terraforming Mars (9) stehen in der BoardGameGeek-Weltrangliste ganz oben.","#cdeeff")}
-   ${card("st:Allrounder","Doppelschicht","Tim","3 h 16 min lang zwei Spiele gleichzeitig. Eins davon hat er gewonnen.","#fff3bf")}
+   ${card("st:Allrounder","Doppelschicht","Tim","3 h 16 min lang an zwei Tischen gleichzeitig: Terraforming Mars und Arche Nova.","#fff3bf")}
    ${card("hi:medal","Viele Sieger","9 von 17","Mehr als die Hälfte aller Leute hat mindestens eine Partie gewonnen.","#e5f6c8")}
   </div></section>
 
   <section class="sec"><h2>Wer war wann am Tisch?</h2><p class="sub">Jeder Balken ist eine Partie, ein Stern steht für einen Sieg. In 83 % der Zeit lief irgendwo ein Spiel. Der Rest war Ankommen, Aufbauen und Essen.</p>
-   <div class="box sec">${timeline()}<div class="read" data-read>Tipp auf einen Balken für die Einzelheiten.</div>${gLegend(P)}</div></section>
+   <div class="box sec"><h3 style="font-size:26px">So voll war es</h3>${wave()}<p class="hint">Wie viele Leute gleichzeitig gespielt haben.</p></div><div class="box sec"><h3 style="font-size:26px">Alle Partien im Überblick</h3>${timeline()}<div class="read" data-read>Tipp auf einen Balken für die Einzelheiten.</div>${gLegend(P)}</div></section>
 
   <section class="sec"><h2>Die Chronik</h2><p class="sub">13 Partien, von der ersten bis zur letzten.</p><div class="chron">${P.slice().sort((a,b)=>a.s-b.s).map(p=>{const f=photos.filter(q=>q.play===p.id);return `<article class="ev box${f.length?" f":""}"><div class="evl"><div class="evh">${cover(p.game)}<div><span class="when">${p.start} bis ${p.end} Uhr</span><h3>${esc(p.game)}</h3></div></div><div><p style="margin-top:0">${esc(CH[p.id])}</p>${results(p)}</div></div>${f.length?`<div class="pols">${f.map(photo).join("")}</div>`:""}</article>`;}).join("")}</div></section>
 
-  <section class="sec"><h2>Wer hat wen geschlagen?</h2><p class="sub">Zeile gegen Spalte: Die Zahl sagt, wie oft die Person links vor der Person oben gelandet ist. Grün heißt positive Bilanz, Rot heißt negative, Gelb ausgeglichen. Ein T heißt: nur im selben Team gespielt.</p>
-   <div class="box sec">${matrix()}<div class="read" id="mxr">Tipp auf ein Feld für das direkte Duell.</div><p class="hint">64 der 136 möglichen Paare saßen mindestens einmal zusammen an einem Tisch. Das ist fast die Hälfte.</p></div></section>
-
-  <div class="two"><section class="sec"><h2>Können oder Glück?</h2><div class="box sec">${luck()}<p class="hint">Weißer Kreis: So viele Siege wären bei reinem Zufall zu erwarten. Bunter Kreis: So viele waren es wirklich. Dabei sind alle mit mindestens zwei Partien.</p><p class="hint">Hätte nur der Zufall entschieden, wären 6 Siege in Tims 8 Partien bloß in 2 von 100 Marathons passiert. Lenas 3 Siege aus 4 Partien in etwa 4 von 100.</p></div></section>
-  <section class="sec"><h2>Plan und Wirklichkeit</h2><div class="box sec">${plan()}<p class="hint">Gestrichelt ist der Plan, bunt die Wirklichkeit. Alles startete später, aber Dune war eine Stunde schneller fertig als gedacht. Ein Fest für Odin blieb im Regal. Das heben wir uns fürs nächste Mal auf.</p></div></section></div>
+  <section class="sec"><h2>Wer saß mit wem am Tisch?</h2><p class="sub">Jede Linie verbindet zwei Leute, die zusammen gespielt haben. Je dicker, desto länger. Tipp auf einen Namen.</p>
+   <div class="box sec"><div id="net"></div><div class="read" id="netr" role="status"></div><p class="hint">64 der 136 möglichen Paare haben mindestens einmal zusammen gespielt. Das ist fast die Hälfte.</p></div></section>
 
   <section class="sec"><h2>17 Leute, 17 Titel</h2><div class="cards">${NAMES.map((n,i)=>`<button type="button" data-go="${n}" class="card" style="--c:${["#fff3bf","#cdeeff","#ffd9d9","#e5f6c8","#f1e2ff","#ffe1ef"][i%6]};text-align:left">${ic(T[n].icon)}<div><h3>${T[n].title}</h3><b>${n}</b><p>${T[n].why}</p></div></button>`).join("")}</div></section>
 
+  <div class="two"><section class="sec"><h2>Plan und Wirklichkeit</h2><div class="box sec">${plan()}<p class="hint">Gestrichelt ist der Plan, bunt die Wirklichkeit. Dune war eine Stunde schneller fertig als gedacht, Great Western Trail startete eine Stunde später. Ein Fest für Odin blieb im Regal, das ist fürs nächste Mal reserviert.</p></div></section>
+  <section class="sec"><h2>Punkteverlauf</h2><div class="box sec"><div class="leg" id="rl"></div><div id="race"></div><p class="hint">Punkte im Lauf des Tages, unten die Uhrzeit. Um 17:46 Uhr lagen Lena und Tim noch gleichauf. Tipp auf Namen, um Linien ein- oder auszublenden.</p></div></section></div>
+
   <section class="sec" id="fotos"><h2>Das Fotoalbum</h2><p class="sub">Tipp auf ein Bild, um es groß zu sehen und durchzublättern. Du hast noch welche auf dem Handy? Dann <a href="fotos.html">lade sie hier hoch</a>, sie tauchen automatisch im Album auf.</p><div class="pols" id="album">${photos.map(photo).join("")}</div></section>
 
-  <section class="end"><h2>Danke, dass ihr da wart!</h2><p>An alle, die mitgespielt, zugeschaut, Regeln erklärt, Fotos gemacht und Nudelsalat gegessen haben: Ihr habt diesen Tag zu etwas ganz Besonderem gemacht.</p><p class="bang" style="font-size:30px">Tim</p></section>`;
+  <section class="end"><h2>Danke, dass ihr da wart!</h2><p>An alle, die mitgespielt, zugeschaut, Regeln erklärt, Fotos gemacht und Nudelsalat gegessen haben: Dieser Tag war etwas ganz Besonderes.</p></section>`;
 }
 function personPage(n){
-  const x=by[n],t=T[n],tim=n==="Tim",mates=NAMES.filter(o=>G2(n,o)).sort((a,b)=>togT[n][b]-togT[n][a]||G2(n,b)-G2(n,a));
-  const duels=mates.filter(o=>W(n,o)+W(o,n)).sort((a,b)=>(W(n,b)+W(b,n))-(W(n,a)+W(a,n))||(W(n,b)-W(b,n))-(W(n,a)-W(a,n))),mx=Math.max(1,...duels.map(o=>W(n,o)+W(o,n)));
+  const x=by[n],t=T[n],mates=mix(n);
   const mine=photos.filter(p=>p.who===n),around=photos.filter(p=>p.who!==n&&x.pl.some(q=>q.id===p.play));
-  const ch=tim?null:chain(n,"Tim"),d=x.wins-x.exp;
-  const luckT=x.plays<2?`Bei einer einzigen Partie entscheidet auch mal der Zufall. ${x.wins?"Aber ein Sieg ist ein Sieg.":"Für ein Urteil brauchen wir dringend mehr Partien von dir."}`:d>.8?"Das war kein Zufall mehr, das war richtig stark.":d>0?"Du hast etwas mehr geholt, als der Zufall dir zugestanden hätte.":x.wins?"Ein bisschen Würfelpech war also dabei.":"Das Glück schuldet dir eindeutig noch etwas.";
   const best=x.pl.slice().sort((a,b)=>{const q=p=>{const m=p.players.find(y=>y.name===n);return p.team?(m.win?1:0):(p.players.length-m.place)/(p.players.length-1);};return q(b)-q(a)||a.team-b.team||b.d-a.d;})[0],bm=best.players.find(y=>y.name===n);
   const num=(b,s)=>`<div class="num"><b>${b}</b><span>${s}</span></div>`;
   return `<div class="top"><button type="button" data-go="">‹ Der ganze Tag</button><b>27.12.2026</b></div>
   <header class="phero"><div><span class="when">Dein Marathon-Rückblick</span><h1 class="pname">${n}</h1></div>
    <div class="ptitle">${ic(t.icon)}<div><h2>${t.title}</h2><p>${t.why}</p></div></div></header>
-  <section class="brief">${t.brief.map(p=>`<p>${esc(p)}</p>`).join("")}<p class="sig">${tim?"Deine Spielerunde":"Dein Tim"}</p></section>
-  <section class="sec"><h2>Dein Tag in Zahlen</h2><div class="nums">
+  <section class="sec"><h2>Dein Tag in Kürze</h2><div class="brief">${t.text.map(p=>`<p>${esc(p)}</p>`).join("")}</div></section>
+  <section class="sec"><h2>In Zahlen</h2><div class="nums">
    ${x.points?num(x.rank+".",`Platz in der Gesamtwertung von ${NAMES.length}, mit ${pl(x.points,"Punkt","Punkten")}`)+num(x.wins,`${x.wins===1?"Sieg":"Siege"} in ${pl(x.plays,"Partie","Partien")}`):num(x.plays,x.plays===1?"Partie, mittendrin im Getümmel":"Partien, mittendrin im Getümmel")+num(new Set(x.pl.map(p=>p.game)).size,new Set(x.pl.map(p=>p.game)).size===1?"Spiel ausprobiert":"verschiedene Spiele ausprobiert")}${num(B.fmtDurShort(x.time)+" h","Spielzeit"+(x.net<x.time?`, davon einiges doppelt: echte Zeit am Tisch waren ${hm(x.net)}`:" am Tisch"))}${num(mates.length,mates.length===1?"Mensch, mit dem du gespielt hast":"Menschen, mit denen du gespielt hast")}</div>
    <div class="box sec">${timeline(n)}<div class="read" data-read>Tipp auf einen Balken für die Einzelheiten.</div>${gLegend(x.pl)}</div></section>
   <section class="sec"><h2>${x.plays===1?"Deine Partie":"Deine Partien"}</h2><div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))">${x.pl.map(p=>{const m=p.players.find(y=>y.name===n);return `<article class="box"><div class="evh">${cover(p.game)}<div><span class="when">${p.start} Uhr, ${dur(p.d)}</span><h3 style="font-size:27px">${esc(kurz(p.game))}</h3><p style="margin:5px 0 0">${p.team?(m.win?"Gewonnen im Team":"Im Team verloren"):m.place===1?"Gewonnen!":`Platz ${m.place} von ${p.players.length}`}</p></div></div>${results(p,n)}</article>`;}).join("")}</div></section>
   <div class="two">
    <section class="sec"><h2>Dein bester Moment</h2><div class="box sec"><div class="evh">${cover(best.game)}<div><h3 style="font-size:28px">${esc(kurz(best.game))}</h3><p style="margin:6px 0 0">${best.team?(bm.win?`Sieg im Team mit ${und(best.players.filter(y=>y.win&&y.name!==n).map(y=>y.name))}.`:`${dur(best.d)} Teamarbeit mit ${und(best.players.filter(y=>!y.win&&y.name!==n).map(y=>y.name))}. Verloren, aber gemeinsam.`):bm.place===1?`Sieg gegen ${und(best.players.filter(y=>y.name!==n).map(y=>y.name))}.`:bm.place<best.players.length?`Platz ${bm.place}, vor ${und(best.players.filter(y=>y.place>bm.place).map(y=>y.name))}.`:`${dur(best.d)} in bester Gesellschaft mit ${und(best.players.filter(y=>y.name!==n).map(y=>y.name))}.`}</p></div></div></div></section>
-   <section class="sec"><h2>Können oder Glück?</h2><div class="box"><p style="margin:0">Bei reinem Zufall wären für dich <b>${half(x.exp)} ${half(x.exp)==="1,0"?"Sieg":"Siege"}</b> zu erwarten gewesen. Geholt hast du <b>${x.wins}</b>. ${luckT}</p></div></section>
-   <section class="sec"><h2>Deine Tischnachbarn</h2><div class="box"><p style="margin:0 0 12px">Die meiste Zeit hast du mit <b>${esc(mates[0])}</b> verbracht: ${dur(togT[n][mates[0]])} in ${pl(G2(n,mates[0]),"Partie","Partien")}.</p><div class="res" style="margin:0">${mates.map(o=>`<span style="border:2.5px solid #111;padding:2px 9px;font-size:15px">${o}, ${dur(togT[n][o])}</span>`).join("")}</div></div></section>
-   ${tim?`<section class="sec"><h2>Vor dir gelandet</h2><div class="box"><p style="margin:0 0 12px">Nur vier Gäste haben es an diesem Tag geschafft:</p><div class="chain">${NAMES.filter(o=>W(o,"Tim")).map(o=>`<b>${o}</b>`).join("")}</div></div></section>`
-   :`<section class="sec"><h2>${ch?"So hast du Tim besiegt":"Du und Tim"}</h2><div class="box">${ch?(ch.length===2?`<p style="margin:0 0 12px">Ganz direkt, ohne Umwege:</p>`:`<p style="margin:0 0 12px">Über Ecken zählt auch! Wer jemanden schlägt, der Tim geschlagen hat, hat irgendwie auch Tim geschlagen:</p>`)+`<div class="chain">${ch.map((c,i)=>(i?`<span>schlägt</span>`:"")+`<b>${c}</b>`).join("")}</div>`:G2(n,"Tim")?`<p style="margin:0">Ihr habt ${pl(G2(n,"Tim"),"Partie","Partien")} zusammen gespielt, das macht ${dur(togT[n].Tim)} an einem Tisch. ${W("Tim",n)?"Eine Revanche steht dir jederzeit zu.":"Und zwar im selben Team!"}</p>`:`<p style="margin:0">Ihr habt euch knapp verpasst: keine einzige gemeinsame Partie. Tim schuldet dir also ein Spiel, und du darfst es aussuchen.</p>`}</div></section>`}
+   <section class="sec"><h2>Dein Spielemix</h2>${gameMix(x)}</section>
   </div>
-  ${duels.some(o=>W(n,o))?`<section class="sec"><h2>Deine direkten Duelle</h2><div class="box sec"><div class="duel">${duels.map(o=>{const a=W(n,o),b=W(o,n);return `<span>${o}</span><span class="bar2" role="img" aria-label="${a} zu ${b}" style="width:${(a+b)/mx*100}%">${a?`<i style="flex:${a}"></i>`:""}${b?`<u style="flex:${b}"></u>`:""}</span><b>${a} : ${b}</b>`;}).join("")}</div><p class="hint">Grün: So oft bist du vor dieser Person gelandet. Rot: So oft war es umgekehrt. Im selben Team zählt nicht.</p></div></section>`:""}
+   <section class="sec"><h2>Deine Tischnachbarn</h2><div class="box"><p style="margin:0 0 12px">Die meiste Zeit hast du mit <b>${esc(mates[0])}</b> verbracht: ${dur(togT[n][mates[0]])} in ${pl(G2(n,mates[0]),"Partie","Partien")}.</p><div class="res" style="margin:0">${mates.map(o=>`<span style="border:2.5px solid #111;padding:2px 9px;font-size:15px">${o}, ${dur(togT[n][o])}</span>`).join("")}</div></div></section>
   ${mine.length?`<section class="sec"><h2>${mine.length===1?"Dein Foto":"Deine Fotos"}</h2><div class="pols">${mine.map(photo).join("")}</div></section>`:""}
   ${around.length?`<section class="sec"><h2>Bilder aus deinen Partien</h2><p class="sub">Von anderen geknipst, während deine Spiele liefen.</p><div class="pols">${around.map(photo).join("")}</div></section>`:""}
   <section class="box sec" style="background:#ffcc00"><h2 style="color:#ff3d3d">Und jetzt?</h2><div class="btns"><button class="btn" type="button" data-go="">Der ganze Tag</button><button class="btn y" type="button" id="share">Meinen Rückblick teilen</button><a class="btn y" href="fotos.html">Fotos hochladen</a></div><p class="hint" id="shm" role="status"></p><p style="margin:0">Oder schau bei den anderen vorbei:</p>${picker(n)}</section>`;
 }
 
 /* ---------- Ablauf ---------- */
-const app=$("#app");let view="";
+const app=$("#app");
+function pickNet(n){netOn=n;drawNet();const e=app.querySelector(`[data-net="${n}"]`);if(e)e.focus({preventScroll:true});}
+app.addEventListener("keydown",e=>{const g=e.target.closest("[data-net]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pickNet(g.dataset.net);}});
+let view="";
 const want=()=>{const g=(new URLSearchParams(location.search).get("g")||"").trim().toLowerCase();return NAMES.find(n=>n.toLowerCase()===g)||"";};
 function drawRace(){const r=$("#race");if(!r)return;r.innerHTML=race();$("#rl").innerHTML=RACE.map(n=>`<button type="button" class="${raceOn.has(n)?"on":""}" aria-pressed="${raceOn.has(n)}" data-race="${n}"><i style="--c:${COL[n]}"></i>${n}</button>`).join("");}
-function render(){view=want();app.innerHTML=view?personPage(view):allPage();document.title=(view?view+"s Rückblick":"Rückblick")+" · Tims Brettspielmarathon";drawRace();
+function render(){view=want();app.innerHTML=view?personPage(view):allPage();document.title=(view?view+"s Rückblick":"Rückblick")+" · Tims Brettspielmarathon";drawRace();drawNet();
   app.querySelectorAll("img.cov").forEach(i=>i.addEventListener("error",()=>{const s=document.createElement("span");s.className="cov covx";s.textContent=i.dataset.g;i.replaceWith(s);},{once:true}));}
 let wasSm=sm();addEventListener("resize",()=>{if(sm()!==wasSm){wasSm=sm();const y=scrollY;render();window.scrollTo({top:y,behavior:"instant"});}});
 function go(n){history.pushState({},"",location.pathname+(n?"?g="+encodeURIComponent(n):""));render();window.scrollTo({top:0,behavior:"instant"});}
@@ -481,8 +446,7 @@ app.addEventListener("click",e=>{const q=s=>e.target.closest(s);let b;
   if(b=q("[data-ph]"))return openLb(b.dataset.ph,b);
   if(b=q("[data-race]")){const n=b.dataset.race;raceOn.has(n)?raceOn.delete(n):raceOn.add(n);drawRace();$(`[data-race="${n}"]`).focus();return;}
   if(b=q("[data-tip]")){b.closest(".box").querySelector("[data-read]").textContent=b.dataset.tip;return;}
-  if(b=q("[data-a]")){const x=b.dataset.a,y=b.dataset.b,w=W(x,y),l=W(y,x),n=G2(x,y);app.querySelectorAll(".mx .on").forEach(z=>z.classList.remove("on"));b.classList.add("on");
-    $("#mxr").textContent=`${x} gegen ${y}: ${w} zu ${l}. Zusammen am Tisch bei ${und([...new Set(P.filter(p=>[x,y].every(k=>p.players.some(q=>q.name===k))).map(p=>kurz(p.game)))])}${n>w+l?`, davon ${pl(n-w-l,"Partie","Partien")} im selben Team`:""}.`;return;}
+  if(b=q("[data-net]"))return pickNet(b.dataset.net);
   if(b=q("#share")){const u=location.href,m=$("#shm");if(navigator.share){navigator.share({title:document.title,url:u}).catch(()=>{});}else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>m.textContent="Link kopiert!",()=>m.textContent=u);else m.textContent=u;return;}
   if(b=q("[data-go]"))go(b.dataset.go);});
 const lb=$("#lb");let li=0,lf=null,set=[];
