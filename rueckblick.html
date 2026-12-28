@@ -381,11 +381,6 @@ function allPage(){
    <div class="nums big"><div class="num"><b>15:36</b><span>Stunden vom ersten bis zum letzten Zug</span></div><div class="num"><b>17</b><span>Menschen am Tisch</span></div><div class="num"><b>13</b><span>Partien mit 11 verschiedenen Spielen</span></div><div class="num"><b>12</b><span>Leute gleichzeitig im Spiel, ab 17:21 Uhr</span></div></div></header>
   <section class="box pick sec"><h2>Wer bist du?</h2><p class="sub" style="margin:0">Tipp auf deinen Namen, dann kommt dein persönlicher Rückblick.</p>${picker()}</section>
 
-  <section class="sec"><h2>Das Siegertreppchen</h2>
-   <div class="pod">${top.map((x,i)=>`<button type="button" data-go="${x.name}" aria-label="Rückblick von ${x.name}"><span class="cup" style="--w:${cupW[i]}px">${cups[i]}</span><span class="n">${x.name}</span><span class="st" style="--c:${cc[i]};--h:${cupH[i]}px"><b>${x.points}</b>Punkte</span></button>`).join("")}</div>
-   <div class="box"><table class="tbl"><thead><tr><th>Platz</th><th>Name</th><th>Punkte</th><th>Siege</th><th>Partien</th><th class="hid">Leistungs&shy;quote</th><th>Spielzeit</th></tr></thead><tbody>${RK.map(x=>`<tr data-go="${x.name}"><td>${x.rank}</td><td><button class="nmx" type="button">${x.name}</button></td><td>${x.points}</td><td>${x.wins}</td><td>${x.plays}</td><td class="hid">${Math.round(x.quote*100)} %</td><td>${B.fmtDurShort(x.time)} h</td></tr>`).join("")}</tbody></table>
-   <p class="hint" style="margin-top:12px">Einen Punkt gibt es für jeden, den man in einer Partie hinter sich lässt. Die Leistungsquote sagt, wie weit vorne man im Schnitt landet: 100 % heißt immer Erster, 0 % immer Letzter. Bei gleichen Punkten zählen die Siege.</p></div></section>
-
   <section class="sec"><h2>Rekorde des Tages</h2><div class="cards">
    ${card("st:Längste Partie","Längste Partie","Terraforming Mars","4 h 09 min. In der Zeit hätte man Captain Sonar fast vierzehnmal spielen können.","#fff3bf")}
    ${card("hi:play","Kürzeste Partie","Captain Sonar, Runde 1","18 Minuten, dann war das erste U-Boot gesunken.","#cdeeff")}
@@ -397,6 +392,11 @@ function allPage(){
    ${card("st:Allrounder","Doppelschicht","Tim","3 h 16 min lang an zwei Tischen gleichzeitig: Terraforming Mars und Arche Nova.","#fff3bf")}
    ${card("hi:medal","Viele Sieger","9 von 17","Mehr als die Hälfte aller Leute hat mindestens eine Partie gewonnen.","#e5f6c8")}
   </div></section>
+
+  <section class="sec"><h2>Das Siegertreppchen</h2>
+   <div class="pod">${top.map((x,i)=>`<button type="button" data-go="${x.name}" aria-label="Rückblick von ${x.name}"><span class="cup" style="--w:${cupW[i]}px">${cups[i]}</span><span class="n">${x.name}</span><span class="st" style="--c:${cc[i]};--h:${cupH[i]}px"><b>${x.points}</b>Punkte</span></button>`).join("")}</div>
+   <div class="box"><table class="tbl"><thead><tr><th>Platz</th><th>Name</th><th>Punkte</th><th>Siege</th><th>Partien</th><th class="hid">Leistungs&shy;quote</th><th>Spielzeit</th></tr></thead><tbody>${RK.map(x=>`<tr data-go="${x.name}"><td>${x.rank}</td><td><button class="nmx" type="button">${x.name}</button></td><td>${x.points}</td><td>${x.wins}</td><td>${x.plays}</td><td class="hid">${Math.round(x.quote*100)} %</td><td>${B.fmtDurShort(x.time)} h</td></tr>`).join("")}</tbody></table>
+   <p class="hint" style="margin-top:12px">Einen Punkt gibt es für jeden, den man in einer Partie hinter sich lässt. Die Leistungsquote sagt, wie weit vorne man im Schnitt landet: 100 % heißt immer Erster, 0 % immer Letzter. Bei gleichen Punkten zählen die Siege.</p></div></section>
 
   <section class="sec"><h2>Wer war wann am Tisch?</h2><p class="sub">Jeder Balken ist eine Partie, ein Stern steht für einen Sieg. In 83 % der Zeit lief irgendwo ein Spiel. Der Rest war Ankommen, Aufbauen und Essen.</p>
    <div class="box sec"><h3 style="font-size:26px">So voll war es</h3>${wave()}<p class="hint">Wie viele Leute gleichzeitig gespielt haben.</p></div><div class="box sec"><h3 style="font-size:26px">Alle Partien im Überblick</h3>${timeline()}<div class="read" data-read>Tipp auf einen Balken für die Einzelheiten.</div>${gLegend(P)}</div></section>
