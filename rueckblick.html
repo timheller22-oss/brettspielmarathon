@@ -39,6 +39,12 @@ h1{font-size:clamp(50px,11vw,104px);color:#ff3d3d;-webkit-text-stroke:2.4px #111
 .num b{display:block;font:400 clamp(34px,6.4vw,54px)/1 Bangers,Impact,sans-serif;color:#ff3d3d;-webkit-text-stroke:1.4px #111;paint-order:stroke fill;letter-spacing:.02em}
 .num span{font-size:14px;line-height:1.25;display:block;margin-top:4px}
 @media(min-width:760px){.nums{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.lead{background:#ff3d3d;background-image:radial-gradient(rgba(255,255,255,.2) 2px,transparent 2.5px);background-size:12px 12px;border:3px solid #111;box-shadow:6px 6px 0 #111;padding:16px 18px;display:grid;gap:8px 22px;align-items:center}
+.lead b{font:400 clamp(58px,15vw,132px)/.92 Bangers,Impact,sans-serif;letter-spacing:.02em;color:#fff;-webkit-text-stroke:2.4px #111;paint-order:stroke fill;padding-right:8px}
+.lead span{background:#fff;border:2.5px solid #111;padding:8px 12px;font-size:16px;line-height:1.35;max-width:46ch;justify-self:start}
+@media(min-width:820px){.lead{grid-template-columns:auto 1fr}}
+.big .num{padding:12px 13px}.big .num b{font-size:clamp(46px,8.4vw,78px)}.big .num span{font-size:15px}
+summary{cursor:pointer;font:400 23px/1.1 Bangers,Impact,sans-serif;letter-spacing:.03em;min-height:30px}details[open] summary{margin-bottom:12px}
 /* Namen */
 .names{display:flex;flex-wrap:wrap;gap:9px}
 .nm{background:#fff;border:3px solid #111;box-shadow:3px 3px 0 #111;padding:7px 13px;font:400 21px/1.1 Bangers,Impact,sans-serif;letter-spacing:.03em;min-height:44px}
@@ -53,13 +59,13 @@ h1{font-size:clamp(50px,11vw,104px);color:#ff3d3d;-webkit-text-stroke:2.4px #111
 .card b{display:block;font:400 28px/1.05 Bangers,Impact,sans-serif;letter-spacing:.02em;margin:7px 0 3px;overflow-wrap:anywhere}
 .card p{margin:0;font-size:15px;line-height:1.35}
 /* Treppchen */
-.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;max-width:640px;width:100%;margin:0 auto}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;max-width:400px;width:100%;margin:0 auto}
 .pod button{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;min-width:0}
 .pod .cup{width:min(100%,var(--w));aspect-ratio:100/112}
 .pod .cup svg{display:block;width:100%;height:100%}
-.pod .n{font:400 clamp(24px,6vw,38px)/1 Bangers,Impact,sans-serif;background:#fff;border:3px solid #111;padding:5px 10px 3px;margin-top:-2px;z-index:1}
+.pod .n{font:400 24px/1 Bangers,Impact,sans-serif;background:#fff;border:3px solid #111;padding:5px 10px 3px;margin-top:-2px;z-index:1}
 .pod .st{width:100%;border:3px solid #111;background:var(--c);height:var(--h);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:1.25;margin-top:-3px;padding:4px}
-.pod .st b{font:400 34px/1 Bangers,Impact,sans-serif}
+.pod .st b{font:400 24px/1 Bangers,Impact,sans-serif}
 .tbl{width:100%;border-collapse:collapse;font-size:15px}
 .tbl th{font-size:13px;text-align:right;padding:4px 6px;border-bottom:3px solid #111;line-height:1.15;vertical-align:bottom}
 .tbl td{padding:6px;border-bottom:2px solid #ddd;text-align:right;font-variant-numeric:tabular-nums}
@@ -366,17 +372,13 @@ const picker=me=>`<div class="names">${NAMES.map(n=>`<button class="nm${n===me?"
 const totT=RK.reduce((a,x)=>a+x.time,0),half=n=>(Math.round(n*10+1e-6)/10).toFixed(1).replace(".",",");
 function allPage(){
   const card=(i,t,b,p,c)=>`<div class="card" style="--c:${c}">${ic(i)}<div><h3>${t}</h3><b>${b}</b><p>${p}</p></div></div>`;
-  const top=[RK[1],RK[0],RK[2]],cupH=[92,132,66],cupW=[118,150,104],cc=["#dfe5ec","#ffcc00","#f0b987"],cups=[CUP(0,1,0).replace(/>1</,">2<"),CUP(1,0,0),CUP(0,0,1).replace(/>1</,">3<")];
+  const top=[RK[1],RK[0],RK[2]],cupH=[56,74,46],cupW=[62,76,56],cc=["#dfe5ec","#ffcc00","#f0b987"],cups=[CUP(0,1,0).replace(/>1</,">2<"),CUP(1,0,0),CUP(0,0,1).replace(/>1</,">3<")];
   return `<div class="top"><b>Tims Brettspielmarathon</b></div>
   <header class="hero"><span class="tag">Sonntag, 27. Dezember 2026</span><h1>Das war der Marathon!</h1>
    <p>Von 8:09 Uhr bis 23:45 Uhr wurde gewürfelt, gebaut, getaucht und gezittert. Hier ist der ganze Tag zum Nochmal-Erleben: mit allen Ergebnissen, allen Fotos und einem eigenen Teil für jeden, der dabei war.</p>
-   <div class="nums"><div class="num"><b>78 h</b><span>gemeinsame Spielzeit, wenn man alle zusammenzählt</span></div><div class="num"><b>17</b><span>Menschen am Tisch</span></div><div class="num"><b>13</b><span>Partien mit 11 verschiedenen Spielen</span></div><div class="num"><b>12</b><span>Leute gleichzeitig im Spiel, ab 17:21 Uhr</span></div></div></header>
+   <div class="lead"><b>${Math.floor(totT/60)} Stunden</b><span>habt ihr zusammen gespielt. Wer das allein schaffen will, sitzt 3 Tage und 6 Stunden am Stück am Tisch.</span></div>
+   <div class="nums big">${[[NAMES.length,"Menschen am Tisch"],[P.length,"Partien"],[new Set(P.map(p=>p.game)).size,"verschiedene Spiele"],["15:36","Stunden vom ersten bis zum letzten Zug"],[12,"Leute gleichzeitig im Spiel, um 17:21 Uhr"],[P.reduce((a,p)=>a+p.players.length,0),"besetzte Plätze in allen Partien"],[64,"Paare, die zusammen gespielt haben"],[photos.length,"Fotos im Album"]].map(([b,t])=>`<div class="num"><b>${b}</b><span>${t}</span></div>`).join("")}</div></header>
   <section class="box pick sec"><h2>Wer bist du?</h2><p class="sub" style="margin:0">Tipp auf deinen Namen, dann kommt dein persönlicher Rückblick.</p>${picker()}</section>
-
-  <section class="sec"><h2>Das Siegertreppchen</h2>
-   <div class="pod">${top.map((x,i)=>`<button type="button" data-go="${x.name}" aria-label="Rückblick von ${x.name}"><span class="cup" style="--w:${cupW[i]}px">${cups[i]}</span><span class="n">${x.name}</span><span class="st" style="--c:${cc[i]};--h:${cupH[i]}px"><b>${x.points}</b>Punkte</span></button>`).join("")}</div>
-   <div class="box"><table class="tbl"><thead><tr><th>Platz</th><th>Name</th><th>Punkte</th><th>Siege</th><th>Partien</th><th class="hid">Leistungs&shy;quote</th><th>Spielzeit</th></tr></thead><tbody>${RK.map(x=>`<tr data-go="${x.name}"><td>${x.rank}</td><td><button class="nmx" type="button">${x.name}</button></td><td>${x.points}</td><td>${x.wins}</td><td>${x.plays}</td><td class="hid">${Math.round(x.quote*100)} %</td><td>${B.fmtDurShort(x.time)} h</td></tr>`).join("")}</tbody></table>
-   <p class="hint" style="margin-top:12px">Einen Punkt gibt es für jeden, den man in einer Partie hinter sich lässt. Die Leistungsquote sagt, wie weit vorne man im Schnitt landet: 100 % heißt immer Erster, 0 % immer Letzter. Bei gleichen Punkten zählen die Siege.</p></div></section>
 
   <section class="sec"><h2>Rekorde des Tages</h2><div class="cards">
    ${card("st:Längste Partie","Längste Partie","Terraforming Mars","4 h 09 min. In der Zeit hätte man Captain Sonar fast vierzehnmal spielen können.","#fff3bf")}
@@ -399,6 +401,11 @@ function allPage(){
    <div class="box sec"><div id="net"></div><div class="read" id="netr" role="status"></div><p class="hint">64 der 136 möglichen Paare haben mindestens einmal zusammen gespielt. Das ist fast die Hälfte.</p></div></section>
 
   <section class="sec"><h2>17 Leute, 17 Titel</h2><div class="cards">${NAMES.map((n,i)=>`<button type="button" data-go="${n}" class="card" style="--c:${["#fff3bf","#cdeeff","#ffd9d9","#e5f6c8","#f1e2ff","#ffe1ef"][i%6]};text-align:left">${ic(T[n].icon)}<div><h3>${T[n].title}</h3><b>${n}</b><p>${T[n].why}</p></div></button>`).join("")}</div></section>
+
+  <section class="sec"><h2>Gesamtwertung</h2>
+   <div class="pod">${top.map((x,i)=>`<button type="button" data-go="${x.name}" aria-label="Rückblick von ${x.name}"><span class="cup" style="--w:${cupW[i]}px">${cups[i]}</span><span class="n">${x.name}</span><span class="st" style="--c:${cc[i]};--h:${cupH[i]}px"><b>${x.points}</b>Punkte</span></button>`).join("")}</div>
+   <details class="box"><summary>Alle 17 Plätze anzeigen</summary><table class="tbl"><thead><tr><th>Platz</th><th>Name</th><th>Punkte</th><th>Siege</th><th>Partien</th><th class="hid">Leistungs&shy;quote</th><th>Spielzeit</th></tr></thead><tbody>${RK.map(x=>`<tr data-go="${x.name}"><td>${x.rank}</td><td><button class="nmx" type="button">${x.name}</button></td><td>${x.points}</td><td>${x.wins}</td><td>${x.plays}</td><td class="hid">${Math.round(x.quote*100)} %</td><td style="white-space:nowrap">${B.fmtDurShort(x.time)}</td></tr>`).join("")}</tbody></table>
+   <p class="hint" style="margin-top:12px">Einen Punkt gibt es für jeden, den man in einer Partie hinter sich lässt. Die Leistungsquote sagt, wie weit vorne man im Schnitt landet: 100 % heißt immer Erster, 0 % immer Letzter. Bei gleichen Punkten zählen die Siege.</p></details></section>
 
   <div class="two"><section class="sec"><h2>Plan und Wirklichkeit</h2><div class="box sec">${plan()}<p class="hint">Gestrichelt ist der Plan, bunt die Wirklichkeit. Dune war eine Stunde schneller fertig als gedacht, Great Western Trail startete eine Stunde später. Ein Fest für Odin blieb im Regal, das ist fürs nächste Mal reserviert.</p></div></section>
   <section class="sec"><h2>Punkteverlauf</h2><div class="box sec"><div class="leg" id="rl"></div><div id="race"></div><p class="hint">Punkte im Lauf des Tages, unten die Uhrzeit. Um 17:46 Uhr lagen Lena und Tim noch gleichauf. Tipp auf Namen, um Linien ein- oder auszublenden.</p></div></section></div>
